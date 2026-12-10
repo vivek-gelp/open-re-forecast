@@ -1,0 +1,116 @@
+columns used: {'state': 'entity', 'date': 'date', 'solar': 're_all_solar_gwh', 'wind': 're_all_wind_gwh', 'demand': 'dem_energy_met_gwh'}
+    state entity                  window      role   tech          timing  nmae_model  nmae_persistence  skill  n_days  mean_actual_gwh
+0   IN-RJ     RJ  2025-08-21..2025-11-18       dev  solar    lenient(d-1)      0.1193            0.1101 -0.084      89           153.75
+1   IN-RJ     RJ  2025-08-21..2025-11-18       dev  solar  realistic(d-2)      0.1271            0.1307  0.028      89           153.75
+2   IN-RJ     RJ  2025-08-21..2025-11-18       dev   wind    lenient(d-1)      0.2595            0.4735  0.452      89            16.18
+3   IN-RJ     RJ  2025-08-21..2025-11-18       dev   wind  realistic(d-2)      0.2665            0.6504  0.590      89            16.18
+4   IN-RJ     RJ  2025-08-21..2025-11-18       dev     re    lenient(d-1)      0.1105            0.1039 -0.063      89           169.93
+5   IN-RJ     RJ  2025-08-21..2025-11-18       dev     re  realistic(d-2)      0.1179            0.1187  0.007      89           169.93
+6   IN-GJ     GJ  2025-08-21..2025-11-18       dev  solar    lenient(d-1)      0.1055            0.1114  0.053      89            79.46
+7   IN-GJ     GJ  2025-08-21..2025-11-18       dev  solar  realistic(d-2)      0.1104            0.1648  0.330      89            79.46
+8   IN-GJ     GJ  2025-08-21..2025-11-18       dev   wind    lenient(d-1)      0.1421            0.2915  0.512      89            75.54
+9   IN-GJ     GJ  2025-08-21..2025-11-18       dev   wind  realistic(d-2)      0.1507            0.4562  0.670      89            75.54
+10  IN-GJ     GJ  2025-08-21..2025-11-18       dev     re    lenient(d-1)      0.0848            0.1246  0.319      89           155.00
+11  IN-GJ     GJ  2025-08-21..2025-11-18       dev     re  realistic(d-2)      0.0926            0.1849  0.499      89           155.00
+12  IN-TN     TN  2025-08-21..2025-11-18       dev  solar    lenient(d-1)      0.0957            0.1421  0.326      89            42.49
+13  IN-TN     TN  2025-08-21..2025-11-18       dev  solar  realistic(d-2)      0.0982            0.1925  0.490      89            42.49
+14  IN-TN     TN  2025-08-21..2025-11-18       dev   wind    lenient(d-1)      0.2368            0.2346 -0.010      89            70.76
+15  IN-TN     TN  2025-08-21..2025-11-18       dev   wind  realistic(d-2)      0.2584            0.3676  0.297      89            70.76
+16  IN-TN     TN  2025-08-21..2025-11-18       dev     re    lenient(d-1)      0.1501            0.1767  0.150      89           113.25
+17  IN-TN     TN  2025-08-21..2025-11-18       dev     re  realistic(d-2)      0.1627            0.2658  0.388      89           113.25
+18  IN-RJ     RJ  2025-01-01..2025-03-31  held_out  solar    lenient(d-1)      0.0637            0.0859  0.258      90           157.03
+19  IN-RJ     RJ  2025-01-01..2025-03-31  held_out  solar  realistic(d-2)      0.0652            0.1023  0.363      90           157.03
+20  IN-RJ     RJ  2025-01-01..2025-03-31  held_out   wind    lenient(d-1)      0.3182            0.4966  0.359      90            16.44
+21  IN-RJ     RJ  2025-01-01..2025-03-31  held_out   wind  realistic(d-2)      0.3215            0.6799  0.527      90            16.44
+22  IN-RJ     RJ  2025-01-01..2025-03-31  held_out     re    lenient(d-1)      0.0701            0.0861  0.186      90           173.47
+23  IN-RJ     RJ  2025-01-01..2025-03-31  held_out     re  realistic(d-2)      0.0717            0.1148  0.375      90           173.47
+24  IN-GJ     GJ  2025-01-01..2025-03-31  held_out  solar    lenient(d-1)      0.0347            0.0449  0.227      90            71.41
+25  IN-GJ     GJ  2025-01-01..2025-03-31  held_out  solar  realistic(d-2)      0.0363            0.0609  0.403      90            71.41
+26  IN-GJ     GJ  2025-01-01..2025-03-31  held_out   wind    lenient(d-1)      0.1556            0.3289  0.527      90            62.97
+27  IN-GJ     GJ  2025-01-01..2025-03-31  held_out   wind  realistic(d-2)      0.1637            0.5344  0.694      90            62.97
+28  IN-GJ     GJ  2025-01-01..2025-03-31  held_out     re    lenient(d-1)      0.0741            0.1610  0.540      90           134.38
+29  IN-GJ     GJ  2025-01-01..2025-03-31  held_out     re  realistic(d-2)      0.0769            0.2617  0.706      90           134.38
+30  IN-TN     TN  2025-01-01..2025-03-31  held_out  solar    lenient(d-1)      0.0754            0.1314  0.426      90            40.26
+31  IN-TN     TN  2025-01-01..2025-03-31  held_out  solar  realistic(d-2)      0.0775            0.1803  0.570      90            40.26
+32  IN-TN     TN  2025-01-01..2025-03-31  held_out   wind    lenient(d-1)      0.1919            0.2649  0.276      90            24.81
+33  IN-TN     TN  2025-01-01..2025-03-31  held_out   wind  realistic(d-2)      0.2031            0.3873  0.476      90            24.81
+34  IN-TN     TN  2025-01-01..2025-03-31  held_out     re    lenient(d-1)      0.0732            0.1516  0.517      90            65.07
+35  IN-TN     TN  2025-01-01..2025-03-31  held_out     re  realistic(d-2)      0.0759            0.1924  0.605      90            65.07
+36  IN-RJ     RJ  2025-05-01..2025-07-31  held_out  solar    lenient(d-1)      0.1019            0.1015 -0.004      92           162.61
+37  IN-RJ     RJ  2025-05-01..2025-07-31  held_out  solar  realistic(d-2)      0.1058            0.1335  0.208      92           162.61
+38  IN-RJ     RJ  2025-05-01..2025-07-31  held_out   wind    lenient(d-1)      0.2038            0.3181  0.359      92            28.82
+39  IN-RJ     RJ  2025-05-01..2025-07-31  held_out   wind  realistic(d-2)      0.2049            0.4556  0.550      92            28.82
+40  IN-RJ     RJ  2025-05-01..2025-07-31  held_out     re    lenient(d-1)      0.0928            0.1099  0.156      92           191.43
+41  IN-RJ     RJ  2025-05-01..2025-07-31  held_out     re  realistic(d-2)      0.0961            0.1501  0.360      92           191.43
+42  IN-GJ     GJ  2025-05-01..2025-07-31  held_out  solar    lenient(d-1)      0.1047            0.1253  0.165      92            74.80
+43  IN-GJ     GJ  2025-05-01..2025-07-31  held_out  solar  realistic(d-2)      0.1084            0.1456  0.255      92            74.80
+44  IN-GJ     GJ  2025-05-01..2025-07-31  held_out   wind    lenient(d-1)      0.1519            0.2367  0.358      92           110.95
+45  IN-GJ     GJ  2025-05-01..2025-07-31  held_out   wind  realistic(d-2)      0.1640            0.3562  0.540      92           110.95
+46  IN-GJ     GJ  2025-05-01..2025-07-31  held_out     re    lenient(d-1)      0.1040            0.1438  0.277      92           185.76
+47  IN-GJ     GJ  2025-05-01..2025-07-31  held_out     re  realistic(d-2)      0.1111            0.2078  0.466      92           185.76
+48  IN-TN     TN  2025-05-01..2025-07-31  held_out  solar    lenient(d-1)      0.0955            0.1012  0.056      92            39.96
+49  IN-TN     TN  2025-05-01..2025-07-31  held_out  solar  realistic(d-2)      0.0970            0.1283  0.244      92            39.96
+50  IN-TN     TN  2025-05-01..2025-07-31  held_out   wind    lenient(d-1)      0.1163            0.1139 -0.022      92           110.63
+51  IN-TN     TN  2025-05-01..2025-07-31  held_out   wind  realistic(d-2)      0.1248            0.1587  0.213      92           110.63
+52  IN-TN     TN  2025-05-01..2025-07-31  held_out     re    lenient(d-1)      0.0973            0.0947 -0.027      92           150.59
+53  IN-TN     TN  2025-05-01..2025-07-31  held_out     re  realistic(d-2)      0.1027            0.1188  0.135      92           150.59
+{
+  "columns_used": {
+    "state": "entity",
+    "date": "date",
+    "solar": "re_all_solar_gwh",
+    "wind": "re_all_wind_gwh",
+    "demand": "dem_energy_met_gwh"
+  },
+  "weather_methods": [
+    "previous_runs_day1:ecmwf_ifs025"
+  ],
+  "windows": [
+    [
+      "2025-08-21",
+      "2025-11-18"
+    ],
+    [
+      "2025-01-01",
+      "2025-03-31"
+    ],
+    [
+      "2025-05-01",
+      "2025-07-31"
+    ]
+  ],
+  "stop_rule": "skill >= 0.2 vs persistence on solar+wind, realistic timing, every state, held-out windows only",
+  "held_out_skill": [
+    {
+      "state": "IN-RJ",
+      "window": "2025-01-01..2025-03-31",
+      "skill": 0.375
+    },
+    {
+      "state": "IN-GJ",
+      "window": "2025-01-01..2025-03-31",
+      "skill": 0.706
+    },
+    {
+      "state": "IN-TN",
+      "window": "2025-01-01..2025-03-31",
+      "skill": 0.605
+    },
+    {
+      "state": "IN-RJ",
+      "window": "2025-05-01..2025-07-31",
+      "skill": 0.36
+    },
+    {
+      "state": "IN-GJ",
+      "window": "2025-05-01..2025-07-31",
+      "skill": 0.466
+    },
+    {
+      "state": "IN-TN",
+      "window": "2025-05-01..2025-07-31",
+      "skill": 0.135
+    }
+  ],
+  "verdict": "FAIL or partial"
+}

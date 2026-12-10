@@ -1,0 +1,60 @@
+{
+  "columns_used": {
+    "state": "entity",
+    "date": "date",
+    "solar": "re_all_solar_gwh",
+    "wind": "re_all_wind_gwh",
+    "demand": "dem_energy_met_gwh"
+  },
+  "weather_methods": [
+    "previous_runs_day1:ecmwf_ifs025"
+  ],
+  "windows": [
+    [
+      "2025-08-21",
+      "2025-11-18"
+    ],
+    [
+      "2025-01-01",
+      "2025-03-31"
+    ],
+    [
+      "2025-05-01",
+      "2025-07-31"
+    ]
+  ],
+  "stop_rule": "skill >= 0.2 vs persistence on solar+wind, realistic timing, every state, held-out windows only",
+  "held_out_skill": [
+    {
+      "state": "IN-RJ",
+      "window": "2025-01-01..2025-03-31",
+      "skill": 0.375
+    },
+    {
+      "state": "IN-GJ",
+      "window": "2025-01-01..2025-03-31",
+      "skill": 0.706
+    },
+    {
+      "state": "IN-TN",
+      "window": "2025-01-01..2025-03-31",
+      "skill": 0.605
+    },
+    {
+      "state": "IN-RJ",
+      "window": "2025-05-01..2025-07-31",
+      "skill": 0.36
+    },
+    {
+      "state": "IN-GJ",
+      "window": "2025-05-01..2025-07-31",
+      "skill": 0.466
+    },
+    {
+      "state": "IN-TN",
+      "window": "2025-05-01..2025-07-31",
+      "skill": 0.135
+    }
+  ],
+  "verdict": "FAIL or partial"
+}
