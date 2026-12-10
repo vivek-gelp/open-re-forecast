@@ -55,14 +55,19 @@ def main():
     a = ap.parse_args()
     out = Path(a.out)
     raw = out / "raw"
-    rows, missing = [], []
+    rows, missing, unverified = [], [], []
     d, end = date.fromisoformat(a.start), date.fromisoformat(a.end)
     while d <= end:
         got = cea_re.fetch_day(d, raw)
         if got is None:
             missing.append(d.isoformat())
         else:
-            for r in cea_re.parse_report(got[0]):
+            try:
+                parsed = cea_re.parse_report(got[0], expect_date=d)
+            except cea_re.LayoutError as e:  # flat layout without totals: cannot be checked, skip
+                unverified.append({"date": d.isoformat(), "reason": str(e)})
+                parsed = []
+            for r in parsed:
                 for code, (name, _) in STATES.items():
                     if r["name"] == name and r["level"] == "state":
                         rows.append({"code": code, "basis": r["basis"], "date": pd.Timestamp(r["date"]),
@@ -79,7 +84,8 @@ def main():
         refs.append(pd.DataFrame({"code": code, "date": pd.to_datetime(p[cols["date"]]).dt.tz_localize(None).dt.normalize(),
                                   "solar": p[cols["solar"]].astype(float), "wind": p[cols["wind"]].astype(float)}))
     ref = pd.concat(refs)
-    res = {"window": [a.start, a.end], "cea_missing_days": missing, "refused_units_column": [cols["solar"], cols["wind"]],
+    res = {"window": [a.start, a.end], "cea_missing_days": missing, "cea_unverified_days": unverified,
+           "refused_units_column": [cols["solar"], cols["wind"]],
            "comparison": compare(cea, ref)}
     (out / "basis_check.json").write_text(json.dumps(res, indent=2))
     for r in res["comparison"]:
