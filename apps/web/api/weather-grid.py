@@ -1,12 +1,16 @@
 """GET /v1/weather/grid?valid_time&bbox=minlon,minlat,maxlon,maxlat[&vars=ghi,t2m,ws100][&model=ifs]  (contract weather/v1)."""
 from __future__ import annotations
 
+import sys
 from http.server import BaseHTTPRequestHandler
+from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 import numpy as np
 import pandas as pd
-from _common import load_grids, send
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # Vercel does not put api/ on sys.path
+from _common import load_grids, send  # noqa: E402, I001
 
 VARS = {"ghi": "ghi_wm2", "t2m": "t2m_c", "ws100": "ws100"}
 MAX_CELLS = 40_000

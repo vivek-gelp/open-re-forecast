@@ -75,3 +75,17 @@ def test_routes_match_contracts():
     assert rw == {"/v1/plant-forecast": "/api/plant-forecast", "/v1/weather/point": "/api/weather", "/v1/weather/grid": "/api/weather-grid"}
     for dest in rw.values():
         assert (API / f"{dest.split('/')[-1]}.py").exists()
+
+
+def test_functions_import_like_vercel(tmp_path):
+    """Vercel loads api/<name>.py by file path with only the task root on sys.path, not api/ itself."""
+    import subprocess
+
+    for name in ("weather", "weather-grid", "plant-forecast"):
+        code = (
+            "import importlib.util, sys\n"
+            f"spec = importlib.util.spec_from_file_location('m', {str(API / (name + '.py'))!r})\n"
+            "spec.loader.exec_module(importlib.util.module_from_spec(spec))\n"
+        )
+        r = subprocess.run([sys.executable, "-I", "-c", code], cwd=tmp_path, capture_output=True, text=True)
+        assert r.returncode == 0, f"{name}: {r.stderr[-400:]}"

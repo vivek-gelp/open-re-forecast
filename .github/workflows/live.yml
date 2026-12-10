@@ -58,7 +58,7 @@ jobs:
           find /tmp/site -name '__pycache__' -prune -exec rm -rf {} + ; find /tmp/site -name 'test_*.py' -delete
           if [ -d /tmp/site-data/grids ]; then mkdir -p /tmp/site/data/grids && cp /tmp/site-data/grids/*.npz /tmp/site/data/grids/; fi
           git checkout --orphan "tmp-$TARGET" && git rm -rfq . && git clean -fdxq
-          cp -r /tmp/site/. . && python3 -c "import json; d=json.load(open('vercel.json')); d['outputDirectory']='.'; d['functions']={'api/*.py': {'includeFiles': '{layers,features,data/grids}/**', 'maxDuration': 30}}; json.dump(d, open('vercel.json','w'), indent=2)"
+          cp -r /tmp/site/. . && python3 -c "import json; d=json.load(open('vercel.json')); d['outputDirectory']='.'; d['functions']={'api/*.py': {'includeFiles': '{api,layers,features,data/grids}/**', 'maxDuration': 30}}; json.dump(d, open('vercel.json','w'), indent=2)"
           mkdir -p data/forecast && cp /tmp/site-data/forecast/latest.json data/forecast/latest.json
           git add -A && git commit -qm "site: ${GITHUB_SHA::7} + forecast $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -f origin "HEAD:refs/heads/$TARGET"

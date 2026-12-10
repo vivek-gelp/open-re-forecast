@@ -1,11 +1,15 @@
 """GET /api/plant-forecast  (contract plant-forecast/v1; Bearer token from PLANT_API_TOKENS)."""
 from __future__ import annotations
 
+import sys
 from http.server import BaseHTTPRequestHandler
+from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 import pandas as pd
-from _common import authorized, load_grids, send  # noqa: I001
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # Vercel does not put api/ on sys.path
+from _common import authorized, load_grids, send  # noqa: E402, I001
 
 
 def handle(q: dict, headers) -> tuple[int, dict]:
