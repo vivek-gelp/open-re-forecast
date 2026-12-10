@@ -16,4 +16,4 @@ Launch target 15 Jan 2027. Tick only with a link or screenshot.
 | Usage analytics | open | Vercel Web Analytics toggle (dashboard, Vivek) |
 | Report wrong data | open | needs a public contact address or form (Vivek to choose) |
 | Budget alert | open | Vercel spend alert (Hobby plan is free; set if upgraded) |
-| Repo public | open | spec promises open code; repo is private (Vivek's call) |
+| Repo public | open | spec promises open code; repo is private (Vivek's call). Before it opens, real CEA reports used as test samples (`data/sources/cea_re/samples/`) must be replaced by synthetic workbooks of the same layout (derived numbers only may be published) |
