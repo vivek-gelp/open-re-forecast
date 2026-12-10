@@ -3,8 +3,14 @@ energy at least 20% better (NMAE) than persistence?
 
 Actuals: RE-FUSED state-day panel (Grid-India PSP derived, CC BY 4.0).
 Weather: Open-Meteo archived ECMWF IFS day-ahead runs (research use only).
-States: Rajasthan, Gujarat, Tamil Nadu. Two windows: last 90 days of the
-panel (monsoon) and Jan-Mar 2026 (dry season).
+States: Rajasthan, Gujarat, Tamil Nadu.
+
+Windows. RE-FUSED state solar/wind (CEA daily RE report) ends 18 Nov 2025.
+The model choice (solar: rolling median scale; wind: rolling least squares on
+the cube root of the turbine proxy) was made after looking at the dev window
+21 Aug - 18 Nov 2025 (run 48558799182, docs/decisions/0004). The verdict is
+judged only on held-out windows the model was not tuned on: Jan-Mar 2025
+(dry season, solar-led) and May-Jul 2025 (monsoon onset, wind season).
 
 Timing rule. A day-ahead schedule for day d is issued on the morning of d-1,
 when Grid-India's report for d-2 is the latest available. So the "realistic"
@@ -25,6 +31,7 @@ from data.sources import open_meteo, re_fused
 from features.accuracy import nmae, skill
 from features.day_ahead import (
     rolling_calibrated_forecast,
+    rolling_ols_forecast,
     solar_proxy,
     wind_power_proxy,
 )
@@ -33,6 +40,10 @@ from layers.state_points import POINTS
 STATE_NAMES = {"IN-RJ": ["rajasthan", "rj"], "IN-GJ": ["gujarat", "gj"], "IN-TN": ["tamil nadu", "tamilnadu", "tn"]}
 STOP_SKILL = 0.20
 CAL_DAYS = 21
+DEV = ("2025-08-21", "2025-11-18")
+HELD_OUT = [("2025-01-01", "2025-03-31"), ("2025-05-01", "2025-07-31")]
+WX_RANGE = ("2024-12-01", "2025-11-18")
+_WX_CACHE: dict = {}
 
 
 def match_state(values: pd.Series, names: list[str]) -> str:
@@ -47,16 +58,23 @@ def match_state(values: pd.Series, names: list[str]) -> str:
     raise KeyError(f"No entity matches {names}; entities: {sorted(vals)}")
 
 
+def _weather(lat, lon):
+    """One fetch per point for the whole backtest range, reused by every window."""
+    if (lat, lon) not in _WX_CACHE:
+        _WX_CACHE[(lat, lon)] = open_meteo.day_ahead_hourly(lat, lon, *WX_RANGE)
+    return _WX_CACHE[(lat, lon)]
+
+
 def weather_proxies(state: str, start: str, end: str) -> tuple[pd.DataFrame, set]:
     methods, solar, wind = set(), [], []
     for lat, lon in POINTS[state]["solar"]:
-        df, m = open_meteo.day_ahead_hourly(lat, lon, start, end)
+        df, m = _weather(lat, lon)
         methods.add(m)
-        solar.append(solar_proxy(df["shortwave_radiation"]))
+        solar.append(solar_proxy(df.loc[start:end, "shortwave_radiation"]))
     for lat, lon in POINTS[state]["wind"]:
-        df, m = open_meteo.day_ahead_hourly(lat, lon, start, end)
+        df, m = _weather(lat, lon)
         methods.add(m)
-        wind.append(wind_power_proxy(df["wind_speed_100m"]))
+        wind.append(wind_power_proxy(df.loc[start:end, "wind_speed_100m"]))
     return pd.DataFrame({"solar_proxy": pd.concat(solar, axis=1).mean(axis=1),
                          "wind_proxy": pd.concat(wind, axis=1).mean(axis=1)}), methods
 
@@ -71,9 +89,10 @@ def run_window(panel, cols, state, start, end):
     wx, methods = weather_proxies(state, cal_start, end)
     wx.index = wx.index.tz_localize(None).normalize() if wx.index.tz is not None else wx.index.normalize()
     d = p.join(wx, how="left")
-    for tech in ("solar", "wind"):
-        for lag in (1, 2):
-            d[f"{tech}_model_l{lag}"] = rolling_calibrated_forecast(d[tech], d[f"{tech}_proxy"], window=14, lag_days=lag)
+    for lag in (1, 2):
+        d[f"solar_model_l{lag}"] = rolling_calibrated_forecast(d["solar"], d["solar_proxy"], window=14, lag_days=lag)
+        d[f"wind_model_l{lag}"] = rolling_ols_forecast(d["wind"], (d["wind_proxy"] ** (1 / 3)).to_frame(), window=CAL_DAYS, lag_days=lag)
+        for tech in ("solar", "wind"):
             d[f"{tech}_persist_l{lag}"] = d[tech].shift(lag)
     d["re"] = d["solar"] + d["wind"]
     for lag in (1, 2):
@@ -84,7 +103,8 @@ def run_window(panel, cols, state, start, end):
     for tech in ("solar", "wind", "re"):
         for lag in (1, 2):
             em, ep = nmae(d[tech], d[f"{tech}_model_l{lag}"]), nmae(d[tech], d[f"{tech}_persist_l{lag}"])
-            rows.append({"state": state, "entity": ent, "window": f"{start}..{end}", "tech": tech,
+            rows.append({"state": state, "entity": ent, "window": f"{start}..{end}",
+                         "role": "dev" if (start, end) == DEV else "held_out", "tech": tech,
                          "timing": "realistic(d-2)" if lag == 2 else "lenient(d-1)",
                          "nmae_model": round(em, 4), "nmae_persistence": round(ep, 4),
                          "skill": round(skill(em, ep), 3),
@@ -116,10 +136,7 @@ def main():
     cols = re_fused.pick_columns(panel)
     print("columns used:", cols)
 
-    date = pd.to_datetime(panel[cols["date"]])
-    last = date[panel[cols["solar"]].notna()].max().normalize()
-    windows = [((last - pd.Timedelta(days=89)).date().isoformat(), last.date().isoformat()),
-               ("2026-01-01", "2026-03-31")]
+    windows = [DEV, *HELD_OUT]
     scores, daily, methods = [], [], set()
     for s, e in windows:
         for st in POINTS:
@@ -135,10 +152,11 @@ def main():
     scores.to_csv(out / "scores.csv", index=False)
     if daily:
         pd.concat(daily).to_csv(out / "daily.csv")
-    real = scores[(scores.get("timing") == "realistic(d-2)") & (scores.get("tech") == "re")]
+    real = scores[(scores.get("timing") == "realistic(d-2)") & (scores.get("tech") == "re") & (scores.get("role") == "held_out")]
     verdict = "PASS" if len(real) and (real["skill"] >= STOP_SKILL).all() else "FAIL or partial"
     meta = {"columns_used": cols, "weather_methods": sorted(methods), "windows": windows,
-            "stop_rule": f"skill >= {STOP_SKILL} vs persistence on solar+wind, realistic timing, every state and window",
+            "stop_rule": f"skill >= {STOP_SKILL} vs persistence on solar+wind, realistic timing, every state, held-out windows only",
+            "held_out_skill": real[["state", "window", "skill"]].to_dict("records") if len(real) else [],
             "verdict": verdict}
     (out / "summary.json").write_text(json.dumps(meta, indent=2, default=str))
     print(scores.to_string())

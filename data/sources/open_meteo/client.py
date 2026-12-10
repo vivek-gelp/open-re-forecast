@@ -17,15 +17,19 @@ HIST = "https://historical-forecast-api.open-meteo.com/v1/forecast"
 VARS = ("shortwave_radiation", "wind_speed_100m", "temperature_2m")
 
 
-def _get(url, params, tries=4):
+def _get(url, params, tries=3, timeout=300):
     for i in range(tries):
-        r = requests.get(url, params=params, timeout=120)
+        try:
+            r = requests.get(url, params=params, timeout=timeout)
+        except requests.exceptions.Timeout:
+            time.sleep(15 * (i + 1))
+            continue
         if r.status_code == 429:
             time.sleep(10 * (i + 1))
             continue
         r.raise_for_status()
         return r.json()
-    r.raise_for_status()
+    raise TimeoutError(f"{url} gave no answer after {tries} tries")
 
 
 def day_ahead_hourly(lat: float, lon: float, start: str, end: str, model: str = "ecmwf_ifs025") -> tuple[pd.DataFrame, str]:

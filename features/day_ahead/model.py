@@ -35,3 +35,28 @@ def rolling_calibrated_forecast(actual: pd.Series, proxy: pd.Series, window: int
     ratio = (actual / proxy.replace(0, np.nan)).replace([np.inf, -np.inf], np.nan)
     k = ratio.shift(lag_days).rolling(window, min_periods=max(3, window // 2)).median()
     return proxy * k
+
+
+def rolling_ols_forecast(actual: pd.Series, features: pd.DataFrame, window: int = 21, lag_days: int = 2,
+                         min_obs: int = 10) -> pd.Series:
+    """forecast[d] = a + b.x[d], with a, b fitted by least squares on days d-lag-window+1 .. d-lag.
+
+    Used for wind, where a multiplicative scale explodes when the proxy is near
+    zero (seen in the M1 dev window). Output is clipped at zero.
+    """
+    y = actual.astype(float).to_numpy()
+    x = features.astype(float).to_numpy()
+    out = np.full(len(y), np.nan)
+    for i in range(len(y)):
+        j = i - lag_days
+        lo = j - window + 1
+        if lo < 0 or np.isnan(x[i]).any():
+            continue
+        ys, xs = y[lo:j + 1], x[lo:j + 1]
+        m = ~np.isnan(ys) & ~np.isnan(xs).any(axis=1)
+        if m.sum() < min_obs:
+            continue
+        a = np.c_[np.ones(m.sum()), xs[m]]
+        coef, *_ = np.linalg.lstsq(a, ys[m], rcond=None)
+        out[i] = max(0.0, coef[0] + x[i] @ coef[1:])
+    return pd.Series(out, index=actual.index)
