@@ -1,0 +1,48 @@
+{
+ "cea_daily_renewable": {
+  "url": "https://cea.nic.in/reports/external/daily-renewable?lang=en",
+  "status": 200,
+  "ctype": "text/html; charset=utf-8",
+  "bytes": 883893
+ },
+ "scripts": [
+  "https://gen-re.cea.gov.in/renewables/public/front/js/bootstrapValidator.min.js",
+  "https://gen-re.cea.gov.in/renewables/public/front/js/chartcustom.js",
+  "https://gen-re.cea.gov.in/renewables/public/front/js/custom.js",
+  "https://gen-re.cea.gov.in/renewables/public/front/js/dataTables.buttons.min.js",
+  "https://gen-re.cea.gov.in/renewables/public/front/js/datatables.min.js",
+  "https://gen-re.cea.gov.in/renewables/public/front/js/daterangepicker.min.js",
+  "https://gen-re.cea.gov.in/renewables/public/front/js/jquery-3.7.1.min.js",
+  "https://gen-re.cea.gov.in/renewables/public/front/js/main.js",
+  "https://gen-re.cea.gov.in/renewables/public/front/js/moment.js",
+  "https://gen-re.cea.gov.in/renewables/public/front/vendor/apexcharts/apexcharts.min.js",
+  "https://gen-re.cea.gov.in/renewables/public/front/vendor/bootstrap/js/bootstrap.bundle.min.js",
+  "https://gen-re.cea.gov.in/renewables/public/front/vendor/chart.js/chart.umd.js",
+  "https://gen-re.cea.gov.in/renewables/public/front/vendor/echarts/echarts.min.js"
+ ],
+ "api_paths": [],
+ "dgr2-2026-12-09.xls": {
+  "url": "https://npp.gov.in/public-reports/cea/daily/dgr/09-12-2026/dgr2-2026-12-09.xls",
+  "status": 200,
+  "ctype": "application/vnd.ms-excel",
+  "bytes": 382976
+ },
+ "dgr17-2026-12-09.xls": {
+  "url": "https://npp.gov.in/public-reports/cea/daily/dgr/09-12-2026/dgr17-2026-12-09.xls",
+  "status": 200,
+  "ctype": "application/vnd.ms-excel",
+  "bytes": 11264
+ },
+ "dgr2-2026-12-08.xls": {
+  "url": "https://npp.gov.in/public-reports/cea/daily/dgr/08-12-2026/dgr2-2026-12-08.xls",
+  "status": 200,
+  "ctype": "application/vnd.ms-excel",
+  "bytes": 383488
+ },
+ "dgr17-2026-12-08.xls": {
+  "url": "https://npp.gov.in/public-reports/cea/daily/dgr/08-12-2026/dgr17-2026-12-08.xls",
+  "status": 200,
+  "ctype": "application/vnd.ms-excel",
+  "bytes": 11264
+ }
+}
