@@ -55,18 +55,23 @@ def ingest(data: Path, days: int, today: date) -> tuple[pd.DataFrame, list[str],
             if r["level"] == "state":
                 new.append({c: r.get(c) for c in CLEAN_COLS})
     if new:
-        merged = pd.concat([old, pd.DataFrame(new)], ignore_index=True)
-        # IN-DH can appear as two rows on older reports: add them up per day and basis
+        fresh = pd.DataFrame(new)
+        fresh["date"] = fresh["date"].astype(str)
         num = ["solar_mu", "wind_mu", "other_re_mu", "total_re_mu"]
         keys = ["state_code", "date", "basis"]
-        merged = merged.drop_duplicates(keys + ["source_url", "solar_mu", "wind_mu"], keep="last")
-        agg = merged.groupby(keys, as_index=False).agg({**{c: "sum" for c in num},
+        # IN-DH can print as two rows: add them up within this parse only
+        fresh = fresh.groupby(keys, as_index=False).agg({**{c: "sum" for c in num},
                                                          **{c: "last" for c in CLEAN_COLS if c not in num + keys}})
-        if agg[num].lt(0).any().any() or (agg["total_re_mu"] > 2000).any():
+        if fresh[num].lt(0).any().any() or (fresh["total_re_mu"] > 2000).any():
             raise ValueError("truth out of range (negative, or > 2000 MU for one state-day)")
+        # a re-fetched day replaces what was stored for that day and source, never adds to it
+        redo = set(fresh["date"])
+        old["date"] = old["date"].astype(str)
+        keep = old[~(old["date"].isin(redo) & old["source_id"].eq(fresh["source_id"].iloc[0]))]
+        merged = pd.concat([keep, fresh], ignore_index=True) if len(keep) else fresh
         clean_path.parent.mkdir(parents=True, exist_ok=True)
-        agg[CLEAN_COLS].sort_values(keys).to_csv(clean_path, index=False)
-        old = agg
+        merged[CLEAN_COLS].sort_values(keys).to_csv(clean_path, index=False)
+        old = merged
     return old, missing, unverified
 
 
@@ -91,14 +96,28 @@ def run(data: Path, days: int, today: date, basis: str | None) -> dict:
                   "last_day": None if t.empty else max(t["date"]).isoformat(), "missing_recent_days": missing,
                   "unverified_days": unverified},
         "forecasts_scored": len(history), "forecasts_excluded": sorted(skip),
-        "note": "Backup truth (decision 0011). Grid-India PSP scoring replaces it when that feed runs.",
+        "note": ("Backup truth (decision 0011). Grid-India PSP scoring replaces it when that feed runs. "
+                 "Persistence uses actuals from two days before, which a D+2 forecast could not have seen, "
+                 "so the D+2 comparison is harder on our forecast than it should be."),
         "scores": by_basis[basis] if basis else None,
         "unpublished_by_basis": None if basis else by_basis,
     }
-    dest = data / "scores" / "latest.json"
+    dest = data / "scores" / "latest.json"  # full, stays on the private live-data branch
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(out, indent=1, default=str))
+    (data / "scores" / "public.json").write_text(json.dumps(public_view(out), indent=1, default=str))
     return out
+
+
+def public_view(out: dict) -> dict:
+    """What the site may show. Until a basis is published, no forecast or actual numbers at all."""
+    pub = {k: out[k] for k in ("contract", "generated_at", "published", "basis", "truth", "note")}
+    if out["published"]:
+        pub["scores"] = out["scores"]
+    else:
+        ub = out["unpublished_by_basis"] or {}
+        pub["matched_forecast_days"] = max((len((v or {}).get("days", [])) for v in ub.values()), default=0)
+    return pub
 
 
 def main():

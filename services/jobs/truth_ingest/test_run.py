@@ -56,3 +56,51 @@ def test_report_without_totals_is_skipped_not_scored(tmp_path, monkeypatch):
     truth, missing, unverified = job.ingest(tmp_path, days=1, today=date(2025, 10, 15))
     assert truth.empty and missing == []
     assert unverified[0]["date"] == "2025-10-14" and "no totals" in unverified[0]["reason"]
+
+
+def test_refetched_day_replaces_stored_rows_not_added(tmp_path, monkeypatch):
+    monkeypatch.setattr(job.cea_re, "fetch_day", _fake_fetch)
+    job.ingest(tmp_path, days=1, today=date(2026, 12, 10))
+    p = tmp_path / "truth" / "clean" / "cea_re.csv"
+    first = pd.read_csv(p)
+    edited = first.copy()  # a stored row that differs from the fresh parse (revised report, hand fix)
+    edited.loc[edited["state_code"] == "IN-RJ", ["solar_mu", "total_re_mu"]] += 1.0
+    edited.to_csv(p, index=False)
+    job.ingest(tmp_path, days=1, today=date(2026, 12, 10))
+    again = pd.read_csv(p)
+    assert len(again) == len(first)
+    key = ["state_code", "date", "basis"]
+    pd.testing.assert_frame_equal(again.sort_values(key).reset_index(drop=True)[["solar_mu", "total_re_mu"]],
+                                  first.sort_values(key).reset_index(drop=True)[["solar_mu", "total_re_mu"]])
+
+
+def test_two_row_territory_is_summed_once_across_runs(tmp_path, monkeypatch):
+    monkeypatch.setattr(job.cea_re, "fetch_day", _fake_fetch)
+    job.ingest(tmp_path, days=1, today=date(2026, 5, 25))
+    once = pd.read_csv(tmp_path / "truth" / "clean" / "cea_re.csv")
+    p = tmp_path / "truth" / "clean" / "cea_re.csv"
+    e = once.copy()
+    e.loc[e["state_code"] == "IN-DH", "total_re_mu"] += 0.5  # stored version differs
+    e.to_csv(p, index=False)
+    job.ingest(tmp_path, days=1, today=date(2026, 5, 25))
+    twice = pd.read_csv(p)
+    dh = lambda t: t[t["state_code"] == "IN-DH"].sort_values("basis")["total_re_mu"].tolist()  # noqa: E731
+    assert dh(twice) == dh(once)
+
+
+def test_public_file_hides_numbers_until_published(tmp_path, monkeypatch):
+    monkeypatch.setattr(job.cea_re, "fetch_day", _fake_fetch)
+    (tmp_path / "forecast" / "history").mkdir(parents=True)
+    f = json.loads(FC.read_text())
+    f["issue_time"] = "2026-12-07T16:37:09+00:00"
+    f["states"]["IN-RJ"]["days"][0]["date"] = "2026-12-09"
+    (tmp_path / "forecast" / "history" / "a.json").write_text(json.dumps(f))
+    job.run(tmp_path, days=3, today=date(2026, 12, 10), basis=None)
+    pub = json.loads((tmp_path / "scores" / "public.json").read_text())
+    assert pub["published"] is False and pub["matched_forecast_days"] >= 1
+    def keys(o):
+        return set(o) | set().union(*(keys(v) for v in o.values() if isinstance(v, dict))) if isinstance(o, dict) else set()
+    assert not keys(pub) & {"days", "summary", "scores", "unpublished_by_basis", "solar_actual", "nmae"}
+    job.run(tmp_path, days=3, today=date(2026, 12, 10), basis="geographic")
+    pub = json.loads((tmp_path / "scores" / "public.json").read_text())
+    assert pub["published"] is True and "summary" in pub["scores"] and "unpublished_by_basis" not in pub

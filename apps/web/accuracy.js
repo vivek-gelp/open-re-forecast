@@ -17,7 +17,7 @@
   const skillText = (k) => (k == null ? "n/a" : Math.abs(Math.round(k * 100)) + (k >= 0 ? "% better" : "% worse"));
   const basisText = { geographic: "all plants in the state", state_control_area: "state control area" };
   if (!s.published) {
-    const n = Math.max(0, ...Object.values(s.unpublished_by_basis || {}).map((b) => ((b && b.days) || []).length)); // same days under each basis
+    const n = s.matched_forecast_days || 0;
     box.innerHTML = `<h2>Live daily scoring</h2><p class="warn">Collecting: ${n} forecast-days already matched to ${esc(t.name || "actuals")} up to ${esc(t.last_day || "n/a")}. ` +
       "Scores will be published once we have confirmed which of the report's two state totals matches the actuals the model was calibrated on.</p>";
     return;
