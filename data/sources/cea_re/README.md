@@ -36,7 +36,7 @@ Safeguards before scoring:
 - A wholly blank row is skipped as missing, not read as zeros, so the region totals check catches it.
 - Some days come in a different layout: one flat `Sheet1` with no region or All India totals. 14 Oct 2025 is an example, kept as a sample. That layout cannot be checked, so `parse_report` raises `LayoutError` (a kind of `ParseError`) and the day is not used.
 - Scoring uses the geographic basis (the `Generation` sheet). It matches RE-FUSED exactly (decision 0013). The control-area basis is kept but not scored: Rajasthan solar on 9 Dec was 159.4 MU on one and 34.76 MU on the other.
-- On some days the sheet's own totals don't add up (14 and 15 Nov 2025: regions add to about 6 MU more than All India). `parse_report` raises `ParseError` for those days.
+- On some days the sheet's own totals don't add up (14 and 15 Nov 2025: regions add to about 6 MU more than All India). `parse_report` raises `TotalsError` (a kind of `ParseError`) for those days. Ingest skips and lists them (decision 0014).
 
 ## Data freshness
 Daily, for the previous day. Covers 2026-05 back at least (older dates untested). No open licence is stated: publish derived numbers only, with attribution to CEA, and keep the raw files out of any public repo.

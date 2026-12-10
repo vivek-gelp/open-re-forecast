@@ -4,6 +4,7 @@ from datetime import date
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 from data.sources import cea_re
 from services.jobs.truth_ingest import run as job
@@ -107,3 +108,37 @@ def test_public_file_hides_numbers_until_published(tmp_path, monkeypatch):
     # CEA terms: derived numbers only, so no printed actuals or persistence values in the public file
     assert not keys(pub) & {"days", "solar_actual", "wind_actual", "solar_persist", "wind_persist"}
     assert "solar_actual" not in json.dumps(pub)
+
+
+def _tamper(src, dest):
+    import openpyxl
+    if Path(src) != Path(dest):
+        shutil.copy(src, dest)
+    wb = openpyxl.load_workbook(dest)
+    for row in wb["Generation"].iter_rows():
+        if "Rajasthan" in str(row[0].value):
+            row[2].value = 200.0
+    wb.save(dest)
+
+
+def test_day_failing_its_own_totals_is_skipped_and_listed(tmp_path, monkeypatch):
+    def fetch(d, raw):
+        got = _fake_fetch(d, raw)
+        if got and d == date(2026, 12, 9):
+            _tamper(got[0], got[0])
+        return got
+    monkeypatch.setattr(job.cea_re, "fetch_day", fetch)
+    truth, missing, unverified = job.ingest(tmp_path, days=2, today=date(2026, 12, 10))
+    assert set(truth["date"]) == {"2026-12-08"}
+    assert unverified == [{"date": "2026-12-09", "reason": unverified[0]["reason"]}] and "Rajasthan" in unverified[0]["reason"]
+
+
+def test_every_day_failing_totals_stops_the_run(tmp_path, monkeypatch):
+    def fetch(d, raw):
+        got = _fake_fetch(d, raw)
+        if got:
+            _tamper(got[0], got[0])
+        return got
+    monkeypatch.setattr(job.cea_re, "fetch_day", fetch)
+    with pytest.raises(cea_re.TotalsError):
+        job.ingest(tmp_path, days=3, today=date(2026, 12, 10))

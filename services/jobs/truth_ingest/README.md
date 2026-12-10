@@ -28,9 +28,9 @@ data/sources/cea_re, features/accuracy, pandas.
 ## How it fails
 - Scores are published on CEA's geographic basis (`PUBLISH_BASIS`). It matches the calibration truth, RE-FUSED, exactly (decision 0013). Setting it back to `None` unpublishes them: `public.json` then holds no numbers and the page says scores are being collected.
 - These stop the run, and nothing is committed:
-  - a parse failure (the report's own totals don't add up, an unknown state name, the wrong date in the file)
+  - a structure failure: an unknown state name, the wrong date in the file, a missing column, or every fetched report failing its own totals
   - a value out of range (negative, or more than 2000 MU for one state-day)
-- A report in the flat layout without totals (`LayoutError`) is kept raw, listed in `truth.unverified_days` with the reason, and not scored. It doesn't stop the run.
+- A report in the flat layout without totals (`LayoutError`), or one whose own totals don't add up (`TotalsError`), is kept raw, listed in `truth.unverified_days` with the reason, and not scored. It doesn't stop the run (decision 0014).
 - A report that isn't published yet is listed in `truth.missing_recent_days` and retried on the next run, since each run checks 10 days.
 - Re-running is safe: a re-fetched day replaces the stored rows for that day and source, never adds to them. Two-row territories (IN-DH) are summed within one parse only.
 - Raw CEA files live on the private `live-data` branch. They must move to the private data repo before this repo goes public (docs/release.md).
