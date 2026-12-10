@@ -9,5 +9,5 @@ Date: 10 Dec 2026. From the rival tools and data sources briefing (https://claud
 - Truth: Grid-India reports, RE-FUSED (state RE to 18 Nov 2025), Mendeley y58jknpgs8 (hourly all-India, CC BY 4.0, Sep 2021 - Jun 2025) for 15-min/hourly shape.
 - Scoring: the accuracy page reports per-15-min-block error in percent and, for plant forecasts, in rupees of DSM deviation charges.
 
-## Added: Indian government sites block foreign runners
-Grid-India, CERC, MERIT, Vidyut PRAVAH and data.gov.in refuse connections from US-hosted machines, including default GitHub Actions runners (country register thread, 10 Dec 2026). The M4 Grid-India ingest therefore needs an India-hosted runner (a small VM in an Indian cloud region, or a self-hosted Actions runner). The project-wide source register is renewables-globe `data/registry/sources.csv` (contract `docs/contracts/sources-v1.md`), read through its API.
+## Added: can our jobs reach Indian government sites? (unconfirmed)
+Grid-India, CERC, MERIT, Vidyut PRAVAH and data.gov.in refused connections from the country register thread's host. ctuil.in worked from a default GitHub-hosted runner. Nobody has tested the five from GitHub Actions yet. Before M4, run a reachability probe from Actions; only if it fails, use an India-hosted runner (small VM in an Indian region or a self-hosted runner). The project-wide source register is renewables-globe `data/registry/sources.csv` (contract `docs/contracts/sources-v1.md`), read through its API.
