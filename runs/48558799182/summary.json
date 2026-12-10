@@ -1,0 +1,25 @@
+{
+  "columns_used": {
+    "state": "entity",
+    "date": "date",
+    "solar": "re_all_solar_gwh",
+    "wind": "re_all_wind_gwh",
+    "demand": "dem_energy_met_gwh"
+  },
+  "weather_methods": [
+    "historical_forecast:ecmwf_ifs025",
+    "previous_runs_day1:ecmwf_ifs025"
+  ],
+  "windows": [
+    [
+      "2025-08-21",
+      "2025-11-18"
+    ],
+    [
+      "2026-01-01",
+      "2026-03-31"
+    ]
+  ],
+  "stop_rule": "skill >= 0.2 vs persistence on solar+wind, realistic timing, every state and window",
+  "verdict": "FAIL or partial"
+}
