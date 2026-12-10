@@ -16,4 +16,4 @@ Each milestone is a vertical slice from data source to screen, 1 to 3 days, endi
 
 Weather sources, nowcast inputs and scoring follow docs/decisions/0005.
 
-Current: M1.
+Current: M1 done (decision 0006: 5 of 6 held-out state-windows pass; Tamil Nadu monsoon wind needs the blend). Next: M2.
