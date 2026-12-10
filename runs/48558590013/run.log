@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/open-re-forecast/open-re-forecast/services/jobs/backtest/run.py", line 145, in <module>
+    main()
+  File "/home/runner/work/open-re-forecast/open-re-forecast/services/jobs/backtest/run.py", line 105, in main
+    dest = re_fused.download_panel(Path(args.raw))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/open-re-forecast/open-re-forecast/data/sources/re_fused/fetch.py", line 47, in download_panel
+    raise RuntimeError(f"No parquet in Zenodo record {RECORD}; files: "
+RuntimeError: No parquet in Zenodo record 23685972; files: ['README.md', 'CHECKSUMS_SHA256.txt', 'RE-FUSED_India_Datasets_v1.1.zip', 'RE-FUSED_Code_Results_Logs_v1.1.zip', 'RE-FUSED_Large_Results_v1.1_part2of4.zip', 'RE-FUSED_Large_Results_v1.1_part3of4.zip', 'RE-FUSED_Large_Results_v1.1_part1of4.zip', 'RE-FUSED_Large_Results_v1.1_part4of4.zip']
