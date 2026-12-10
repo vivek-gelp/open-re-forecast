@@ -1,22 +1,22 @@
 # nowcast
 
 ## Purpose
-0-6 h solar nowcast per state from satellite cloud motion (starting from Open Climate Fix Cloudcasting), refreshed every 15 min.
+0-6 h solar nowcast per state from satellite cloudiness, for sudden cloud and ramp warnings. v0 = persistence of the satellite clear-sky index blended into NWP as lead time grows; v1 adds cloud motion.
 
 ## Inputs
-`data/sources/satellite`, latest NWP for blending.
+Satellite GHI at cluster points (Open-Meteo satellite radiation for research replay; Himawari/INSAT direct for live), clear-sky GHI (pvlib), NWP forecast.
 
 ## Outputs
-Per-state 15-min solar MW for the next 6 h with p10/p90.
+`clear_sky_index`, `persistence_nowcast`, `blend_weight`, `ramp_events`.
 
 ## How to run and test
-Planned.
+`python -m pytest features/nowcast`; replay: `services/jobs/nowcast_replay`.
 
 ## Depends on
-satellite source, model weights.
+pandas, numpy; layers/weather_points for clear-sky.
 
 ## How it fails
-Stale imagery: falls back to NWP and labels it.
+At dawn and dusk the clear-sky index is undefined (clear-sky < 50 W/m2) and is left empty; the nowcast falls back to NWP there.
 
 ## Owner and status
-Claude. Planned (M3 replay, M7 live).
+Claude. Active (M3).
