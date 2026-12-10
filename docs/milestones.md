@@ -16,4 +16,4 @@ Each milestone is a vertical slice from data source to screen, 1 to 3 days, endi
 
 Weather sources, nowcast inputs and scoring follow docs/decisions/0005.
 
-Current: M1 done (decision 0006: 5 of 6 held-out state-windows pass; Tamil Nadu monsoon wind needs the blend). Next: M2.
+Current (10 Dec 2026): M1, M2, M3 (replay, decision 0010), M5 (daily demand), M6 (three states share the same adapters), M8 (APIs) merged; production site live. Open: M4 truth feed (route to Grid-India data), M7 live nowcast (licensed satellite + cloud motion), M9 checklist in docs/release.md.
