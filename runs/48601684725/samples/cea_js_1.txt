@@ -1,0 +1,13 @@
+
+---
+/**
+ * custom.js
+ * All page JavaScript for the renewable-energy dashboard.
+ *
+ * Requires window.APP_CONFIG, defined in the Blade template BEFORE this file loads
+ * (see the snippet shared with this file). Load order: jQuery, moment, daterangepicker,
+ * ApexCharts, Chart.js, ECharts, jsPDF, then custom.js.
+ */
+
+const CFG = window.APP_CONFIG || {};
+const 
