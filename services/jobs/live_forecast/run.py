@@ -121,8 +121,10 @@ def main():
         "demand_method": "Daily energy met and peak demand from a temperature and calendar model fitted on 2019-2024 Grid-India "
                      "data (RE-FUSED); not yet anchored to recent actuals, typical error 4-9%. Evening gap = peak demand minus "
                      "average wind 6-10 pm (solar is zero then).",
-    "method": "Per-model 15-min solar (clear-sky-shaped GHI) and wind (turbine curve on 100 m wind) at cluster points, "
-                  "scaled by state capacity and a factor fitted on Aug-Nov 2025 actuals; models averaged; p10/p90 from a "
+        "band_method": "provisional: fixed +/-20% solar, +/-35% wind, widened by model spread; NOT calibrated percentiles",
+        "scored": False,
+        "method": "Per-model 15-min solar (clear-sky-shaped GHI) and wind (turbine curve on 100 m wind) at cluster points, "
+                  "scaled by state capacity and fixed factors fitted on Jan-Nov 2025 actuals (not recalibrated daily yet); models averaged; p10/p90 from a "
                   "provisional band widened by model spread.",
         "attribution": "Weather: ECMWF open data (CC BY 4.0), NOAA GFS. Capacity: MNRE. "
                        "Calibration actuals: RE-FUSED (CC BY 4.0) from CEA/Grid-India.",

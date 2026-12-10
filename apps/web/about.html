@@ -10,7 +10,7 @@
 <li>Twice a day we take the newest runs of three global weather models: ECMWF IFS, ECMWF AIFS (machine-learning) and NOAA GFS.</li>
 <li>At the main solar parks and wind belts of each state we read solar radiation, 100 m wind and temperature, and spread each model's hourly or 3-6 hourly values into 15-minute blocks using the clear-sky sun curve.</li>
 <li>Solar output scales with radiation; wind output follows a turbine power curve. Both are scaled by the state's installed capacity (MNRE) and a factor fitted on past actual generation.</li>
-<li>The models are averaged into one forecast. The shaded band shows a provisional p10 to p90 range, widened where the models disagree.</li>
+<li>The models are averaged into one forecast. The shaded band is a provisional range: a fixed ±20% for solar and ±35% for wind, widened where the models disagree. It is not yet a calibrated 10% to 90% chance; the fields keep the names p10 and p90 so that they can become calibrated without a change of format.</li>
 </ol>
 <p class="note">Version 1 limits: cluster points are hand-picked, not every plant; the scale factor was fitted on Aug to Nov 2025 and will be refitted daily once live actuals are ingested; state actuals are published as daily energy, so 15-minute shape can only be checked against all-India data.</p>
 </section>

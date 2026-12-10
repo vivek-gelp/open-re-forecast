@@ -74,7 +74,7 @@ function draw() {
   document.getElementById("asof").textContent =
     `Issued ${new Date(DOC.issue_time).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST. Weather runs: ${runs}.` +
     (DOC.models_failed.length ? ` Not available this run: ${DOC.models_failed.join(", ")}.` : "") +
-    ` Shaded band: p10 to p90 (provisional). Capacity as of ${s.capacity.solar.as_of} (MNRE).`;
+    ` Shaded band: a provisional range (fixed ±20% solar, ±35% wind, widened where models disagree), not calibrated percentiles. This live forecast is not yet scored against actuals (see Accuracy). Capacity as of ${s.capacity.solar.as_of} (MNRE).`;
 }
 
 function footer() {
