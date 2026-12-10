@@ -10,7 +10,7 @@ on:
     - cron: "40 20 * * *"
   workflow_dispatch:
   push:
-    branches: ["main", "m2-*", "m5-*", "m8-*", "fix/**"]
+    branches: ["main", "m*-*", "fix/**"]
     paths: ["services/jobs/live_forecast/**", "features/live_state/**", "data/sources/ecmwf_open/**", "data/sources/gfs/**", "features/demand/**", "features/plant_forecast/**",
             "layers/**", "apps/web/**", "vercel.json", ".github/workflows/live.yml"]
 permissions:
