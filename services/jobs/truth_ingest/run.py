@@ -25,6 +25,7 @@ from features.accuracy import daily_scores
 
 PUBLISH_BASIS: str | None = "geographic"  # matches RE-FUSED exactly (docs/decisions/0013)
 STATES = ("IN-RJ", "IN-GJ", "IN-TN")
+MAX_BAD_TOTALS = 3  # this many reports in the window failing their totals stops the run (decision 0014)
 CLEAN_COLS = ["state_code", "date", "basis", "solar_mu", "wind_mu", "other_re_mu", "total_re_mu",
               "country_code", "source_id", "as_of", "source_url", "fetched_at"]
 
@@ -33,8 +34,8 @@ def ingest(data: Path, days: int, today: date) -> tuple[pd.DataFrame, list[str],
     """Fetch, check and store the last `days` reports. Returns (truth, missing days, unverified days).
 
     A report in a layout without totals, or whose own totals don't add up, is kept raw but
-    not used, and listed as unverified (decision 0014). If no fetched report passes its
-    totals, the run stops: that points to a format change, not one bad day.
+    not used, and listed as unverified (decision 0014). If 3 or more reports in the window,
+    or every fetched report, fail their totals, the run stops: that points to a format change.
     Any other parse error (unknown state, wrong date, missing column) stops the run.
     """
     raw = data / "truth" / "raw"
@@ -62,6 +63,9 @@ def ingest(data: Path, days: int, today: date) -> tuple[pd.DataFrame, list[str],
         for r in rows:
             if r["level"] == "state":
                 new.append({c: r.get(c) for c in CLEAN_COLS})
+    if len(bad_totals) >= MAX_BAD_TOTALS:
+        raise cea_re.TotalsError(f"{len(bad_totals)} reports in the window fail their own totals "
+                                 f"(limit {MAX_BAD_TOTALS - 1}); the format may have changed. First: {bad_totals[0]}")
     if bad_totals and not verified:
         raise bad_totals[0]
     if new:

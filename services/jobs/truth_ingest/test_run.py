@@ -142,3 +142,28 @@ def test_every_day_failing_totals_stops_the_run(tmp_path, monkeypatch):
     monkeypatch.setattr(job.cea_re, "fetch_day", fetch)
     with pytest.raises(cea_re.TotalsError):
         job.ingest(tmp_path, days=3, today=date(2026, 12, 10))
+
+
+def _fetch_with_bad_days(bad_days):
+    def fetch(d, raw):
+        if d in bad_days:  # a report whose totals don't add up
+            out = Path(raw) / "cea_re" / f"Report-{d.isoformat()}.xlsx"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            _tamper(SAMPLES / "Report-2026-12-09.xlsx", out)
+            return out, {"url": "https://example/bad", "fetched_at": "2026-12-10T00:00:00+00:00"}
+        return _fake_fetch(d, raw)
+    return fetch
+
+
+def test_three_bad_totals_days_in_window_stop_the_run(tmp_path, monkeypatch):
+    bad = {date(2026, 12, 7), date(2026, 12, 6), date(2026, 12, 5)}
+    monkeypatch.setattr(job.cea_re, "fetch_day", _fetch_with_bad_days(bad))
+    with pytest.raises(cea_re.TotalsError, match="3 reports"):
+        job.ingest(tmp_path, days=5, today=date(2026, 12, 10))
+
+
+def test_two_bad_totals_days_are_skipped(tmp_path, monkeypatch):
+    bad = {date(2026, 12, 7), date(2026, 12, 6)}
+    monkeypatch.setattr(job.cea_re, "fetch_day", _fetch_with_bad_days(bad))
+    truth, _, unverified = job.ingest(tmp_path, days=5, today=date(2026, 12, 10))
+    assert set(truth["date"]) == {"2026-12-08", "2026-12-09"} and len(unverified) == 2
