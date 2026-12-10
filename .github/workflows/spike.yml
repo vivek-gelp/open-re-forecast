@@ -1,0 +1,48 @@
+name: spike
+# Research jobs run on GitHub's runners (which can reach the public data hosts)
+# and commit their output folder to the spike-results branch for review.
+# Runs on push to spike/** or m*/** branches when job code changes, or by hand.
+on:
+  push:
+    branches: ["m1-*", "spike/**"]
+    paths: ["services/jobs/**", "data/sources/**", "features/**", "layers/**", ".github/workflows/spike.yml"]
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Module to run"
+        default: "services.jobs.backtest.run"
+permissions:
+  contents: write
+concurrency:
+  group: spike-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Run job
+        env:
+          JOB: ${{ inputs.job || 'services.jobs.backtest.run' }}
+        run: |
+          mkdir -p out
+          set -o pipefail
+          python -m "$JOB" --out out 2>&1 | tee out/run.log
+      - name: Publish output to spike-results branch
+        if: always()
+        env:
+          JOB: ${{ inputs.job || 'services.jobs.backtest.run' }}
+        run: |
+          set -e
+          RUN_DIR="runs/${GITHUB_RUN_ID}"
+          mkdir -p /tmp/pub && cp -r out/. /tmp/pub/
+          git config user.name "spike-bot"; git config user.email "spike-bot@users.noreply.github.com"
+          if git fetch origin spike-results 2>/dev/null; then git checkout -B spike-results origin/spike-results; else git checkout --orphan spike-results; git rm -rfq .; fi
+          mkdir -p "$RUN_DIR" && cp -r /tmp/pub/. "$RUN_DIR/"
+          echo "$JOB @ ${GITHUB_SHA} on ${GITHUB_REF_NAME}" > "$RUN_DIR/JOB.txt"
+          git add runs && git commit -qm "spike ${GITHUB_RUN_ID}: $JOB" && git push origin spike-results
