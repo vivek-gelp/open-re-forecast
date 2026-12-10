@@ -74,3 +74,10 @@ def test_run_refuses_upload_without_token(tmp_path, monkeypatch):
     monkeypatch.setattr(m, "HOME", tmp_path)
     monkeypatch.delenv("GH_TRUTH_TOKEN", raising=False)
     assert m.run(1, True) == 2
+
+
+def test_run_refuses_the_code_repo(tmp_path, monkeypatch):
+    monkeypatch.setattr(m, "HOME", tmp_path)
+    monkeypatch.setattr(m, "REPO", "vivek-gelp/open-re-forecast")
+    monkeypatch.setenv("GH_TRUTH_TOKEN", "t")
+    assert m.run(1, True) == 2

@@ -2,7 +2,7 @@
 
 Downloads the NLDC daily Power Supply Position report for each of the last N days,
 keeps the file untouched on this computer, and uploads it with a manifest (URL,
-fetch time, size, sha256) to the repo's `truth-raw` branch, where GitHub Actions
+fetch time, size, sha256) to the private data repo vivek-gelp/open-re-truth-raw, where GitHub Actions
 parses and scores it. Standard library only: needs nothing but Python 3.10+.
 
     python fetch_and_upload.py                 # last 7 days, upload
@@ -30,8 +30,8 @@ from urllib.parse import quote
 UTC = timezone.utc  # noqa: UP017 (Python 3.10 has no datetime.UTC)
 
 BASE = "https://report.grid-india.in/ReportData"
-REPO = os.environ.get("OPEN_RE_TRUTH_REPO", "vivek-gelp/open-re-forecast")
-BRANCH = "truth-raw"
+REPO = os.environ.get("OPEN_RE_TRUTH_REPO", "vivek-gelp/open-re-truth-raw")  # private, data only
+BRANCH = "main"  # of the data repo, which deploys nothing
 UA = "open-re-forecast-truth/1.0 (daily PSP fetch for a public forecast accuracy score)"  # honest, not a browser
 HOME = Path(os.environ.get("OPEN_RE_TRUTH_DIR", Path.home() / "open-re-truth"))
 
@@ -121,6 +121,9 @@ def run(days: int, do_upload: bool, today: date | None = None) -> int:
     today = today or datetime.now(UTC).date()
     raw_dir = HOME / "raw"
     token = os.environ.get("GH_TRUTH_TOKEN", "")
+    if do_upload and REPO.endswith("/open-re-forecast"):
+        print("OPEN_RE_TRUTH_REPO names the code repo; raw files go only to the private data repo", file=sys.stderr)
+        return 2
     if do_upload and not token:
         print("GH_TRUTH_TOKEN is not set; run with --no-upload to test the download only", file=sys.stderr)
         return 2

@@ -10,7 +10,7 @@ grid-india.in daily PSP files (PDF/XLS).
 Raw files with fetch log; cleaned state-day table (solar, wind, demand met, shortage) and all-India 15-min table.
 
 ## How to run and test
-Fetching runs on a computer in India via `services/jobs/grid_india_pc` (Grid-India refuses cloud servers) and uploads raw files to the `truth-raw` branch. The parser comes next, with tests on the first real uploaded files copied into `samples/`.
+Fetching runs on a computer in India via `services/jobs/grid_india_pc` (Grid-India refuses cloud servers) and uploads raw files to the private repo `open-re-truth-raw`. The parser comes next, with tests on the first real uploaded files copied into `samples/`.
 
 ## Depends on
 requests, pandas, pdfplumber.
