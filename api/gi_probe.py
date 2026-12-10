@@ -20,6 +20,12 @@ class handler(BaseHTTPRequestHandler):  # noqa: N801
                 r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=25)
                 body = r.read(3_000_000)
                 out.update(status=r.status, ctype=r.headers.get("content-type"), bytes=len(body), head=body[:3000].decode("latin-1"))
+                pat = parse_qs(urlparse(self.path).query).get("grep", [None])[0]
+                if pat:
+                    import re as _re
+                    out["grep"] = [body[max(0, m.start() - 400): m.end() + 600].decode("latin-1")
+                                   for m in _re.finditer(pat.encode(), body)][:6]
+                    out.pop("head", None)
                 if b".xls" in body:
                     import re
                     out["xls_links"] = sorted(set(re.findall(rb"[\w/:.\-]+\.xlsx?", body)))[:20]
