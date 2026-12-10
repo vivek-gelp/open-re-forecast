@@ -15,7 +15,7 @@ import pandas as pd
 
 
 def _ghi(kind: str, steps: list[int], fields: dict) -> np.ndarray:
-    out = np.full((len(steps),) + fields[steps[0]].shape, np.nan, dtype="float32")
+    out = np.full((len(steps),) + next(iter(fields.values())).shape, np.nan, dtype="float32")
     for i, s in enumerate(steps):
         if i == 0:
             continue
@@ -33,7 +33,10 @@ def build_grid(per_step: dict, run: datetime, kind: str, path: Path) -> Path:
     steps = sorted(per_step)
     ds0 = per_step[steps[0]]
     rad = "ssrd" if kind == "ecmwf" else "sdswrf"
-    fields = {s: per_step[s][rad].values.squeeze().astype("float32") for s in steps}
+    shape = ds0["u100"].values.squeeze().shape
+    # a step without radiation (GFS analysis f000) counts as zero accumulation; its own interval is NaN anyway
+    fields = {s: (per_step[s][rad].values.squeeze().astype("float32") if rad in per_step[s] else np.zeros(shape, "float32"))
+              for s in steps}
     ghi = _ghi(kind, steps, fields)
     ws = np.stack([np.hypot(per_step[s]["u100"].values.squeeze(), per_step[s]["v100"].values.squeeze()) for s in steps])
     t2 = np.stack([per_step[s]["t2m"].values.squeeze() - 273.15 for s in steps])

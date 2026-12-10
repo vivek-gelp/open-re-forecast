@@ -50,7 +50,10 @@ def fetch_models(raw: Path, grid_dir: Path | None = None):
             series, run, label = fn()
             got[key] = {"series": series, "run": run, "label": label}
             if grid_dir is not None:
-                build_grid(grids[key], run, "gfs" if key == "gfs" else "ecmwf", grid_dir / f"{key}.npz")
+                try:  # a grid failure must not drop the model from the state forecast
+                    build_grid(grids[key], run, "gfs" if key == "gfs" else "ecmwf", grid_dir / f"{key}.npz")
+                except Exception as exc:  # noqa: BLE001
+                    print(f"{key} grid FAILED: {exc!r}")
             grids[key] = None
             print(f"{key}: {label}")
         except Exception:  # noqa: BLE001 - keep other models
