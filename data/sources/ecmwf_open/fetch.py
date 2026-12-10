@@ -13,16 +13,18 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from data.sources._grib import open_fields, sample_points
+from data.sources._grib import crop, open_fields, sample_points
 
 MODELS = {"ifs": {"model": "ifs", "steps": list(range(0, 79, 3))},
           "aifs": {"model": "aifs-single", "steps": list(range(0, 79, 6))}}
 PARAMS = ["ssrd", "100u", "100v", "2t"]
 
 
-def parse_step_file(path, points) -> dict:
+def parse_step_file(path, points, grid: dict | None = None, step: int | None = None) -> dict:
     ds = open_fields(path)
     vals = sample_points(ds, points)
+    if grid is not None:
+        grid[step] = crop(ds)
     step_h = float(pd.to_timedelta(ds["ssrd"].step.values).total_seconds() / 3600) if "step" in ds["ssrd"].coords else None
     return {"step_h": step_h, "values": vals}
 
@@ -47,7 +49,7 @@ def to_series(per_step: dict[int, dict], run: datetime, points) -> dict:
     return out
 
 
-def fetch_point_series(key: str, points, raw_dir: Path) -> tuple[dict, datetime, str]:
+def fetch_point_series(key: str, points, raw_dir: Path, grid: dict | None = None) -> tuple[dict, datetime, str]:
     from ecmwf.opendata import Client
 
     cfg = MODELS[key]
@@ -62,7 +64,7 @@ def fetch_point_series(key: str, points, raw_dir: Path) -> tuple[dict, datetime,
         if not target.exists():
             client.retrieve(date=run.strftime("%Y%m%d"), time=run.hour, type="fc", step=s, param=PARAMS, target=str(target))
         manifest.append({"file": target.name, "bytes": target.stat().st_size, "fetched_at": datetime.now(UTC).isoformat()})
-        per_step[s] = parse_step_file(target, points)["values"]
+        per_step[s] = parse_step_file(target, points, grid, s)["values"]
     (dest / "manifest.json").write_text(json.dumps({"model": cfg["model"], "run": run.isoformat(), "source": "data.ecmwf.int",
                                                     "files": manifest}, indent=2))
     return to_series(per_step, run, points), run, f"ECMWF {cfg['model'].upper()} open data {run:%Y-%m-%d %HZ}"

@@ -1,0 +1,22 @@
+# weather_grid
+
+## Purpose
+One compact India grid file per weather model per run (GHI, 100 m wind, 2 m temperature), so plant forecasts and the globe's `weather/v1` can read weather anywhere in India without re-downloading GRIB.
+
+## Inputs
+Per-step datasets cropped by `data/sources/_grib.crop` inside the ECMWF and GFS fetchers (ECMWF 0.25 deg; GFS thinned to 0.5 deg).
+
+## Outputs
+`build_grid()` writes `<model>.npz` (lat, lon, valid_time, interval_h, ghi_wm2, ws100, t2m_c as float16). `load_grid()`, `sample_series(g, lat, lon)` (nearest cell, same columns as point series).
+
+## How to run and test
+`python -m pytest layers/weather_grid` (uses the real IFS sample).
+
+## Depends on
+data/sources/_grib, numpy, pandas.
+
+## How it fails
+float16 rounds GHI to about 0.5 W/m2 at 1000 W/m2, which is below model error. Points outside India return the nearest edge cell; the API rejects them first.
+
+## Owner and status
+Claude. Active (M8).

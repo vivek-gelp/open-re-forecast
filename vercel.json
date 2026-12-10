@@ -1,6 +1,9 @@
 {
   "buildCommand": "",
   "outputDirectory": "apps/web",
+  "functions": {
+    "api/*.py": { "includeFiles": "{layers,features,data/grids}/**", "maxDuration": 30 }
+  },
   "headers": [
     { "source": "/data/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=300" }, { "key": "Access-Control-Allow-Origin", "value": "*" } ] }
   ]

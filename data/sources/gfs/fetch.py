@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 import requests
 
-from data.sources._grib import open_fields, sample_points
+from data.sources._grib import crop, open_fields, sample_points
 
 BASE = "https://nomads.ncep.noaa.gov/cgi-bin/filter_gfs_0p25_1hr.pl"
 STEPS = list(range(0, 79))
@@ -41,8 +41,11 @@ def latest_run(now: datetime | None = None) -> datetime:
     raise RuntimeError("No complete GFS run found in the last 24 h")
 
 
-def parse_step_file(path, points) -> dict:
-    return sample_points(open_fields(path), points)
+def parse_step_file(path, points, grid: dict | None = None, step: int | None = None) -> dict:
+    ds = open_fields(path)
+    if grid is not None:
+        grid[step] = crop(ds, stride=2)
+    return sample_points(ds, points)
 
 
 def to_series(per_step: dict[int, dict], run: datetime, points) -> dict:
@@ -63,7 +66,7 @@ def to_series(per_step: dict[int, dict], run: datetime, points) -> dict:
     return out
 
 
-def fetch_point_series(points, raw_dir: Path) -> tuple[dict, datetime, str]:
+def fetch_point_series(points, raw_dir: Path, grid: dict | None = None) -> tuple[dict, datetime, str]:
     run = latest_run()
     dest = Path(raw_dir) / "gfs" / run.strftime("%Y%m%dT%H")
     dest.mkdir(parents=True, exist_ok=True)
@@ -81,6 +84,6 @@ def fetch_point_series(points, raw_dir: Path) -> tuple[dict, datetime, str]:
                 r.raise_for_status()
         manifest.append({"file": target.name, "url": _url(run, s), "bytes": target.stat().st_size,
                          "fetched_at": datetime.now(UTC).isoformat()})
-        per_step[s] = parse_step_file(target, points)
+        per_step[s] = parse_step_file(target, points, grid, s)
     (dest / "manifest.json").write_text(json.dumps({"run": run.isoformat(), "files": manifest}, indent=2))
     return to_series(per_step, run, points), run, f"NOAA GFS 0.25 {run:%Y-%m-%d %HZ}"
