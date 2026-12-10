@@ -32,7 +32,8 @@ def _get(url, params, tries=3, timeout=300):
     raise TimeoutError(f"{url} gave no answer after {tries} tries")
 
 
-def day_ahead_hourly(lat: float, lon: float, start: str, end: str, model: str = "ecmwf_ifs025") -> tuple[pd.DataFrame, str]:
+def day_ahead_hourly(lat: float, lon: float, start: str, end: str, model: str = "ecmwf_ifs025",
+                     allow_fallback: bool = True) -> tuple[pd.DataFrame, str]:
     """Hourly GHI (W/m2), 100 m wind (m/s), 2 m temp (C) in Asia/Kolkata. Returns (frame, method)."""
     base = {"latitude": lat, "longitude": lon, "start_date": start, "end_date": end,
             "wind_speed_unit": "ms", "timezone": "Asia/Kolkata", "models": model}
@@ -43,7 +44,11 @@ def day_ahead_hourly(lat: float, lon: float, start: str, end: str, model: str = 
         if df["shortwave_radiation"].notna().mean() > 0.9:
             return df, f"previous_runs_day1:{model}"
     except Exception as exc:  # noqa: BLE001 - fall back and record why
-        print(f"previous-runs failed at {lat},{lon}: {exc}")
+        print(f"previous-runs failed at {lat},{lon} ({model}): {exc}")
+        if not allow_fallback:
+            raise
+    if not allow_fallback:
+        raise ValueError(f"previous-runs mostly empty for {model} at {lat},{lon}")
     js = _get(HIST, {**base, "hourly": ",".join(VARS)})
     h = js["hourly"]
     df = pd.DataFrame({v: h[v] for v in VARS}, index=pd.to_datetime(h["time"]))

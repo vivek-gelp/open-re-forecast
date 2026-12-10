@@ -10,7 +10,7 @@ on:
     inputs:
       job:
         description: "Module to run"
-        default: "services.jobs.backtest.run"
+        default: "services.jobs.blend_backtest.run"
 permissions:
   contents: write
 concurrency:
@@ -19,7 +19,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,7 +28,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Run job
         env:
-          JOB: ${{ inputs.job || 'services.jobs.backtest.run' }}
+          JOB: ${{ inputs.job || 'services.jobs.blend_backtest.run' }}
         run: |
           mkdir -p out
           set -o pipefail
@@ -36,7 +36,7 @@ jobs:
       - name: Publish output to spike-results branch
         if: always()
         env:
-          JOB: ${{ inputs.job || 'services.jobs.backtest.run' }}
+          JOB: ${{ inputs.job || 'services.jobs.blend_backtest.run' }}
         run: |
           set -e
           RUN_DIR="runs/${GITHUB_RUN_ID}"
