@@ -1,12 +1,16 @@
 """GET /v1/weather/point?lat&lon[&start&end]  (contract weather/v1, point series per model; open, no token)."""
 from __future__ import annotations
 
+import sys
 from http.server import BaseHTTPRequestHandler
+from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 import numpy as np
 import pandas as pd
-from _common import load_grids, send  # noqa: I001
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # Vercel does not put api/ on sys.path
+from _common import load_grids, send  # noqa: E402, I001
 
 
 def _bound(v: str | None, end: bool = False):

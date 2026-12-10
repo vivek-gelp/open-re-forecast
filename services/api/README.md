@@ -26,6 +26,7 @@ layers/weather_grid, layers/weather_points, features/plant_forecast; Vercel Pyth
 
 ## How it fails
 503 when the last live run wrote no grids (check the `live` workflow log); 422 when a client asks for a day the newest run does not fully cover (GFS/IFS reach about 78 h); 401 when `PLANT_API_TOKENS` is unset in Vercel.
+500 FUNCTION_INVOCATION_FAILED with `No module named ...` in the Vercel runtime log means a function import broke on Vercel: each function adds its own folder to `sys.path` before importing `_common`, and `test_functions_import_like_vercel` checks this.
 
 ## Owner and status
 Forecast thread. Stage 1 built on m8-apis; not yet deployed (Vercel project not created).
