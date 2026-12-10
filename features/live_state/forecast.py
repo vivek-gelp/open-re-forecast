@@ -8,7 +8,7 @@ import pandas as pd
 
 from features.day_ahead import wind_power_proxy  # noqa: F401  (same curve as the backtest, applied per block below)
 
-MODEL_VERSION = "state-blend-0.1"
+MODEL_VERSION = "state-blend-0.2"
 CAL = json.loads(Path(__file__).with_name("calibration.json").read_text())
 
 
@@ -17,9 +17,15 @@ def _turbine_cf(ws, cut_in=3.0, rated=12.0, cut_out=25.0):
     return cf.where(ws < cut_out, 0.0)
 
 
-def model_blocks(state: str, solar_points: list[pd.DataFrame], wind_points: list[pd.DataFrame], cap: dict) -> pd.DataFrame:
+def factors(state: str, model: str) -> dict:
+    ks = CAL["k"][state]
+    return ks.get(model) or ks[CAL["model_fallback"].get(model, "ifs")]
+
+
+def model_blocks(state: str, solar_points: list[pd.DataFrame], wind_points: list[pd.DataFrame], cap: dict,
+                 model: str = "ifs") -> pd.DataFrame:
     """15-min solar and wind MW for one model. Inputs are layers.weather_points frames."""
-    k = CAL["k"][state]
+    k = factors(state, model)
     ghi = pd.concat([p["ghi_wm2"] for p in solar_points], axis=1).mean(axis=1) / 1000.0
     cf = pd.concat([_turbine_cf(p["ws100"]) for p in wind_points], axis=1).mean(axis=1)
     solar = (k["solar"] * cap["solar"] * ghi).clip(upper=cap["solar"])
