@@ -8,7 +8,7 @@ Gets Grid-India's daily Power Supply Position (PSP) report, the truth the public
 
 ## Outputs
 - The untouched report plus a manifest (`url`, `fetched_at`, `size`, `sha256`, `country_code`, `source_id`), saved under `~/open-re-truth/raw/YYYY/MM/` on the computer.
-- The same two files uploaded to the `truth-raw` branch at `grid_india/psp/YYYY/MM/`. Files already there are skipped, so re-running is safe.
+- The same two files uploaded to the private data repo (`OPEN_RE_TRUTH_REPO`), branch `truth-raw`, at `grid_india/psp/YYYY/MM/`. Files already there are skipped, so re-running is safe.
 - `~/open-re-truth/last_run.txt` records the time, how many reports were fetched, and which days are still missing.
 
 ## How to run and test
@@ -18,8 +18,8 @@ Setup on Vivek's computer, done once (about 10 minutes):
 1. Install Python 3.10 or newer from python.org if `python --version` (Windows) or `python3 --version` (Mac) doesn't show one. No packages are needed.
 2. Save `fetch_and_upload.py` from this folder into a new folder, `open-re-truth`, in your home folder.
 3. Test the download only: `python fetch_and_upload.py --no-upload --days 3`. It should print `3 report(s) fetched` and leave the files in `open-re-truth/raw`. Today's report shows up only in the afternoon, so yesterday's may be listed as missing before about 15:00 IST.
-4. Create the upload token. On GitHub, go to Settings, then Developer settings, then Fine-grained tokens, then Generate new token. Set Repository access to Only select repositories, choosing `vivek-gelp/open-re-forecast`. Under Permissions, set Contents to Read and write and nothing else. Set the expiry to 1 year. Copy the token; it is shown only once.
-5. Store the token as a user environment variable named `GH_TRUTH_TOKEN`. On Windows, run `setx GH_TRUTH_TOKEN "<token>"` and open a new terminal. On a Mac, add `export GH_TRUTH_TOKEN=<token>` to `~/.zshrc`.
+4. Create the upload token. On GitHub, go to Settings, then Developer settings, then Fine-grained tokens, then Generate new token. Set Repository access to Only select repositories, choosing **only the data repo** (`OPEN_RE_TRUTH_REPO`, see "How it fails"), never the code repo. Under Permissions, set Contents to Read and write and nothing else. Set the expiry to 90 days. Copy the token; it is shown only once.
+5. Store the token as a user environment variable named `GH_TRUTH_TOKEN`, and the data repo's name as `OPEN_RE_TRUTH_REPO`. On Windows, run `setx GH_TRUTH_TOKEN "<token>"` and `setx OPEN_RE_TRUTH_REPO "vivek-gelp/<data repo>"`, then open a new terminal. On a Mac, add both as `export` lines to `~/.zshrc`. Either way the token is stored as plain text in your user settings, readable by anything running as you, which is one more reason to give it access to the data repo only.
 6. Run `python fetch_and_upload.py --days 30` once. This backfills a month and checks the upload.
 7. Schedule a daily run at 17:00 IST:
    - Windows: `schtasks /Create /SC DAILY /ST 17:00 /TN "open-re-truth" /TR "python %USERPROFILE%\open-re-truth\fetch_and_upload.py"`
@@ -34,7 +34,8 @@ Python 3.10+ standard library only. A fine-grained GitHub token with Contents re
 - `HTTP Error 403` or a connection reset while downloading: Grid-India refused this network too, for example on a VPN. Turn the VPN off.
 - `upload ... failed: HTTP 401/403`: the token has expired or lacks Contents write access. Create a new one (step 4).
 - An HTML error page returned with status 200 is skipped, not saved as a report.
-- Risk: the token can write any branch of this repo. Pull requests to `main` still need review, but keep the token on this computer only.
+- Token scope: `main` of the code repo is not branch-protected (rulesets need a paid plan on a private repo), and a push to `main` deploys production. A token with write access to the code repo could therefore change the live site without review. The token must point at a separate private data-only repo. Until that repo exists, don't create the token. The download-only test (step 3) needs no token.
+- The script identifies itself honestly (`open-re-forecast-truth/1.0`), not as a browser. If Grid-India refuses that, the access request (decision 0011) is the route, not a disguised client.
 
 ## Owner and status
 Claude (code), Vivek (runs it). New, M4. The parser that turns the raw files into a state-day table waits for the first real uploaded file, so it can be tested on real samples.

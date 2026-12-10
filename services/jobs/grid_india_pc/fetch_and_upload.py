@@ -10,7 +10,7 @@ parses and scores it. Standard library only: needs nothing but Python 3.10+.
     python fetch_and_upload.py --no-upload     # download only, to test
 
 Upload needs GH_TRUTH_TOKEN in the environment: a fine-grained GitHub token for
-vivek-gelp/open-re-forecast only, permission Contents: read and write.
+the truth repo only (OPEN_RE_TRUTH_REPO), permission Contents: read and write.
 """
 from __future__ import annotations
 
@@ -23,14 +23,16 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import UTC, date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
 
+UTC = timezone.utc  # noqa: UP017 (Python 3.10 has no datetime.UTC)
+
 BASE = "https://report.grid-india.in/ReportData"
-REPO = "vivek-gelp/open-re-forecast"
+REPO = os.environ.get("OPEN_RE_TRUTH_REPO", "vivek-gelp/open-re-forecast")
 BRANCH = "truth-raw"
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+UA = "open-re-forecast-truth/1.0 (daily PSP fetch for a public forecast accuracy score)"  # honest, not a browser
 HOME = Path(os.environ.get("OPEN_RE_TRUTH_DIR", Path.home() / "open-re-truth"))
 
 
@@ -82,7 +84,7 @@ def download(d: date, raw_dir: Path) -> tuple[Path, dict] | None:
         out = raw_dir / f"{d:%Y}" / f"{d:%m}" / name
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(body)
-        meta = {"source_id": "grid_india_psp", "country_code": "IN", "report_date": d.isoformat(), "url": url,
+        meta = {"source_id": "grid_india_psp", "country_code": "IND", "report_date": d.isoformat(), "url": url,
                 "fetched_at": datetime.now(UTC).isoformat(timespec="seconds"), "size": len(body),
                 "sha256": hashlib.sha256(body).hexdigest(), "file": name}
         out.with_suffix(out.suffix + ".json").write_text(json.dumps(meta, indent=2))

@@ -42,8 +42,12 @@ def test_download_keeps_raw_and_manifest_and_skips_html(tmp_path, monkeypatch):
     out, meta = m.download(date(2026, 12, 9), tmp_path)
     assert out.name == "09.12.26_NLDC_PSP.pdf" and out.read_bytes() == b"%PDF-1.7 report"
     saved = json.loads(out.with_suffix(".pdf.json").read_text())
-    assert saved["sha256"] == meta["sha256"] and saved["country_code"] == "IN" and saved["source_id"] == "grid_india_psp"
+    assert saved["sha256"] == meta["sha256"] and saved["country_code"] == "IND" and saved["source_id"] == "grid_india_psp"
     assert len(calls) == 2
+
+
+def test_user_agent_is_honest():
+    assert "Mozilla" not in m.UA and "open-re-forecast" in m.UA
 
 
 def test_run_uploads_only_new_files(tmp_path, monkeypatch):
