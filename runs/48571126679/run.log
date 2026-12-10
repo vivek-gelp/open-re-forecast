@@ -1,0 +1,93 @@
+previous-runs failed at 10.0,77.4 (ecmwf_ifs025): https://previous-runs-api.open-meteo.com/v1/forecast gave no answer after 3 tries
+previous-runs failed at 26.5,71.0 (icon_global): https://previous-runs-api.open-meteo.com/v1/forecast gave no answer after 3 tries
+previous-runs failed at 21.6,72.0 (gfs_global): https://previous-runs-api.open-meteo.com/v1/forecast gave no answer after 3 tries
+models with data: ['gfs', 'icon', 'ifs']
+forecast                      blend  equal    gfs   icon    ifs
+state window                                                   
+IN-GJ 2025-01-01..2025-03-31  0.714  0.709  0.646  0.668  0.706
+      2025-05-01..2025-07-31  0.542  0.540  0.364  0.534  0.466
+IN-RJ 2025-01-01..2025-03-31  0.391  0.396  0.333  0.396  0.375
+      2025-05-01..2025-07-31  0.396  0.380  0.242  0.339  0.360
+IN-TN 2025-01-01..2025-03-31  0.608  0.576  0.368  0.588  0.595
+      2025-05-01..2025-07-31  0.155  0.151 -0.057  0.127  0.122
+{
+  "models_requested": {
+    "ifs": [
+      "ecmwf_ifs025"
+    ],
+    "aifs": [
+      "ecmwf_aifs025_single",
+      "ecmwf_aifs025"
+    ],
+    "icon": [
+      "icon_global",
+      "icon_seamless"
+    ],
+    "gfs": [
+      "gfs_global",
+      "gfs_seamless"
+    ]
+  },
+  "models_with_data": [
+    "gfs",
+    "icon",
+    "ifs"
+  ],
+  "verdict_blend": "5/6 pass",
+  "held_out_skill_re": [
+    {
+      "state": "IN-GJ",
+      "window": "2025-01-01..2025-03-31",
+      "blend": 0.714,
+      "equal": 0.709,
+      "gfs": 0.646,
+      "icon": 0.668,
+      "ifs": 0.706
+    },
+    {
+      "state": "IN-GJ",
+      "window": "2025-05-01..2025-07-31",
+      "blend": 0.542,
+      "equal": 0.54,
+      "gfs": 0.364,
+      "icon": 0.534,
+      "ifs": 0.466
+    },
+    {
+      "state": "IN-RJ",
+      "window": "2025-01-01..2025-03-31",
+      "blend": 0.391,
+      "equal": 0.396,
+      "gfs": 0.333,
+      "icon": 0.396,
+      "ifs": 0.375
+    },
+    {
+      "state": "IN-RJ",
+      "window": "2025-05-01..2025-07-31",
+      "blend": 0.396,
+      "equal": 0.38,
+      "gfs": 0.242,
+      "icon": 0.339,
+      "ifs": 0.36
+    },
+    {
+      "state": "IN-TN",
+      "window": "2025-01-01..2025-03-31",
+      "blend": 0.608,
+      "equal": 0.576,
+      "gfs": 0.368,
+      "icon": 0.588,
+      "ifs": 0.595
+    },
+    {
+      "state": "IN-TN",
+      "window": "2025-05-01..2025-07-31",
+      "blend": 0.155,
+      "equal": 0.151,
+      "gfs": -0.057,
+      "icon": 0.127,
+      "ifs": 0.122
+    }
+  ]
+}

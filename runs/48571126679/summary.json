@@ -1,0 +1,81 @@
+{
+  "models_requested": {
+    "ifs": [
+      "ecmwf_ifs025"
+    ],
+    "aifs": [
+      "ecmwf_aifs025_single",
+      "ecmwf_aifs025"
+    ],
+    "icon": [
+      "icon_global",
+      "icon_seamless"
+    ],
+    "gfs": [
+      "gfs_global",
+      "gfs_seamless"
+    ]
+  },
+  "models_with_data": [
+    "gfs",
+    "icon",
+    "ifs"
+  ],
+  "verdict_blend": "5/6 pass",
+  "held_out_skill_re": [
+    {
+      "state": "IN-GJ",
+      "window": "2025-01-01..2025-03-31",
+      "blend": 0.714,
+      "equal": 0.709,
+      "gfs": 0.646,
+      "icon": 0.668,
+      "ifs": 0.706
+    },
+    {
+      "state": "IN-GJ",
+      "window": "2025-05-01..2025-07-31",
+      "blend": 0.542,
+      "equal": 0.54,
+      "gfs": 0.364,
+      "icon": 0.534,
+      "ifs": 0.466
+    },
+    {
+      "state": "IN-RJ",
+      "window": "2025-01-01..2025-03-31",
+      "blend": 0.391,
+      "equal": 0.396,
+      "gfs": 0.333,
+      "icon": 0.396,
+      "ifs": 0.375
+    },
+    {
+      "state": "IN-RJ",
+      "window": "2025-05-01..2025-07-31",
+      "blend": 0.396,
+      "equal": 0.38,
+      "gfs": 0.242,
+      "icon": 0.339,
+      "ifs": 0.36
+    },
+    {
+      "state": "IN-TN",
+      "window": "2025-01-01..2025-03-31",
+      "blend": 0.608,
+      "equal": 0.576,
+      "gfs": 0.368,
+      "icon": 0.588,
+      "ifs": 0.595
+    },
+    {
+      "state": "IN-TN",
+      "window": "2025-05-01..2025-07-31",
+      "blend": 0.155,
+      "equal": 0.151,
+      "gfs": -0.057,
+      "icon": 0.127,
+      "ifs": 0.122
+    }
+  ]
+}
