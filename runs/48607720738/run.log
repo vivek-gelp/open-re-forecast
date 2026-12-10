@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/open-re-forecast/open-re-forecast/services/jobs/basis_check/run.py", line 96, in <module>
+    main()
+  File "/home/runner/work/open-re-forecast/open-re-forecast/services/jobs/basis_check/run.py", line 66, in main
+    parsed = cea_re.parse_report(got[0], expect_date=d)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/open-re-forecast/open-re-forecast/data/sources/cea_re/parse.py", line 126, in parse_report
+    _check(rows, sheet)
+  File "/home/runner/work/open-re-forecast/open-re-forecast/data/sources/cea_re/parse.py", line 104, in _check
+    raise ParseError(f"{sheet}: regions add to {got:.2f}, All India says {r['total_re_mu']:.2f}")
+data.sources.cea_re.parse.ParseError: Generation: regions add to 649.79, All India says 643.48
