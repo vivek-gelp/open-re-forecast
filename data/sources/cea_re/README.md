@@ -30,11 +30,12 @@ A 404 means the report isn't out yet. Reports appear the next day; the time has 
 
 Which basis matches Grid-India's PSP state figures has not been checked yet. Compare them once the first PSP files arrive, before backup scores are mixed with Grid-India scores.
 
-Before this feeds any published score (the scoring PR must do these):
-1. Map names to state codes with a fixed table, and stop on an unknown name. Names change between reports: 24 May has "Daman & Diu" and "Dadra & Nagar Haveli" as two rows, 9 Dec has one merged row.
-2. `fetch_day` must check that the date printed in the sheet is the date asked for.
-3. Settle the basis (geographic or state control area) against Grid-India PSP. They differ a lot: Rajasthan solar on 9 Dec was 159.4 against 34.76 MU.
-4. Blank cells are read as zero. The totals check catches most cases, but a row that is entirely blank would pass as zeros, so treat all-blank rows as missing.
+Safeguards before scoring:
+- Names map to state codes through a fixed table (`states.py`), and an unknown name raises `UnknownState`. Daman & Diu and Dadra & Nagar Haveli map to IN-DH whether they print as one row or two.
+- `parse_report(..., expect_date=)` stops if the file prints a different day.
+- A wholly blank row is skipped as missing, not read as zeros, so the region totals check catches it.
+- Some days come in a different layout: one flat `Sheet1` with no region or All India totals. 14 Oct 2025 is an example, kept as a sample. That layout cannot be checked, so `parse_report` raises `LayoutError` (a kind of `ParseError`) and the day is not used.
+- Still open: which basis matches the calibration truth. `services/jobs/basis_check` settles it. The two differ a lot: Rajasthan solar on 9 Dec was 159.4 against 34.76 MU.
 
 ## Data freshness
 Daily, for the previous day. Covers 2026-05 back at least (older dates untested). No open licence is stated: publish derived numbers only, with attribution to CEA, and keep the raw files out of any public repo.

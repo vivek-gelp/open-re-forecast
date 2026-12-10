@@ -16,3 +16,11 @@ def test_pages_link_assets_and_data():
 def test_every_page_has_nav():
     for p in ("index.html", "accuracy.html", "about.html"):
         assert len(re.findall(r'<nav>', (WEB / p).read_text())) == 1
+
+
+def test_accuracy_page_reads_live_scores():
+    html = (WEB / "accuracy.html").read_text()
+    assert 'src="accuracy.js"' in html and 'id="live-scores"' in html
+    js = (WEB / "accuracy.js").read_text()
+    for key in ("data/scores/latest.json", "published", "unpublished_by_basis", "skill_vs_persistence", "attribution"):
+        assert key in js

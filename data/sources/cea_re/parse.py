@@ -6,6 +6,8 @@ Two sheets are read:
 Each sheet is checked against its own totals: wind + solar + others = total for
 every row, states add up to their region row, and regions add up to All India.
 Any mismatch raises ParseError, so a format change stops ingest.
+A workbook in another layout (some days are published as one flat sheet with no
+totals) raises LayoutError: it cannot be checked, so it is never used.
 """
 from __future__ import annotations
 
@@ -15,6 +17,8 @@ from pathlib import Path
 
 import openpyxl
 
+from .states import state_code
+
 SOURCE_ID = "cea_daily_re"
 SHEETS = {"Generation": "geographic", "State-Wise": "state_control_area"}
 TOL_MU = 0.06  # rounding: values are printed to 0.01 MU
@@ -22,6 +26,10 @@ TOL_MU = 0.06  # rounding: values are printed to 0.01 MU
 
 class ParseError(ValueError):
     pass
+
+
+class LayoutError(ParseError):
+    """Not the two-sheet layout with totals: the file cannot be checked, so it is skipped."""
 
 
 def _english(label) -> str:
@@ -61,6 +69,8 @@ def _sheet(ws, kind: str) -> tuple[date, list[dict]]:
         if not r or r[0] is None:
             continue
         name = _english(r[0])
+        if all(c is None or str(c).strip() == "" for c in r[1:max(col.values()) + 1]):
+            continue  # a wholly blank row is missing data, not zeros; the totals checks then decide
         try:
             vals = {k: float(r[j] or 0) for k, j in col.items()}
         except (TypeError, ValueError) as exc:
@@ -68,7 +78,8 @@ def _sheet(ws, kind: str) -> tuple[date, list[dict]]:
         if min(vals.values()) < 0:
             raise ParseError(f"{ws.title}: negative energy in row {name!r}")
         level = "india" if name == "All India" else "region" if name.endswith("Region") else "state"
-        out.append({"name": name, "level": level, "basis": kind, **vals})
+        code = state_code(name) if level == "state" else None
+        out.append({"name": name, "state_code": code, "level": level, "basis": kind, **vals})
     return day, out
 
 
@@ -98,12 +109,17 @@ def _check(rows: list[dict], sheet: str) -> None:
         raise ParseError(f"{sheet}: {n_states} state rows, expected 30-45")
 
 
-def parse_report(path: str | Path, url: str | None = None, fetched_at: str | None = None) -> list[dict]:
-    """State-day rows from both sheets, each with country_code, source_id and as_of (the report day)."""
+def parse_report(path: str | Path, url: str | None = None, fetched_at: str | None = None,
+                 expect_date: date | None = None) -> list[dict]:
+    """State-day rows from both sheets, each with country_code, source_id and as_of (the report day).
+
+    With expect_date, a report that prints a different day raises ParseError.
+    """
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
     missing = [s for s in SHEETS if s not in wb.sheetnames]
     if missing:
-        raise ParseError(f"sheets missing: {missing}; found {wb.sheetnames}")
+        hint = " (flat layout, no totals to check)" if wb.sheetnames == ["Sheet1"] else ""
+        raise LayoutError(f"sheets missing: {missing}; found {wb.sheetnames}{hint}")
     out, days = [], set()
     for sheet, kind in SHEETS.items():
         day, rows = _sheet(wb[sheet], kind)
@@ -114,4 +130,6 @@ def parse_report(path: str | Path, url: str | None = None, fetched_at: str | Non
                         "source_url": url, "fetched_at": fetched_at, **r})
     if len(days) != 1:
         raise ParseError(f"sheets disagree on the report date: {sorted(days)}")
+    if expect_date is not None and days != {expect_date}:
+        raise ParseError(f"asked for {expect_date}, report prints {sorted(days)}")
     return out

@@ -16,7 +16,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: live-${{ github.ref }}
+  group: ${{ github.ref_name == 'main' && 'live-data-writer' || format('live-{0}', github.ref) }}
   cancel-in-progress: false
 jobs:
   forecast:
@@ -64,5 +64,9 @@ jobs:
           git checkout --orphan "tmp-$TARGET" && git rm -rfq . && git clean -fdxq
           cp -r /tmp/site/. . && python3 -c "import json; d=json.load(open('vercel.json')); d['outputDirectory']='.'; d['functions']={'api/*.py': {'includeFiles': '{api,layers,features,data/grids}/**', 'maxDuration': 30}}; json.dump(d, open('vercel.json','w'), indent=2)"
           mkdir -p data/forecast && cp /tmp/site-data/forecast/latest.json data/forecast/latest.json
+          # live scores from the truth job (derived numbers only; raw truth never goes to the site)
+          if git fetch -q origin live-data 2>/dev/null && git cat-file -e origin/live-data:scores/latest.json 2>/dev/null; then
+            mkdir -p data/scores && git show origin/live-data:scores/latest.json > data/scores/latest.json
+          fi
           git add -A && git commit -qm "site: ${GITHUB_SHA::7} + forecast $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -f origin "HEAD:refs/heads/$TARGET"
