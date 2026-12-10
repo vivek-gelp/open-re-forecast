@@ -1,0 +1,13 @@
+state,target,variant,nmae,bias,nmae_last_week,skill_vs_last_week
+IN-RJ,dem_energy_met_gwh,unanchored,0.0846,0.0674,0.0856,0.012
+IN-RJ,dem_energy_met_gwh,anchored_d2,0.0383,0.0218,0.0856,0.552
+IN-RJ,dem_max_demand_mw,unanchored,0.087,0.074,0.0809,-0.076
+IN-RJ,dem_max_demand_mw,anchored_d2,0.0379,0.0233,0.0809,0.532
+IN-GJ,dem_energy_met_gwh,unanchored,0.0551,0.0229,0.066,0.166
+IN-GJ,dem_energy_met_gwh,anchored_d2,0.031,0.0033,0.066,0.53
+IN-GJ,dem_max_demand_mw,unanchored,0.0579,0.0131,0.0763,0.24
+IN-GJ,dem_max_demand_mw,anchored_d2,0.0358,-0.0003,0.0763,0.531
+IN-TN,dem_energy_met_gwh,unanchored,0.0405,0.0034,0.0697,0.418
+IN-TN,dem_energy_met_gwh,anchored_d2,0.0296,-0.0026,0.0697,0.575
+IN-TN,dem_max_demand_mw,unanchored,0.0373,0.0137,0.0636,0.413
+IN-TN,dem_max_demand_mw,anchored_d2,0.0298,0.001,0.0636,0.531
