@@ -1,0 +1,34 @@
+# CLAUDE.md: open-re-forecast
+
+## Purpose
+Open solar and wind forecasts against demand, state by state (India first, country by country after), with a live satellite nowcast, ramp alerts and a public daily accuracy score. Free and open for everyone; paid only for more accuracy (plant-level calibrated forecasts, finer updates, SLA API). Scope lives in `docs/spec.md`; milestones in `docs/milestones.md`.
+
+## Stack
+Python 3.12 (data, models, jobs), Supabase Postgres + PostGIS (own database), FastAPI REST + MCP, Next.js on Vercel, GitHub Actions for CI and scheduled jobs. Other products (renewables-globe, plant-ledger) are reached only by API or MCP: no shared code, no shared database (docs/decisions/0001).
+
+## Run and test
+```
+pip install -r requirements.txt
+ruff check . && python scripts/check_readmes.py && python -m pytest -q
+python -m services.jobs.backtest.run --out out   # needs network to zenodo.org and open-meteo.com
+```
+Data jobs that need hosts this environment blocks run on GitHub Actions (`spike` workflow) and publish to the `spike-results` branch.
+
+## Folder rules
+- Every data source, layer, feature, service and app is its own folder with a README having: Purpose; Inputs; Outputs; How to run and test; Depends on; How it fails; Data freshness (sources); Owner and status. CI fails otherwise.
+- Dependencies run one way: data/sources -> layers -> features -> services -> apps.
+- Import a folder only through its `__init__.py`, never its internals.
+- A feature can be removed by deleting its folder. Tests and sample data live in the folder they test.
+- Every record carries country_code, source_id and as_of. New source or country = new adapter folder.
+
+## Build rules
+- Small pull requests, one change each, opened as drafts and reviewed before merge. Nothing merges to main without review.
+- Tests with real sample files for every parser and calculation; one smoke test per screen; a bug fix starts with a failing test.
+- Secrets in environment settings, never in the repo.
+- A preview link per pull request; production changes only by merging to main.
+- Data: keep raw, cleaned and served data apart; store raw files untouched with fetch date and URL; validate row counts, required fields and ranges on ingest and stop on failure; every number shows source and as-of; PDF extraction checked against the PDF's own totals.
+- Licences: Open-Meteo free API and AGPL code never in the live or paid product. Grid-India/CEA/GEM: publish derived numbers with attribution only.
+- Forecasts are batch jobs that write results with model_version; the API and app only read.
+- A milestone is done when tests pass and the deployed preview shows it, with a link or screenshot.
+- One thread per milestone, started from the spec and this file.
+- Decisions a later session would have to ask again go into `docs/decisions/`. Dropping a rule needs its reason written there.
