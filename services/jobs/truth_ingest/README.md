@@ -15,7 +15,7 @@ These are written on `live-data`:
 - `truth/raw/cea_re/YYYY/MM/Report-<date>.xlsx` plus its `.json` manifest, untouched
 - `truth/clean/cea_re.csv`: one row per state, day and basis, carrying `country_code`, `source_id`, `as_of`, the source URL and the fetch time
 - `scores/latest.json` (contract `scores/v1`, private): `published`, `basis`, truth attribution and `last_day`, plus the per-day pairs and a per-state summary (NMAE, persistence NMAE, skill) under each basis
-- `scores/public.json`: what the site may show. Until a basis is published it holds no forecast or actual numbers, only the matched day count, the truth name and the last day.
+- `scores/public.json`: what the site may show. Until a basis is published it holds no forecast or actual numbers, only the matched day count, the truth name and the last day. Once published it holds only the per-state summary (error ratios, day counts). CEA's printed daily figures never go to the site; their terms allow derived numbers with attribution only.
 
 The `live` workflow copies only `scores/public.json` into the site, as `data/scores/latest.json`.
 

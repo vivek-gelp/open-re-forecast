@@ -103,4 +103,7 @@ def test_public_file_hides_numbers_until_published(tmp_path, monkeypatch):
     assert not keys(pub) & {"days", "summary", "scores", "unpublished_by_basis", "solar_actual", "nmae"}
     job.run(tmp_path, days=3, today=date(2026, 12, 10), basis="geographic")
     pub = json.loads((tmp_path / "scores" / "public.json").read_text())
-    assert pub["published"] is True and "summary" in pub["scores"] and "unpublished_by_basis" not in pub
+    assert pub["published"] is True and pub["scores"]["summary"] and "unpublished_by_basis" not in pub
+    # CEA terms: derived numbers only, so no printed actuals or persistence values in the public file
+    assert not keys(pub) & {"days", "solar_actual", "wind_actual", "solar_persist", "wind_persist"}
+    assert "solar_actual" not in json.dumps(pub)

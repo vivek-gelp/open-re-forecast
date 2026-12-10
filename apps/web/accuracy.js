@@ -24,7 +24,7 @@
   }
   const rows = (s.scores.summary || []).filter((r) => r.tech === "re")
     .map((r) => `<tr><td>${esc(names[r.state_code] || r.state_code)}</td><td>${r.horizon === "day_ahead" ? "Day-ahead" : "D+2"}</td>` +
-      `<td>${pct(r.nmae)}</td><td>${skillText(r.skill_vs_persistence)}</td>` +
+      `<td>${pct(r.nmae)}</td><td>${r.n_days >= 7 ? skillText(r.skill_vs_persistence) : "after 7 days"}</td>` +
       `<td>${r.n_days} (${esc(r.first_day)} to ${esc(r.last_day)})</td></tr>`).join("");
   box.innerHTML = `<h2>Live daily scoring: solar + wind energy</h2>` +
     `<table><thead><tr><th>State</th><th>Horizon</th><th>Error (NMAE)</th><th>vs persistence (D-2)</th><th>Days</th></tr></thead><tbody>${rows}</tbody></table>` +

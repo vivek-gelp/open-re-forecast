@@ -110,10 +110,15 @@ def run(data: Path, days: int, today: date, basis: str | None) -> dict:
 
 
 def public_view(out: dict) -> dict:
-    """What the site may show. Until a basis is published, no forecast or actual numbers at all."""
+    """What the site may show.
+
+    Until a basis is published, no forecast or actual numbers at all. Once published, only the
+    per-state summary (error ratios and day counts): CEA figures may be published as derived
+    numbers with attribution only, so the printed daily actuals never leave live-data.
+    """
     pub = {k: out[k] for k in ("contract", "generated_at", "published", "basis", "truth", "note")}
     if out["published"]:
-        pub["scores"] = out["scores"]
+        pub["scores"] = {"summary": out["scores"]["summary"]}
     else:
         ub = out["unpublished_by_basis"] or {}
         pub["matched_forecast_days"] = max((len((v or {}).get("days", [])) for v in ub.values()), default=0)

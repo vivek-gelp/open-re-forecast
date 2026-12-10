@@ -1,7 +1,7 @@
-"""Which CEA basis matches Grid-India PSP state RE? Settles cea_re's open question.
+"""Which CEA basis matches RE-FUSED, the live forecast's calibration truth? (decision 0013)
 
-Fetches CEA daily RE reports for a window that overlaps RE-FUSED (Grid-India PSP
-derived, ends 18 Nov 2025), parses both bases, and compares RJ/GJ/TN daily solar
+Fetches CEA daily RE reports for a window that overlaps RE-FUSED (built from the CEA
+daily report, ends 18 Nov 2025), parses both bases, and compares RJ/GJ/TN daily solar
 and wind with RE-FUSED: mean ratio, mean absolute % difference, correlation.
 """
 from __future__ import annotations
@@ -37,12 +37,12 @@ def compare(cea: pd.DataFrame, ref: pd.DataFrame) -> list[dict]:
         for basis in ("geographic", "state_control_area"):
             c = cea[(cea.code == code) & (cea.basis == basis)].set_index("date")
             r = ref[ref.code == code].set_index("date")
-            j = c.join(r, how="inner", lsuffix="_cea", rsuffix="_psp")
+            j = c.join(r, how="inner", lsuffix="_cea", rsuffix="_refused")
             for tech in ("solar", "wind"):
-                a, b = j[f"{tech}_cea"], j[f"{tech}_psp"]
+                a, b = j[f"{tech}_cea"], j[f"{tech}_refused"]
                 ok = b > 0.5
                 out.append({"state": code, "basis": basis, "tech": tech, "days": int(ok.sum()),
-                            "mean_ratio_cea_over_psp": round(float((a[ok] / b[ok]).mean()), 3) if ok.any() else None,
+                            "mean_ratio_cea_over_refused": round(float((a[ok] / b[ok]).mean()), 3) if ok.any() else None,
                             "mape_pct": round(float(((a[ok] - b[ok]).abs() / b[ok]).mean() * 100), 1) if ok.any() else None,
                             "corr": round(float(a[ok].corr(b[ok])), 3) if ok.sum() > 2 else None})
     return out
