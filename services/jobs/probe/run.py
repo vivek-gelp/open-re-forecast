@@ -79,6 +79,10 @@ def main():
         "vidyut_pravah": "https://vidyutpravah.in/", "mnre": "https://mnre.gov.in/physical-progress/",
     }.items():
         res[nm] = get(url, s, nm + ".html", headers=UA)
+    for nm, url in {"gi_cdn_psp_xls": "https://webcdn.grid-india.in/files/grdw/2026/12/09.12.26_NLDC_PSP_541.xls",
+                    "gi_cdn_psp_pdf": "https://webcdn.grid-india.in/files/grdw/2026/12/09.12.26_NLDC_PSP_867.pdf",
+                    "gi_webapi": "https://webapi.grid-india.in/api/v1/file"}.items():
+        res[nm] = get(url, s, nm + url[-4:].replace("file", ".json"), headers=UA)
     res["npp"] = get("https://npp.gov.in/dashBoard/cp-map-dashboard", s, "npp.html", headers=UA)
     res["meritindia"] = get("https://meritindia.in/", s, "merit.html", headers=UA)
     res["om_satellite"] = get("https://satellite-api.open-meteo.com/v1/archive?latitude=27.5&longitude=71.9&hourly=shortwave_radiation"
