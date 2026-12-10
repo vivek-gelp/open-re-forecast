@@ -8,3 +8,6 @@ Date: 10 Dec 2026. From the rival tools and data sources briefing (https://claud
 - Baselines: Quartz Solar Forecast (MIT) is UK-trained, retrain on Indian data before comparing; OpenSTEF (MPL-2.0) as the demand baseline in M5.
 - Truth: Grid-India reports, RE-FUSED (state RE to 18 Nov 2025), Mendeley y58jknpgs8 (hourly all-India, CC BY 4.0, Sep 2021 - Jun 2025) for 15-min/hourly shape.
 - Scoring: the accuracy page reports per-15-min-block error in percent and, for plant forecasts, in rupees of DSM deviation charges.
+
+## Added: Indian government sites block foreign runners
+Grid-India, CERC, MERIT, Vidyut PRAVAH and data.gov.in refuse connections from US-hosted machines, including default GitHub Actions runners (country register thread, 10 Dec 2026). The M4 Grid-India ingest therefore needs an India-hosted runner (a small VM in an Indian cloud region, or a self-hosted Actions runner). The project-wide source register is renewables-globe `data/registry/sources.csv` (contract `docs/contracts/sources-v1.md`), read through its API.
