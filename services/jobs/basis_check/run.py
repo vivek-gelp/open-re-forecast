@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -58,7 +59,13 @@ def main():
     rows, missing, unverified = [], [], []
     d, end = date.fromisoformat(a.start), date.fromisoformat(a.end)
     while d <= end:
-        got = cea_re.fetch_day(d, raw)
+        got = None
+        for _ in range(3):  # gen-re.cea.gov.in drops connections now and then
+            try:
+                got = cea_re.fetch_day(d, raw)
+                break
+            except OSError:  # requests.ConnectionError is an OSError
+                time.sleep(20)
         if got is None:
             missing.append(d.isoformat())
         else:
