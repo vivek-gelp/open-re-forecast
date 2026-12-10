@@ -33,11 +33,13 @@ jobs:
           set -o pipefail
           mkdir -p site-data
           python -m services.jobs.live_forecast.run --out site-data --raw raw 2>&1 | tee site-data/run.log
+          cp -r site-data /tmp/site-data  # survives the branch switches below
       - name: Keep history on live-data
+        # main only: live-data is the scoring/refit archive, so forecasts from unreviewed branch code stay out of it
+        if: github.ref_name == 'main'
         run: |
           set -e
           git config user.name "forecast-bot"; git config user.email "forecast-bot@users.noreply.github.com"
-          cp -r site-data /tmp/site-data
           SRC_SHA=$(git rev-parse HEAD)
           if git fetch origin live-data 2>/dev/null; then git checkout -B live-data origin/live-data; else git checkout --orphan live-data; git rm -rfq .; fi
           mkdir -p forecast/history
@@ -48,6 +50,7 @@ jobs:
         # main's site plus newest data; on m2-* branches, publish to site-preview instead
         run: |
           set -e
+          git config user.name "forecast-bot"; git config user.email "forecast-bot@users.noreply.github.com"
           TARGET=site; [ "${GITHUB_REF_NAME}" = "main" ] || TARGET=site-preview
           git checkout -q "${GITHUB_SHA}" -- apps/web vercel.json layers features 2>/dev/null || git checkout -q "${GITHUB_SHA}" -- apps/web
           mkdir -p /tmp/site && cp -r apps/web/. /tmp/site/ && cp vercel.json /tmp/site/ 2>/dev/null || true
