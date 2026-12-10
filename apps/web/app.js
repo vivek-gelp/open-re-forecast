@@ -34,15 +34,15 @@ function cards() {
   el.innerHTML = [
     ["Solar tomorrow", `${fmt(tomorrow.solar_gwh, 1)} GWh`, `Peak ${fmt(tomorrow.solar_peak_mw)} MW of ${fmt(cap.solar.mw)} MW installed`],
     ["Wind tomorrow", `${fmt(tomorrow.wind_gwh, 1)} GWh`, `${fmt(cap.wind.mw)} MW installed`],
-    ["Wind in the evening peak", `${fmt(tomorrow.wind_evening_mw)} MW`, "Average 6 pm to 10 pm tomorrow"],
-    ["Solar + wind tomorrow", `${fmt(tomorrow.re_gwh, 1)} GWh`, `For ${tomorrow.date}`],
+    ["Share of demand from solar + wind", `${fmt(tomorrow.re_share_pct, 0)}%`, `${fmt(tomorrow.re_gwh, 1)} of ${fmt(tomorrow.demand_gwh, 0)} GWh demand`],
+    ["Evening gap", `${fmt(tomorrow.evening_gap_mw)} MW`, `Peak demand ${fmt(tomorrow.peak_demand_mw)} MW minus ${fmt(tomorrow.wind_evening_mw)} MW evening wind`],
   ].map(([k, v, sub]) => `<div class="card"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${sub}</div></div>`).join("");
 }
 
 function table() {
   const tb = document.querySelector("#days tbody");
   tb.innerHTML = DOC.states[STATE].days.map((d) =>
-    `<tr><td>${d.date}</td><td>${fmt(d.solar_gwh, 1)}</td><td>${fmt(d.wind_gwh, 1)}</td><td>${fmt(d.re_gwh, 1)}</td><td>${fmt(d.solar_peak_mw)}</td><td>${fmt(d.wind_evening_mw)}</td></tr>`).join("");
+    `<tr><td>${d.date}</td><td>${fmt(d.solar_gwh, 1)}</td><td>${fmt(d.wind_gwh, 1)}</td><td>${fmt(d.demand_gwh, 0)}</td><td>${fmt(d.re_share_pct, 0)}%</td><td>${fmt(d.solar_peak_mw)}</td><td>${fmt(d.peak_demand_mw)}</td><td>${fmt(d.evening_gap_mw)}</td></tr>`).join("");
 }
 
 function draw() {

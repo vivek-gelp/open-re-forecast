@@ -19,6 +19,7 @@ from pathlib import Path
 import pandas as pd
 
 from data.sources import ecmwf_open, gfs
+from features.demand import daily_demand
 from features.live_state import MODEL_VERSION, blend_models, daily_summary, model_blocks
 from layers import state_capacity
 from layers.state_points import POINTS
@@ -83,11 +84,20 @@ def main():
         for key, m in got.items():
             sp = [to_15min(m["series"][p], *p) for p in POINTS[st]["solar"]]
             wp = [to_15min(m["series"][p], *p) for p in POINTS[st]["wind"]]
-            per_model[key] = model_blocks(st, sp, wp, cap)
+            per_model[key] = model_blocks(st, sp, wp, cap, model=key)
         bl = blend_models(per_model, cap)
+        # demand: mean of models' load-centre temperatures
+        temps = []
+        for p in POINTS[st]["load"]:
+            temps.append(pd.concat([to_15min(m["series"][p], *p)["t2m_c"] for m in got.values()], axis=1).mean(axis=1))
+        dem = daily_demand(st, temps)
         bl = bl[(bl.index >= today) & (bl.index < end)]
         summ = daily_summary(bl)
-        summ = summ[summ.blocks == 96]
+        summ = summ[summ.blocks == 96].join(dem, how="left")
+        summ["re_share_pct"] = (100 * summ.re_gwh / summ.demand_gwh).round(1)
+        summ["residual_gwh"] = (summ.demand_gwh - summ.re_gwh).round(1)
+        summ["evening_gap_mw"] = (summ.peak_demand_mw - summ.wind_evening_mw).round(0)
+        summ = summ.round(1)
         crow = caps[caps.state_code == st]
         states[st] = {
             "name": STATE_NAMES[st], "country_code": "IND",
@@ -100,7 +110,10 @@ def main():
         "issue_time_ist": pd.Timestamp(issued).tz_convert("Asia/Kolkata").isoformat(),
         "models": {k: {"run": v["run"].isoformat(), "label": v["label"], **SOURCES[k]} for k, v in got.items()},
         "models_failed": sorted(failed),
-        "method": "Per-model 15-min solar (clear-sky-shaped GHI) and wind (turbine curve on 100 m wind) at cluster points, "
+        "demand_method": "Daily energy met and peak demand from a temperature and calendar model fitted on 2019-2024 Grid-India "
+                     "data (RE-FUSED); not yet anchored to recent actuals, typical error 4-9%. Evening gap = peak demand minus "
+                     "average wind 6-10 pm (solar is zero then).",
+    "method": "Per-model 15-min solar (clear-sky-shaped GHI) and wind (turbine curve on 100 m wind) at cluster points, "
                   "scaled by state capacity and a factor fitted on Aug-Nov 2025 actuals; models averaged; p10/p90 from a "
                   "provisional band widened by model spread.",
         "attribution": "Weather: ECMWF open data (CC BY 4.0), NOAA GFS. Capacity: MNRE. "

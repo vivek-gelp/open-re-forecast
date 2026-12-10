@@ -25,7 +25,8 @@
   </section>
   <section class="panel">
     <h2>Daily totals</h2>
-    <table id="days"><thead><tr><th>Date</th><th>Solar GWh</th><th>Wind GWh</th><th>Solar + wind GWh</th><th>Solar peak MW</th><th>Wind 6-10 pm MW</th></tr></thead><tbody></tbody></table>
+    <table id="days"><thead><tr><th>Date</th><th>Solar GWh</th><th>Wind GWh</th><th>Demand GWh</th><th>Solar + wind share</th><th>Solar peak MW</th><th>Peak demand MW</th><th>Evening gap MW</th></tr></thead><tbody></tbody></table>
+    <p class="note" id="demand-note">Demand is a temperature and calendar estimate (typical error 4-9%) until live actuals are connected. Evening gap: peak demand minus average wind from 6 pm to 10 pm, the load other sources must cover after sunset.</p>
     <p class="note">Download: <a id="dl-json" href="data/forecast/latest.json">latest.json</a> (CC BY 4.0).</p>
   </section>
 </main>

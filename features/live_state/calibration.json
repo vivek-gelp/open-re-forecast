@@ -1,10 +1,55 @@
 {
-  "_doc": "MW = k * capacity_MW * proxy. Solar proxy = GHI kW/m2 averaged over cluster points; wind proxy = generic turbine capacity factor on 100 m wind. k fitted as sum(actual GWh) / sum(capacity GW x proxy) over 21 Aug - 18 Nov 2025 (RE-FUSED actuals, ECMWF IFS day-ahead, MNRE capacity 31 Oct 2025). Same k used for every model until per-model calibration on live truth data.",
-  "fitted_on": "2025-08-21..2025-11-18",
-  "k": {
-    "IN-RJ": {"solar": 0.853, "wind": 4.283},
-    "IN-GJ": {"solar": 0.658, "wind": 3.412},
-    "IN-TN": {"solar": 0.660, "wind": 1.202}
+ "_doc": "MW = k[state][model][tech] * capacity_MW * proxy. Solar proxy = GHI kW/m2 averaged over cluster points; wind proxy = generic turbine capacity factor on 100 m wind. k = sum(actual GWh) / sum(capacity GW x proxy) over Jan-Nov 2025 day-ahead runs (Open-Meteo archive; RE-FUSED actuals; MNRE capacity interpolated between Oct 2025 and Oct 2026). AIFS has no archive yet and uses the IFS factors. Models are averaged with equal weights: in the held-out backtest the equal blend matched the error-weighted blend (decision 0008).",
+ "fitted_on": "2025-01-01..2025-11-18",
+ "k": {
+  "IN-RJ": {
+   "ifs": {
+    "solar": 0.954,
+    "wind": 4.199
+   },
+   "gfs": {
+    "solar": 0.867,
+    "wind": 0.917
+   },
+   "icon": {
+    "solar": 0.903,
+    "wind": 2.605
+   }
   },
-  "band": {"solar": 0.20, "wind": 0.35}
+  "IN-GJ": {
+   "ifs": {
+    "solar": 0.728,
+    "wind": 3.154
+   },
+   "gfs": {
+    "solar": 0.731,
+    "wind": 1.414
+   },
+   "icon": {
+    "solar": 0.753,
+    "wind": 3.774
+   }
+  },
+  "IN-TN": {
+   "ifs": {
+    "solar": 0.701,
+    "wind": 0.802
+   },
+   "gfs": {
+    "solar": 0.716,
+    "wind": 1.405
+   },
+   "icon": {
+    "solar": 0.731,
+    "wind": 1.383
+   }
+  }
+ },
+ "model_fallback": {
+  "aifs": "ifs"
+ },
+ "band": {
+  "solar": 0.2,
+  "wind": 0.35
+ }
 }

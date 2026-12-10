@@ -14,3 +14,13 @@ def test_recovers_temperature_effect():
     c = fit(x, y)
     p = predict(x, c)
     assert np.abs(p / y - 1).max() < 0.01
+
+
+def test_live_daily_demand_plausible():
+    from features.demand import daily_demand
+
+    idx = pd.date_range("2026-12-11", periods=96 * 2, freq="15min", tz="Asia/Kolkata")
+    t = pd.Series(22 + 6 * np.sin((idx.hour - 9) / 24 * 2 * np.pi), index=idx)
+    out = daily_demand("IN-RJ", [t, t])
+    assert len(out) == 2
+    assert 150 < out.demand_gwh.iloc[0] < 600 and 8000 < out.peak_demand_mw.iloc[0] < 30000
