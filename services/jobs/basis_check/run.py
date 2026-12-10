@@ -64,7 +64,7 @@ def main():
         else:
             try:
                 parsed = cea_re.parse_report(got[0], expect_date=d)
-            except cea_re.LayoutError as e:  # flat layout without totals: cannot be checked, skip
+            except cea_re.ParseError as e:  # research run: record days that fail their own checks, keep going
                 unverified.append({"date": d.isoformat(), "reason": str(e)})
                 parsed = []
             for r in parsed:
@@ -84,7 +84,7 @@ def main():
         refs.append(pd.DataFrame({"code": code, "date": pd.to_datetime(p[cols["date"]]).dt.tz_localize(None).dt.normalize(),
                                   "solar": p[cols["solar"]].astype(float), "wind": p[cols["wind"]].astype(float)}))
     ref = pd.concat(refs)
-    res = {"window": [a.start, a.end], "cea_missing_days": missing, "cea_unverified_days": unverified,
+    res = {"window": [a.start, a.end], "cea_missing_days": missing, "cea_failed_check_days": unverified,
            "refused_units_column": [cols["solar"], cols["wind"]],
            "comparison": compare(cea, ref)}
     (out / "basis_check.json").write_text(json.dumps(res, indent=2))
