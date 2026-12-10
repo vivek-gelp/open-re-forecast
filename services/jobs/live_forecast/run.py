@@ -100,6 +100,8 @@ def main():
         "issue_time_ist": pd.Timestamp(issued).tz_convert("Asia/Kolkata").isoformat(),
         "models": {k: {"run": v["run"].isoformat(), "label": v["label"], **SOURCES[k]} for k, v in got.items()},
         "models_failed": sorted(failed),
+        "band_method": "provisional: fixed +/-20% solar, +/-35% wind, widened by model spread; NOT calibrated percentiles",
+        "scored": False,
         "method": "Per-model 15-min solar (clear-sky-shaped GHI) and wind (turbine curve on 100 m wind) at cluster points, "
                   "scaled by state capacity and a factor fitted on Aug-Nov 2025 actuals; models averaged; p10/p90 from a "
                   "provisional band widened by model spread.",
