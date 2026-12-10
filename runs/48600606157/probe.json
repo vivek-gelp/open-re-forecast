@@ -1,0 +1,324 @@
+{
+  "gfs_filter": {
+    "url": "https://nomads.ncep.noaa.gov/cgi-bin/filter_gfs_0p25_1hr.pl?dir=%2Fgfs.20261210%2F06%2Fatmos&file=gfs.t06z.pgrb2.0p25.f024&var_DSWRF=on&var_TMP=on&var_UGRD=on&var_VGRD=on&lev_surface=on&lev_2_m_above_ground=on&lev_100_m_above_ground=on&subregion=&toplat=38&leftlon=66&rightlon=98&bottomlat=5",
+    "status": 200,
+    "ctype": "application/octet-stream",
+    "bytes": 146936
+  },
+  "gfs_aws_listing": {
+    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20261210/06/atmos/gfs.t06z.pgrb2.0p25.f02&max-keys=5",
+    "status": 200,
+    "ctype": "application/xml",
+    "bytes": 2099
+  },
+  "ecmwf_ifs": {
+    "ok": true,
+    "datetime": "2026-12-10 00:00:00",
+    "bytes": 2085535
+  },
+  "ecmwf_aifs-single": {
+    "ok": true,
+    "datetime": "2026-12-10 06:00:00",
+    "bytes": 1660105
+  },
+  "dwd_icon_listing": {
+    "url": "https://opendata.dwd.de/weather/nwp/icon/grib/00/aswdir_s/",
+    "status": 404,
+    "ctype": "text/html",
+    "bytes": 146
+  },
+  "cea_re_page": {
+    "url": "https://cea.nic.in/renewable-generation-report/?lang=en",
+    "status": 404,
+    "ctype": "text/html;charset=UTF-8",
+    "bytes": 582
+  },
+  "cea_daily_re": {
+    "url": "https://cea.nic.in/daily-renewable-generation-report/?lang=en",
+    "status": 404,
+    "ctype": "text/html;charset=UTF-8",
+    "bytes": 582
+  },
+  "gridindia_home_plain": {
+    "url": "https://grid-india.in/",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "gridindia_home_ua": {
+    "url": "https://grid-india.in/",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "gridindia_psp_plain": {
+    "url": "https://grid-india.in/en/reports/daily-psp-report",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "gridindia_psp_ua": {
+    "url": "https://grid-india.in/en/reports/daily-psp-report",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "gridindia_report_plain": {
+    "url": "https://report.grid-india.in/",
+    "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'report.grid-india.in\\', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host=\\'report.grid-india.in\\', port=443): Failed to resolve \\'report.grid-india.in\\' ([Errno -2] Name or service not known)\"))"
+  },
+  "gridindia_report_ua": {
+    "url": "https://report.grid-india.in/",
+    "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'report.grid-india.in\\', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host=\\'report.grid-india.in\\', port=443): Failed to resolve \\'report.grid-india.in\\' ([Errno -2] Name or service not known)\"))"
+  },
+  "sldc_gj": {
+    "url": "https://www.sldcguj.com/",
+    "status": 403,
+    "ctype": "text/html; charset=iso-8859-1",
+    "bytes": 239
+  },
+  "sldc_gj_rt": {
+    "url": "https://www.sldcguj.com/RealTimeData/RealTimeDemand.php",
+    "status": 403,
+    "ctype": "text/html; charset=iso-8859-1",
+    "bytes": 239
+  },
+  "sldc_rj": {
+    "url": "https://sldc.rajasthan.gov.in/",
+    "error": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='sldc.rajasthan.gov.in', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))\"))"
+  },
+  "sldc_tn": {
+    "url": "https://www.tnebsldc.org/",
+    "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.tnebsldc.org', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.tnebsldc.org', port=443) at 0x7f963cdb5490>, 'Connection to www.tnebsldc.org timed out. (connect timeout=60)'))\"))"
+  },
+  "sldc_ka": {
+    "url": "https://kptclsldc.in/",
+    "status": 200,
+    "ctype": "text/html; charset=utf-8",
+    "bytes": 21513
+  },
+  "cea_api": {
+    "url": "https://cea.nic.in/api-for-central-electricity-authority-data/?lang=en",
+    "status": 404,
+    "ctype": "text/html;charset=UTF-8",
+    "bytes": 582
+  },
+  "cea_home": {
+    "url": "https://cea.nic.in/?lang=en",
+    "status": 200,
+    "ctype": "text/html;charset=UTF-8",
+    "bytes": 207379
+  },
+  "iced": {
+    "url": "https://iced.niti.gov.in/",
+    "status": 200,
+    "ctype": "text/html",
+    "bytes": 328624
+  },
+  "npp_reports": {
+    "url": "https://npp.gov.in/publishedReports",
+    "status": 200,
+    "ctype": "text/html;charset=UTF-8",
+    "bytes": 190263
+  },
+  "vidyut_pravah": {
+    "url": "https://vidyutpravah.in/",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "mnre": {
+    "url": "https://mnre.gov.in/physical-progress/",
+    "status": 200,
+    "ctype": "text/html; charset=utf-8",
+    "bytes": 4547
+  },
+  "gi_cdn_psp_xls": {
+    "url": "https://webcdn.grid-india.in/files/grdw/2026/12/09.12.26_NLDC_PSP_541.xls",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "gi_cdn_psp_pdf": {
+    "url": "https://webcdn.grid-india.in/files/grdw/2026/12/09.12.26_NLDC_PSP_867.pdf",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "gi_webapi": {
+    "url": "https://webapi.grid-india.in/api/v1/file",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "npp": {
+    "url": "https://npp.gov.in/dashBoard/cp-map-dashboard",
+    "status": 200,
+    "ctype": "text/html;charset=UTF-8",
+    "bytes": 232887
+  },
+  "meritindia": {
+    "url": "https://meritindia.in/",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "om_satellite": {
+    "url": "https://satellite-api.open-meteo.com/v1/archive?latitude=27.5&longitude=71.9&hourly=shortwave_radiation&start_date=2025-07-10&end_date=2025-07-11&models=satellite_radiation_seamless",
+    "status": 200,
+    "ctype": "application/json; charset=utf-8",
+    "bytes": 1408
+  },
+  "links": {
+    "npp_reports.html": [
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr1-2026-12-09.pdf",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr1-2026-12-09.xls",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr10-2026-12-09.pdf",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr10-2026-12-09.xls",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr11-2026-12-09.pdf",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr11-2026-12-09.xls",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr12-2026-12-09.pdf",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr12-2026-12-09.xls",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr13-2026-12-09.pdf",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr13-2026-12-09.xls",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr14-2026-12-09.pdf",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr14-2026-12-09.xls",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr15-2026-12-09.pdf",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr15-2026-12-09.xls",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr16-2026-12-09.pdf",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr16-2026-12-09.xls",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr17-2026-12-09.pdf",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr17-2026-12-09.xls",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr2-2026-12-09.pdf",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr2-2026-12-09.xls",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr3-2026-12-09.pdf",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr3-2026-12-09.xls",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr4-2026-12-09.pdf",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr4-2026-12-09.xls",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr5-2026-12-09.pdf",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr5-2026-12-09.xls",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr6-2026-12-09.pdf",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr6-2026-12-09.xls",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr8-2026-12-09.pdf",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr8-2026-12-09.xls",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr9-2026-12-09.pdf",
+      "/public-reports/cea/daily/dgr/09-12-2026/dgr9-2026-12-09.xls",
+      "/public-reports/cea/daily/fuel/09-12-2026/dailyCoal1-2026-12-09.pdf",
+      "/public-reports/cea/daily/fuel/09-12-2026/dailyCoal1-2026-12-09.xls",
+      "/public-reports/cea/monthly/fuel/2026/OCT/monthCoal1-2026-Oct.pdf",
+      "/public-reports/cea/monthly/fuel/2026/OCT/monthCoal1-2026-Oct.xls",
+      "/public-reports/cea/monthly/fuel/2026/OCT/monthImportCoal1-2026-Oct.pdf",
+      "/public-reports/cea/monthly/fuel/2026/OCT/monthImportCoal1-2026-Oct.xls",
+      "/public-reports/cea/monthly/fuel/tent/2026/NOV/dailyCummCoal-2026-Nov.pdf",
+      "/public-reports/cea/monthly/fuel/tent/2026/NOV/dailyCummCoal-2026-Nov.xls",
+      "/public-reports/cea/monthly/generation/18_col_act//2026/OCT/18_col_act-1_2026-OCT.pdf",
+      "/public-reports/cea/monthly/generation/18_col_act//2026/OCT/18_col_act-1_2026-OCT.xls",
+      "/public-reports/cea/monthly/generation/18_col_act//2026/OCT/18_col_act-2_2026-OCT.pdf",
+      "/public-reports/cea/monthly/generation/18_col_act//2026/OCT/18_col_act-2_2026-OCT.xls",
+      "/public-reports/cea/monthly/generation/18_col_act//2026/OCT/18_col_act-3_2026-OCT.pdf",
+      "/public-reports/cea/monthly/generation/18_col_act//2026/OCT/18_col_act-3_2026-OCT.xls",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-10_2026-OCT.pdf",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-10_2026-OCT.xls",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-11_2026-OCT.pdf",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-11_2026-OCT.xls",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-12_2026-OCT.pdf",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-12_2026-OCT.xls",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-13_2026-OCT.pdf",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-13_2026-OCT.xls",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-14_2026-OCT.pdf",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-14_2026-OCT.xls",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-15_2026-OCT.pdf",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-15_2026-OCT.xls",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-16_2026-OCT.pdf",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-16_2026-OCT.xls",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-17_2026-OCT.pdf",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-17_2026-OCT.xls",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-18_2026-OCT.pdf",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-18_2026-OCT.xls",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-19_2026-OCT.pdf",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-19_2026-OCT.xls",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-20_2026-OCT.pdf",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-20_2026-OCT.xls",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-4_2026-OCT.pdf",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-4_2026-OCT.xls",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.pdf",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-5_2026-OCT.xls",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-6_2026-OCT.pdf",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-6_2026-OCT.xls",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-7_2026-OCT.pdf",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-7_2026-OCT.xls",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-8_2026-OCT.pdf",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-8_2026-OCT.xls",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-9_2026-OCT.pdf",
+      "/public-reports/cea/monthly/generation/18_col_act/2026/OCT/18_col_act-9_2026-OCT.xls",
+      "/public-reports/cea/monthly/generation/18_col_ten//2026/NOV/18_col_ten-1_2026-NOV.pdf",
+      "/public-reports/cea/monthly/generation/18_col_ten//2026/NOV/18_col_ten-1_2026-NOV.xls",
+      "/public-reports/cea/monthly/generation/18_col_ten//2026/NOV/18_col_ten-2_2026-NOV.pdf",
+      "/public-reports/cea/monthly/generation/18_col_ten//2026/NOV/18_col_ten-2_2026-NOV.xls",
+      "/public-reports/cea/monthly/generation/18_col_ten//2026/NOV/18_col_ten-3_2026-NOV.pdf",
+      "/public-reports/cea/monthly/generation/18_col_ten//2026/NOV/18_col_ten-3_2026-NOV.xls",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-10_2026-NOV.pdf",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-10_2026-NOV.xls",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-11_2026-NOV.pdf",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-11_2026-NOV.xls",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-12_2026-NOV.pdf",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-12_2026-NOV.xls",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-13_2026-NOV.pdf",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-13_2026-NOV.xls",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-14_2026-NOV.pdf",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-14_2026-NOV.xls",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-15_2026-NOV.pdf",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-15_2026-NOV.xls",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-16_2026-NOV.pdf",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-16_2026-NOV.xls",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-17_2026-NOV.pdf",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-17_2026-NOV.xls",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-18_2026-NOV.pdf",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-18_2026-NOV.xls",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-19_2026-NOV.pdf",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-19_2026-NOV.xls",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-20_2026-NOV.pdf",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-20_2026-NOV.xls",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-4_2026-NOV.pdf",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-4_2026-NOV.xls",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-5_2026-NOV.pdf",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-5_2026-NOV.xls",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-6_2026-NOV.pdf",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-6_2026-NOV.xls",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-7_2026-NOV.pdf",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-7_2026-NOV.xls",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-8_2026-NOV.pdf",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-8_2026-NOV.xls",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-9_2026-NOV.pdf",
+      "/public-reports/cea/monthly/generation/18_col_ten/2026/NOV/18_col_ten-9_2026-NOV.xls",
+      "/public-reports/cea/monthly/installcap/2026/OCT/capacity1-2026-10.pdf",
+      "/public-reports/cea/monthly/installcap/2026/OCT/capacity1-2026-10.xls",
+      "/public-reports/cea/monthly/installcap/2026/OCT/capacity2-Eastern-2026-10.pdf",
+      "/public-reports/cea/monthly/installcap/2026/OCT/capacity2-Eastern-2026-10.xls",
+      "/public-reports/cea/monthly/installcap/2026/OCT/capacity2-North-Eastern-2026-10.pdf",
+      "/public-reports/cea/monthly/installcap/2026/OCT/capacity2-North-Eastern-2026-10.xls",
+      "/public-reports/cea/monthly/installcap/2026/OCT/capacity2-Northern-2026-10.pdf",
+      "/public-reports/cea/monthly/installcap/2026/OCT/capacity2-Northern-2026-10.xls",
+      "/public-reports/cea/monthly/installcap/2026/OCT/capacity2-Southern-2026-10.pdf",
+      "/public-reports/cea/monthly/installcap/2026/OCT/capacity2-Southern-2026-10.xls",
+      "/public-reports/cea/monthly/installcap/2026/OCT/capacity2-Western-2026-10.pdf",
+      "/public-reports/cea/monthly/installcap/2026/OCT/capacity2-Western-2026-10.xls",
+      "/public-reports/cea/monthly/transmission/tc/2026/MAR/trans6-2026-03.pdf",
+      "/public-reports/cea/monthly/transmission/tc/2026/MAR/trans6-2026-03.xls",
+      "/public-reports/cea/monthly/transmission/tc/2026/MAR/trans7-2026-03.pdf",
+      "/public-reports/cea/monthly/transmission/tc/2026/MAR/trans7-2026-03.xls",
+      "/public-reports/cea/monthly/transmission/tl/2026/MAR/trans2-2026-03.pdf",
+      "/public-reports/cea/monthly/transmission/tl/2026/MAR/trans2-2026-03.xls",
+      "/public-reports/cea/monthly/transmission/tl/2026/MAR/trans4-2026-03.pdf",
+      "/public-reports/cea/monthly/transmission/tl/2026/MAR/trans4-2026-03.xls",
+      "/resources/landing/documents/cea-cqw-certificate.pdf"
+    ],
+    "cea_home.html": [
+      "/api/pdf/view/Guidelines/Guidelines.pdf",
+      "/api/pdf/view/IIT_Delhi_Study_2024/IIT_Delhi_Study_2024.pdf",
+      "/api/pdf/view/Standing_Technical_Committ/Standing_Technical_Committ.pdf",
+      "/api/pdf/view/citizen_charter/_to_Director_Administration_CEA.pdf",
+      "/videos/Central_Electricity_Authority_theme_song_English.docx.pdf",
+      "api/pdf/view/pumped_storage/pumped_storage.pdf"
+    ],
+    "sldc_gj_rt.html": [],
+    "cea_api.html": [],
+    "cea_re_page.html": [],
+    "iced.html": [],
+    "sldc_ka.html": [
+      "AMR-Procedure of Metering_website.pdf",
+      "Circular - FTC.pdf",
+      "FSDSM_PROCEDURE.pdf",
+      "Guidelines_AMR_Annx-2.pdf"
+    ],
+    "mnre.html": [],
+    "icon_listing.html": [],
+    "sldc_gj.html": [],
+    "cea_daily_re.html": [],
+    "npp.html": [
+      "/resources/landing/documents/cea-cqw-certificate.pdf"
+    ]
+  }
+}
