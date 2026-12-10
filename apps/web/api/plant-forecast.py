@@ -32,6 +32,9 @@ def handle(q: dict, headers) -> tuple[int, dict]:
         return 503, {"error": "weather grids not available"}
     issue = pd.Timestamp(max(float(g["run"]) for g in grids.values()), unit="s", tz="UTC")
     out = plant_forecast(grids, lat, lon, ac, dc, tilt, az, tracking, start, end, issue)
+    # issue_time is the newest model run; published_at is when our job wrote the grids (the audit-trail time)
+    pub = [float(g["published"]) for g in grids.values() if "published" in g]
+    out["published_at"] = pd.Timestamp(max(pub), unit="s", tz="UTC").isoformat() if pub else None
     n_days = (pd.Timestamp(end) - pd.Timestamp(start)).days + 1
     if len(out["blocks"]) != 96 * n_days:
         return 422, {"error": f"forecast covers {len(out['blocks'])} blocks, need {96 * n_days}; request dates within the next 2 days"}

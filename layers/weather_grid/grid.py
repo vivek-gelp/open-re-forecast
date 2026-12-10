@@ -45,7 +45,8 @@ def build_grid(per_step: dict, run: datetime, kind: str, path: Path) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(path, lat=ds0.latitude.values.astype("float32"), lon=ds0.longitude.values.astype("float32"),
                         valid_time=vt, interval_h=iv, ghi_wm2=ghi.astype("float16"), ws100=ws.astype("float16"),
-                        t2m_c=t2.astype("float16"), run=np.array(pd.Timestamp(run).timestamp()))
+                        t2m_c=t2.astype("float16"), run=np.array(pd.Timestamp(run).timestamp()),
+                        published=np.array(pd.Timestamp.now(tz="UTC").timestamp()))
     return path
 
 

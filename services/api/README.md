@@ -29,3 +29,8 @@ layers/weather_grid, layers/weather_points, features/plant_forecast; Vercel Pyth
 
 ## Owner and status
 Forecast thread. Stage 1 built on m8-apis; not yet deployed (Vercel project not created).
+
+## Privacy and audit notes
+- Plant coordinates arrive in the query string (the contract is GET) and so appear in Vercel request logs. Keep log retention at the platform default and never export logs; a POST variant comes with the paid tier.
+- `issue_time` is the newest weather model run used; `published_at` is when our job wrote the grids. For day-ahead audits use `published_at`.
+- Tokens are compared in constant time (`hmac.compare_digest`).

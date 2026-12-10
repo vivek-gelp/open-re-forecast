@@ -119,8 +119,9 @@ def main():
         "models": {k: {"run": v["run"].isoformat(), "label": v["label"], **SOURCES[k]} for k, v in got.items()},
         "models_failed": sorted(failed),
         "demand_method": "Daily energy met and peak demand from a temperature and calendar model fitted on 2019-2024 Grid-India "
-                     "data (RE-FUSED); not yet anchored to recent actuals, typical error 4-9%. Evening gap = peak demand minus "
-                     "average wind 6-10 pm (solar is zero then).",
+                     "data (RE-FUSED); not yet anchored to recent actuals; 4-9% error on 2025 data, probably larger now. "
+                     "Evening gap = day's peak demand minus "
+                     "average wind 6-10 pm (solar is zero then); an upper bound, as the daily peak may fall in daytime.",
         "band_method": "provisional: fixed +/-20% solar, +/-35% wind, widened by model spread; NOT calibrated percentiles",
         "scored": False,
         "method": "Per-model 15-min solar (clear-sky-shaped GHI) and wind (turbine curve on 100 m wind) at cluster points, "
