@@ -17,6 +17,8 @@ Nowcast v0 = persistence of the satellite clear-sky index, blended into the NWP 
 
 Ramp hit rate at 15 min: NWP 0.85-1.00, blend 0.46-0.99, persistence 0 by construction.
 
+Truth and nowcast input are the same satellite product, averaged over the cluster points: the gains above are against satellite irradiance, not metered generation. Persistence of the same product it is scored on flatters the short leads. The live nowcast (M7) must be re-scored against generation before any number from this table is published.
+
 ## Verdict
 - Keep the nowcast for energy: it cuts error 40-63% at 15-30 min and 9-27% at 1 h in every state and season; beyond 2 h it adds nothing and the blend correctly falls back to NWP.
 - Do not use v0 for ramp alerts: persistence cannot foresee a ramp, so the blend's ramp hit rate is lower than NWP's at short leads. Ramp alerts in M7 need cloud motion (optical flow on successive satellite frames) and should be judged on hit rate and false-alarm rate together; the NWP hit rate here is flattered by its smooth, frequent changes and has no false-alarm count yet.
