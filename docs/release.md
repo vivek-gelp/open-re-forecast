@@ -4,7 +4,7 @@ Launch target 15 Jan 2027. Tick only with a link or screenshot.
 
 | Item | Status | Evidence / what is left |
 |---|---|---|
-| Code licence (permissive) | done | `LICENSE` (MIT) |
+| Code licence (permissive) | proposed | `LICENSE` (MIT), chosen to meet the spec's "permissive"; Vivek to confirm before the repo goes public |
 | Data licence and attributions shown | done | `DATA_LICENSE.md`; footer and API `attribution` fields |
 | As-of time on every number | done | issue time on the forecast page; `issue_time`, `published_at` in APIs |
 | Uptime and staleness check | done | `health` workflow every 6 h, emails the owner on failure |

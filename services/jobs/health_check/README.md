@@ -18,5 +18,8 @@ requests.
 ## How it fails
 A network error from the runner raises and fails the run, which also alerts; check the `live` workflow first when the forecast is stale.
 
+## Limits
+Alerts only through GitHub's failed-run email to the owner. GitHub switches scheduled workflows off after 60 days without repository activity; re-enable `health` (and `live`) in the Actions tab if that happens.
+
 ## Owner and status
 Claude. Active (M9).
