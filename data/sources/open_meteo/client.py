@@ -53,3 +53,18 @@ def day_ahead_hourly(lat: float, lon: float, start: str, end: str, model: str = 
     h = js["hourly"]
     df = pd.DataFrame({v: h[v] for v in VARS}, index=pd.to_datetime(h["time"]))
     return df, f"historical_forecast:{model}"
+
+
+SAT = "https://satellite-api.open-meteo.com/v1/archive"
+
+
+def satellite_15min(lat: float, lon: float, start: str, end: str) -> pd.DataFrame:
+    """Satellite-derived GHI (Himawari-9 over India) at 15-min resolution, IST. Research use only."""
+    js = _get(SAT, {"latitude": lat, "longitude": lon, "start_date": start, "end_date": end, "timezone": "Asia/Kolkata",
+                    "minutely_15": "shortwave_radiation", "models": "satellite_radiation_seamless"})
+    m = js.get("minutely_15") or {}
+    if not m:
+        js = _get(SAT, {"latitude": lat, "longitude": lon, "start_date": start, "end_date": end, "timezone": "Asia/Kolkata",
+                        "hourly": "shortwave_radiation", "models": "satellite_radiation_seamless"})
+        m = js["hourly"]
+    return pd.DataFrame({"ghi_sat": m["shortwave_radiation"]}, index=pd.to_datetime(m["time"]))

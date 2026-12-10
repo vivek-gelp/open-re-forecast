@@ -4,7 +4,7 @@ name: spike
 # Runs on push to spike/** or m*/** branches when job code changes, or by hand.
 on:
   push:
-    branches: ["m1-*", "spike/**"]
+    branches: ["m1-*", "m3-*", "spike/**"]
     paths: ["services/jobs/**", "data/sources/**", "features/**", "layers/**", ".github/workflows/spike.yml"]
   workflow_dispatch:
     inputs:
@@ -28,7 +28,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Run job
         env:
-          JOB: ${{ inputs.job || (startsWith(github.ref_name, 'spike/probe') && 'services.jobs.probe.run') || 'services.jobs.blend_backtest.run' }}
+          JOB: ${{ inputs.job || (startsWith(github.ref_name, 'spike/probe') && 'services.jobs.probe.run') || (startsWith(github.ref_name, 'm3-') && 'services.jobs.nowcast_replay.run') || 'services.jobs.blend_backtest.run' }}
         run: |
           mkdir -p out
           set -o pipefail
@@ -36,7 +36,7 @@ jobs:
       - name: Publish output to spike-results branch
         if: always()
         env:
-          JOB: ${{ inputs.job || (startsWith(github.ref_name, 'spike/probe') && 'services.jobs.probe.run') || 'services.jobs.blend_backtest.run' }}
+          JOB: ${{ inputs.job || (startsWith(github.ref_name, 'spike/probe') && 'services.jobs.probe.run') || (startsWith(github.ref_name, 'm3-') && 'services.jobs.nowcast_replay.run') || 'services.jobs.blend_backtest.run' }}
         run: |
           set -e
           RUN_DIR="runs/${GITHUB_RUN_ID}"
