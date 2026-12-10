@@ -1,16 +1,16 @@
 # ecmwf_open
 
 ## Purpose
-Live weather for the product and for the globe: ECMWF IFS open data (0.25 deg) GHI, 2 m temperature, 100 m wind, cloud cover.
+Live weather for the product and for the globe: ECMWF open data, IFS (3-hourly) and AIFS single (6-hourly), 0.25 deg: surface solar radiation (ssrd), 100 m wind, 2 m temperature. Two of the models in the blend.
 
 ## Inputs
 data.ecmwf.int open data, 00/12 UTC runs, steps 0-72 h.
 
 ## Outputs
-Raw GRIB files with fetch log; per-point hourly series and the grid served by `weather/v1`.
+`fetch_point_series(key, points, raw_dir)` -> ({(lat, lon): frame of valid_time UTC, interval_h, ghi_wm2, ws100, t2m_c}, run, label). Raw GRIB per run under raw/ecmwf_open/<model>/<run>/ with manifest.json. Later also the grid served by `weather/v1`.
 
 ## How to run and test
-Planned.
+`python -m pytest data/sources/ecmwf_open` (parses the real sample in `samples/`).
 
 ## Depends on
 ecmwf-opendata, xarray, cfgrib.
@@ -22,4 +22,4 @@ Run late or missing: job retries, then uses previous run and flags the forecast 
 Twice daily. CC BY 4.0, credit ECMWF.
 
 ## Owner and status
-Claude. Planned (M2).
+Claude. Active (M2).

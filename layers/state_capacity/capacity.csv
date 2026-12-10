@@ -1,0 +1,7 @@
+state_code,country_code,technology,capacity_mw,as_of,source_id,source_url
+IN-RJ,IND,solar,45627.96,2026-10-31,ind-mnre,https://mnre.gov.in/static/uploads/2026/11/4519bf2a3faca1ef18d71b8a267812a6.pdf
+IN-RJ,IND,wind,5840.29,2026-10-31,ind-mnre,https://mnre.gov.in/static/uploads/2026/11/4519bf2a3faca1ef18d71b8a267812a6.pdf
+IN-GJ,IND,solar,36791.84,2026-10-31,ind-mnre,https://mnre.gov.in/static/uploads/2026/11/4519bf2a3faca1ef18d71b8a267812a6.pdf
+IN-GJ,IND,wind,17253.26,2026-10-31,ind-mnre,https://mnre.gov.in/static/uploads/2026/11/4519bf2a3faca1ef18d71b8a267812a6.pdf
+IN-TN,IND,solar,14680.62,2026-10-31,ind-mnre,https://mnre.gov.in/static/uploads/2026/11/4519bf2a3faca1ef18d71b8a267812a6.pdf
+IN-TN,IND,wind,12339.02,2026-10-31,ind-mnre,https://mnre.gov.in/static/uploads/2026/11/4519bf2a3faca1ef18d71b8a267812a6.pdf

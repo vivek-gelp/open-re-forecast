@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method and sources · Open RE Forecast</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>Open RE Forecast</h1><p class="lede">How the forecast is made, where the data comes from, and what it can't tell you.</p>
+<nav><a href="index.html">Forecast</a><a href="accuracy.html">Accuracy</a><a href="about.html" class="on">Method and sources</a></nav></header>
+<main>
+<section class="panel"><h2>Method</h2>
+<ol>
+<li>Twice a day we take the newest runs of three global weather models: ECMWF IFS, ECMWF AIFS (machine-learning) and NOAA GFS.</li>
+<li>At the main solar parks and wind belts of each state we read solar radiation, 100 m wind and temperature, and spread each model's hourly or 3-6 hourly values into 15-minute blocks using the clear-sky sun curve.</li>
+<li>Solar output scales with radiation; wind output follows a turbine power curve. Both are scaled by the state's installed capacity (MNRE) and a factor fitted on past actual generation.</li>
+<li>The models are averaged into one forecast. The shaded band shows a provisional p10 to p90 range, widened where the models disagree.</li>
+</ol>
+<p class="note">Version 1 limits: cluster points are hand-picked, not every plant; the scale factor was fitted on Aug to Nov 2025 and will be refitted daily once live actuals are ingested; state actuals are published as daily energy, so 15-minute shape can only be checked against all-India data.</p>
+</section>
+<section class="panel"><h2>Sources and licences</h2>
+<ul>
+<li>ECMWF open data (IFS, AIFS): CC BY 4.0, Copyright ECMWF.</li>
+<li>NOAA GFS: US public domain.</li>
+<li>Installed capacity: Ministry of New and Renewable Energy, state-wise report.</li>
+<li>Past actuals for calibration and scoring: RE-FUSED India state panel (CC BY 4.0), built from CEA and Grid-India reports.</li>
+</ul>
+<p>Our forecasts and derived data are free to use under CC BY 4.0. Please credit "Open RE Forecast".</p>
+</section>
+</main>
+<footer>Forecasts are estimates, not official schedules.</footer>
+</body></html>

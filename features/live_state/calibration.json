@@ -1,0 +1,10 @@
+{
+  "_doc": "MW = k * capacity_MW * proxy. Solar proxy = GHI kW/m2 averaged over cluster points; wind proxy = generic turbine capacity factor on 100 m wind. k fitted as sum(actual GWh) / sum(capacity GW x proxy) over 21 Aug - 18 Nov 2025 (RE-FUSED actuals, ECMWF IFS day-ahead, MNRE capacity 31 Oct 2025). Same k used for every model until per-model calibration on live truth data.",
+  "fitted_on": "2025-08-21..2025-11-18",
+  "k": {
+    "IN-RJ": {"solar": 0.853, "wind": 4.283},
+    "IN-GJ": {"solar": 0.658, "wind": 3.412},
+    "IN-TN": {"solar": 0.660, "wind": 1.202}
+  },
+  "band": {"solar": 0.20, "wind": 0.35}
+}

@@ -11,4 +11,4 @@ target-version = "py311"
 select = ["E", "F", "I", "B", "UP"]
 
 [tool.pytest.ini_options]
-testpaths = ["data", "layers", "features", "services", "shared", "scripts"]
+testpaths = ["data", "layers", "features", "services", "shared", "scripts", "apps"]
