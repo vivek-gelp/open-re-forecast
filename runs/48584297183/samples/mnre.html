@@ -1,0 +1,40 @@
+<!DOCTYPE html><html class="default-theme" lang="en"><head><meta charSet="utf-8" data-next-head=""/><meta name="viewport" content="width=device-width" data-next-head=""/><link rel="icon" href="/favicon.svg"/><link data-next-font="size-adjust" rel="preconnect" href="/" crossorigin="anonymous"/><link rel="preload" href="/_next/static/css/60cb1619a26425d0.css" as="style"/><link rel="preload" href="/_next/static/css/7bdbf02abcd54304.css" as="style"/><script id="__CHATBOT_DEBUG__" type="application/json">{"enabled":false,"cssUrl":"","scriptUrl":"","debugStatus":"Chatbot settings will load on the client"}</script><link rel="stylesheet" href="/_next/static/css/60cb1619a26425d0.css" data-n-g=""/><link rel="stylesheet" href="/_next/static/css/7bdbf02abcd54304.css"/><noscript data-n-css=""></noscript><script defer="" noModule="" src="/_next/static/chunks/polyfills-42372ed130431b0a.js"></script><script src="/_next/static/chunks/webpack-fb434d44456bb9ca.js" defer=""></script><script src="/_next/static/chunks/framework-0203c421f2bfabf7.js" defer=""></script><script src="/_next/static/chunks/main-a88e760e31adf046.js" defer=""></script><script src="/_next/static/chunks/pages/_app-31ff8adef26f1722.js" defer=""></script><script src="/_next/static/chunks/8230-10e250859150c0de.js" defer=""></script><script src="/_next/static/chunks/4182-73aeaae7597f7754.js" defer=""></script><script src="/_next/static/chunks/2080-d9149b235b70962b.js" defer=""></script><script src="/_next/static/chunks/4587-c7c779da9f0ed866.js" defer=""></script><script src="/_next/static/chunks/281-ad001fb5584dd150.js" defer=""></script><script src="/_next/static/chunks/6966-ee1f7001a1f966f8.js" defer=""></script><script src="/_next/static/chunks/3693-64c8018bbf78cc45.js" defer=""></script><script src="/_next/static/chunks/4427-bb3fa00fa7ac247e.js" defer=""></script><script src="/_next/static/chunks/3074-1af54e5e6f2caf08.js" defer=""></script><script src="/_next/static/chunks/8540-7d75b11b760bb6d2.js" defer=""></script><script src="/_next/static/chunks/8124-d9f140a1e8d740a2.js" defer=""></script><script src="/_next/static/chunks/1488-530fed876ee57af0.js" defer=""></script><script src="/_next/static/chunks/pages/%5Bparentslug%5D-875f3775290cd3cc.js" defer=""></script><script src="/_next/static/UmW5O_9_0g7jhoigjyrSa/_buildManifest.js" defer=""></script><script src="/_next/static/UmW5O_9_0g7jhoigjyrSa/_ssgManifest.js" defer=""></script></head><body class="default-theme"><div id="__next"><div id="_rht_toaster" style="position:fixed;z-index:9999;top:16px;left:16px;right:16px;bottom:16px;pointer-events:none"></div><div class="scroll-to-top"></div></div><script id="__NEXT_DATA__" type="application/json">{"props":{"pageProps":{}},"page":"/[parentslug]","query":{},"buildId":"UmW5O_9_0g7jhoigjyrSa","nextExport":true,"autoExport":true,"isFallback":false,"scriptLoader":[]}</script><script>
+              (function() {
+                if (document.getElementById('root')) return;
+
+                fetch('/cms/wp-json/custom/chatbot/settings')
+                  .then(function(res) {
+                    if (!res.ok) {
+                      throw new Error('Chatbot API returned HTTP ' + res.status);
+                    }
+                    return res.json();
+                  })
+                  .then(function(data) {
+                    if (data && data.enable_chatbot) {
+                      if (
+                        data.chatbot_css_url &&
+                        !document.querySelector('link[href="' + data.chatbot_css_url + '"]')
+                      ) {
+                        var link = document.createElement('link');
+                        link.rel = 'stylesheet';
+                        link.href = data.chatbot_css_url;
+                        document.head.appendChild(link);
+                      }
+
+                      if (data.chatbot_script_url) {
+                        var rootDiv = document.createElement('div');
+                        rootDiv.id = 'root';
+                        document.body.appendChild(rootDiv);
+
+                        var script = document.createElement('script');
+                        script.src = data.chatbot_script_url;
+                        script.async = true;
+                        document.body.appendChild(script);
+                      }
+                    }
+                  })
+                  .catch(function(err) {
+                    console.error('Chatbot client fallback error:', err.message);
+                  });
+              })();
+            </script></body></html>

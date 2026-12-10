@@ -1,0 +1,154 @@
+20261210000000-24h-oper-fc.grib2:   0%|          | 0.00/1.99M [00:00<?, ?B/s]20261210000000-24h-oper-fc.grib2:   1%|          | 14.1k/1.99M [00:00<00:24, 84.9kB/s]20261210000000-24h-oper-fc.grib2:   2%|▏         | 46.1k/1.99M [00:00<00:11, 172kB/s] 20261210000000-24h-oper-fc.grib2:   5%|▌         | 106k/1.99M [00:00<00:06, 299kB/s] 20261210000000-24h-oper-fc.grib2:  12%|█▏        | 248k/1.99M [00:00<00:02, 611kB/s]20261210000000-24h-oper-fc.grib2:  34%|███▍      | 695k/1.99M [00:00<00:00, 1.63MB/s]20261210000000-24h-oper-fc.grib2:  56%|█████▌    | 1.11M/1.99M [00:00<00:00, 2.24MB/s]20261210000000-24h-oper-fc.grib2:  78%|███████▊  | 1.55M/1.99M [00:00<00:00, 2.67MB/s]20261210000000-24h-oper-fc.grib2:  99%|█████████▉| 1.98M/1.99M [00:01<00:00, 2.91MB/s]                                                                                      20261210060000-24h-oper-fc.grib2:   0%|          | 0.00/1.58M [00:00<?, ?B/s]20261210060000-24h-oper-fc.grib2:   1%|          | 14.1k/1.58M [00:00<00:19, 83.1kB/s]20261210060000-24h-oper-fc.grib2:   3%|▎         | 45.2k/1.58M [00:00<00:09, 161kB/s] 20261210060000-24h-oper-fc.grib2:   6%|▋         | 105k/1.58M [00:00<00:05, 281kB/s] 20261210060000-24h-oper-fc.grib2:  14%|█▍        | 233k/1.58M [00:00<00:02, 535kB/s]20261210060000-24h-oper-fc.grib2:  39%|███▉      | 632k/1.58M [00:00<00:00, 1.39MB/s]20261210060000-24h-oper-fc.grib2:  67%|██████▋   | 1.06M/1.58M [00:00<00:00, 2.05MB/s]20261210060000-24h-oper-fc.grib2:  93%|█████████▎| 1.48M/1.58M [00:01<00:00, 2.40MB/s]                                                                                      {
+  "gfs_filter": {
+    "url": "https://nomads.ncep.noaa.gov/cgi-bin/filter_gfs_0p25_1hr.pl?dir=%2Fgfs.20261210%2F06%2Fatmos&file=gfs.t06z.pgrb2.0p25.f024&var_DSWRF=on&var_TMP=on&var_UGRD=on&var_VGRD=on&lev_surface=on&lev_2_m_above_ground=on&lev_100_m_above_ground=on&subregion=&toplat=38&leftlon=66&rightlon=98&bottomlat=5",
+    "status": 200,
+    "ctype": "application/octet-stream",
+    "bytes": 146936
+  },
+  "gfs_aws_listing": {
+    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20261210/06/atmos/gfs.t06z.pgrb2.0p25.f02&max-keys=5",
+    "status": 200,
+    "ctype": "application/xml",
+    "bytes": 2099
+  },
+  "ecmwf_ifs": {
+    "ok": true,
+    "datetime": "2026-12-10 00:00:00",
+    "bytes": 2085535
+  },
+  "ecmwf_aifs-single": {
+    "ok": true,
+    "datetime": "2026-12-10 06:00:00",
+    "bytes": 1660105
+  },
+  "dwd_icon_listing": {
+    "url": "https://opendata.dwd.de/weather/nwp/icon/grib/00/aswdir_s/",
+    "status": 404,
+    "ctype": "text/html",
+    "bytes": 146
+  },
+  "cea_re_page": {
+    "url": "https://cea.nic.in/renewable-generation-report/?lang=en",
+    "status": 404,
+    "ctype": "text/html;charset=UTF-8",
+    "bytes": 582
+  },
+  "cea_daily_re": {
+    "url": "https://cea.nic.in/daily-renewable-generation-report/?lang=en",
+    "status": 404,
+    "ctype": "text/html;charset=UTF-8",
+    "bytes": 582
+  },
+  "gridindia_home_plain": {
+    "url": "https://grid-india.in/",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "gridindia_home_ua": {
+    "url": "https://grid-india.in/",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "gridindia_psp_plain": {
+    "url": "https://grid-india.in/en/reports/daily-psp-report",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "gridindia_psp_ua": {
+    "url": "https://grid-india.in/en/reports/daily-psp-report",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "gridindia_report_plain": {
+    "url": "https://report.grid-india.in/",
+    "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'report.grid-india.in\\', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host=\\'report.grid-india.in\\', port=443): Failed to resolve \\'report.grid-india.in\\' ([Errno -2] Name or service not known)\"))"
+  },
+  "gridindia_report_ua": {
+    "url": "https://report.grid-india.in/",
+    "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'report.grid-india.in\\', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host=\\'report.grid-india.in\\', port=443): Failed to resolve \\'report.grid-india.in\\' ([Errno -2] Name or service not known)\"))"
+  },
+  "sldc_gj": {
+    "url": "https://www.sldcguj.com/",
+    "status": 403,
+    "ctype": "text/html; charset=iso-8859-1",
+    "bytes": 239
+  },
+  "sldc_gj_rt": {
+    "url": "https://www.sldcguj.com/RealTimeData/RealTimeDemand.php",
+    "status": 403,
+    "ctype": "text/html; charset=iso-8859-1",
+    "bytes": 239
+  },
+  "sldc_rj": {
+    "url": "https://sldc.rajasthan.gov.in/",
+    "error": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='sldc.rajasthan.gov.in', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))\"))"
+  },
+  "sldc_tn": {
+    "url": "https://www.tnebsldc.org/",
+    "error": "ConnectTimeout(MaxRetryError(\"HTTPSConnectionPool(host='www.tnebsldc.org', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.tnebsldc.org', port=443) at 0x7a75ba939520>, 'Connection to www.tnebsldc.org timed out. (connect timeout=60)'))\"))"
+  },
+  "sldc_ka": {
+    "url": "https://kptclsldc.in/",
+    "status": 200,
+    "ctype": "text/html; charset=utf-8",
+    "bytes": 21513
+  },
+  "cea_api": {
+    "url": "https://cea.nic.in/api-for-central-electricity-authority-data/?lang=en",
+    "status": 404,
+    "ctype": "text/html;charset=UTF-8",
+    "bytes": 582
+  },
+  "cea_home": {
+    "url": "https://cea.nic.in/?lang=en",
+    "status": 200,
+    "ctype": "text/html;charset=UTF-8",
+    "bytes": 207379
+  },
+  "iced": {
+    "url": "https://iced.niti.gov.in/",
+    "status": 200,
+    "ctype": "text/html",
+    "bytes": 328624
+  },
+  "npp_reports": {
+    "url": "https://npp.gov.in/publishedReports",
+    "status": 200,
+    "ctype": "text/html;charset=UTF-8",
+    "bytes": 190263
+  },
+  "vidyut_pravah": {
+    "url": "https://vidyutpravah.in/",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "mnre": {
+    "url": "https://mnre.gov.in/physical-progress/",
+    "status": 200,
+    "ctype": "text/html; charset=utf-8",
+    "bytes": 4547
+  },
+  "gi_cdn_psp_xls": {
+    "url": "https://webcdn.grid-india.in/files/grdw/2026/12/09.12.26_NLDC_PSP_541.xls",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "gi_cdn_psp_pdf": {
+    "url": "https://webcdn.grid-india.in/files/grdw/2026/12/09.12.26_NLDC_PSP_867.pdf",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "gi_webapi": {
+    "url": "https://webapi.grid-india.in/api/v1/file",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "npp": {
+    "url": "https://npp.gov.in/dashBoard/cp-map-dashboard",
+    "status": 200,
+    "ctype": "text/html;charset=UTF-8",
+    "bytes": 232887
+  },
+  "meritindia": {
+    "url": "https://meritindia.in/",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "om_satellite": {
+    "url": "https://satellite-api.open-meteo.com/v1/archive?latitude=27.5&longitude=71.9&hourly=shortwave_radiation&start_date=2025-07-10&end_date=2025-07-11&models=satellite_radiation_seamless",
+    "status": 200,
+    "ctype": "application/json; charset=utf-8",
+    "bytes": 1408
+  }
+}
