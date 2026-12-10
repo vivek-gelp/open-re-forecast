@@ -50,3 +50,28 @@ def test_weather_point(tmp_path, monkeypatch):
     w = _load("weather")
     st, body = w.handle({"lat": "27.6", "lon": "71.9"})
     assert st == 200 and body["contract"] == "weather/v1" and "ifs" in body["models"]
+
+
+def test_weather_grid_and_point_window(tmp_path, monkeypatch):
+    common = _load("_common")
+    monkeypatch.setattr(common, "GRID_DIR", tmp_path)
+    sys.modules["_common"] = common
+    _write_grid(tmp_path)
+    wg = _load("weather-grid")
+    t = (pd.Timestamp.now(tz="UTC").normalize() + pd.Timedelta(hours=6)).isoformat()
+    st, body = wg.handle({"valid_time": t, "bbox": "71,27,73,28", "vars": "ghi,ws100"})
+    assert st == 200 and body["contract"] == "weather/v1" and len(body["fields"]["ghi"]) == len(body["lat"]) == 2
+    assert wg.handle({"valid_time": t, "bbox": "0,0,1,1"})[0] == 400
+    assert wg.handle({"valid_time": "2020-01-01T00:00Z", "bbox": "71,27,73,28"})[0] == 422
+    w = _load("weather")
+    day = pd.Timestamp.now(tz="Asia/Kolkata").date().isoformat()
+    st, body = w.handle({"lat": "27.6", "lon": "71.9", "start": day, "end": day})
+    assert st == 200 and 0 < len(body["models"]["ifs"]["valid_time"]) < 25
+
+
+def test_routes_match_contracts():
+    import json
+    rw = {r["source"]: r["destination"] for r in json.loads((Path(__file__).parents[2] / "vercel.json").read_text())["rewrites"]}
+    assert rw == {"/v1/plant-forecast": "/api/plant-forecast", "/v1/weather/point": "/api/weather", "/v1/weather/grid": "/api/weather-grid"}
+    for dest in rw.values():
+        assert (API / f"{dest.split('/')[-1]}.py").exists()

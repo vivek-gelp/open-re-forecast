@@ -6,10 +6,11 @@ The public and partner HTTP API. Stage 1 (now) is static JSON plus two small Pyt
 | Route | Contract | Access |
 |---|---|---|
 | `/data/forecast/latest.json` | state-forecast/v1 | open, cached 5 min |
-| `/api/weather?lat&lon` | weather/v1 (`shared/contracts/weather-v1.md`) | open, cached 5 min |
-| `/api/plant-forecast?lat&lon&capacity_ac_kw&capacity_dc_kwp&tilt&azimuth&tracking&start&end` | plant-forecast/v1 (`shared/contracts/plant-forecast-v1.md`) | `Authorization: Bearer <token>`; tokens in the `PLANT_API_TOKENS` environment setting (comma separated) |
+| `/v1/weather/point?lat&lon[&start&end]` | weather/v1 point (`shared/contracts/weather-v1.md`) | open, cached 5 min |
+| `/v1/weather/grid?valid_time&bbox[&vars&model]` | weather/v1 grid | open, cached 5 min |
+| `/v1/plant-forecast?lat&lon&capacity_ac_kw&capacity_dc_kwp&tilt&azimuth&tracking&start&end` | plant-forecast/v1 (`shared/contracts/plant-forecast-v1.md`) | `Authorization: Bearer <token>`; tokens in the `PLANT_API_TOKENS` environment setting (comma separated) |
 
-The function code lives in `apps/web/api/` because Vercel serves functions from the deployed folder; this README is the service's description. FastAPI and the MCP server come at the trigger in `docs/scale.md`.
+The `/v1/...` paths are rewrites in `vercel.json` to functions in `apps/web/api/`; a test checks the rewrites match the contracts. The function code lives in `apps/web/api/` because Vercel serves functions from the deployed folder; this README is the service's description. FastAPI and the MCP server come at the trigger in `docs/scale.md`.
 
 ## Inputs
 Weather grids `data/grids/<model>.npz` (written by `services/jobs/live_forecast`, copied into the `site` branch by `live.yml`); `layers/weather_grid`, `features/plant_forecast`.

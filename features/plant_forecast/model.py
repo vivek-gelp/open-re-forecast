@@ -63,4 +63,6 @@ def plant_forecast(grids: dict, lat: float, lon: float, capacity_ac_kw: float, c
     issued = pd.Timestamp(issue_time).tz_convert("Asia/Kolkata").isoformat()
     return {"contract": CONTRACT, "model_version": MODEL_VERSION, "issue_time": issued,
             "source": "Weather: " + ", ".join(sorted(grids)) + " (ECMWF open data CC BY 4.0; NOAA GFS). Physics: pvlib.",
-            "tier": "physics", "blocks": blocks}
+            "tier": "physics",
+            "band_method": f"provisional: p50 +/-{int(BAND * 100)}% widened by model spread; NOT calibrated percentiles",
+            "blocks": blocks}

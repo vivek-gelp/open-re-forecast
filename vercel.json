@@ -2,9 +2,38 @@
   "buildCommand": "",
   "outputDirectory": "apps/web",
   "functions": {
-    "api/*.py": { "includeFiles": "{layers,features,data/grids}/**", "maxDuration": 30 }
+    "api/*.py": {
+      "includeFiles": "{layers,features,data/grids}/**",
+      "maxDuration": 30
+    }
   },
   "headers": [
-    { "source": "/data/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=300" }, { "key": "Access-Control-Allow-Origin", "value": "*" } ] }
+    {
+      "source": "/data/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/v1/plant-forecast",
+      "destination": "/api/plant-forecast"
+    },
+    {
+      "source": "/v1/weather/point",
+      "destination": "/api/weather"
+    },
+    {
+      "source": "/v1/weather/grid",
+      "destination": "/api/weather-grid"
+    }
   ]
 }
