@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open RE Forecast: solar and wind for Indian states</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Open RE Forecast</h1>
+  <p class="lede">How much solar and wind each state will produce today and the next two days, in 15-minute blocks. Free, open, and scored in public.</p>
+  <nav><a href="index.html" class="on">Forecast</a><a href="accuracy.html">Accuracy</a><a href="about.html">Method and sources</a></nav>
+</header>
+<main>
+  <div id="tabs" class="tabs" role="tablist"></div>
+  <section id="cards" class="cards"></section>
+  <section class="panel">
+    <div class="panel-head">
+      <h2 id="chart-title">Forecast</h2>
+      <label><input type="checkbox" id="show-models"> Show each weather model</label>
+    </div>
+    <div class="chart-wrap"><canvas id="chart" aria-label="Forecast chart"></canvas></div>
+    <p class="note" id="asof"></p>
+  </section>
+  <section class="panel">
+    <h2>Daily totals</h2>
+    <table id="days"><thead><tr><th>Date</th><th>Solar GWh</th><th>Wind GWh</th><th>Solar + wind GWh</th><th>Solar peak MW</th><th>Wind 6-10 pm MW</th></tr></thead><tbody></tbody></table>
+    <p class="note">Download: <a id="dl-json" href="data/forecast/latest.json">latest.json</a> (CC BY 4.0).</p>
+  </section>
+</main>
+<footer id="footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

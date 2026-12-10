@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accuracy · Open RE Forecast</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>Open RE Forecast</h1><p class="lede">Every forecast we issue is kept and scored against official actuals. Nothing is hidden.</p>
+<nav><a href="index.html">Forecast</a><a href="accuracy.html" class="on">Accuracy</a><a href="about.html">Method and sources</a></nav></header>
+<main>
+<section class="panel"><h2>The live forecast is not scored yet</h2>
+<p class="warn">The numbers below are a backtest of a method that recalibrates every day on actuals from two days before. The live forecast on the front page cannot do that yet: no recent state actuals are being collected, so it uses fixed factors fitted on 2025 data and scaled to today's capacity. Its accuracy is unknown until daily scoring starts (below). Read the backtest as what the method can reach once actuals flow, not as the live forecast's score.</p></section>
+<section class="panel">
+<h2>Backtest: day-ahead daily solar + wind energy (daily recalibration)</h2>
+<p>Forecast issued with only the data that would have been available (actuals up to two days before). Error is mean absolute error as a share of mean actual (NMAE); skill is how much smaller our error is than persistence (using the last known day as the forecast). Windows not used to build the model.</p>
+<table><thead><tr><th>State</th><th>Jan to Mar 2025</th><th>May to Jul 2025</th></tr></thead>
+<tbody>
+<tr><td>Rajasthan</td><td>7.2% error, 38% better than persistence</td><td>9.6% error, 36% better</td></tr>
+<tr><td>Gujarat</td><td>7.7% error, 71% better</td><td>11.1% error, 47% better</td></tr>
+<tr><td>Tamil Nadu</td><td>7.6% error, 61% better</td><td>10.3% error, 14% better</td></tr>
+</tbody></table>
+<p class="note">Single weather model (ECMWF IFS) version. Actuals: RE-FUSED state panel (CC BY 4.0) from CEA daily RE reports, which end on 18 Nov 2025. The multi-model blend backtest and live daily scoring will be added here.</p>
+</section>
+<section class="panel"><h2>Live daily scoring</h2>
+<p class="warn">Coming next: each morning, yesterday's forecast against reported state actuals, per state, with a running 30-day score.</p></section>
+</main>
+<footer>Open RE Forecast. Data CC BY 4.0.</footer>
+</body></html>

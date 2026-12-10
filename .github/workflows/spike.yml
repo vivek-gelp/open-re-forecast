@@ -28,7 +28,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Run job
         env:
-          JOB: ${{ inputs.job || 'services.jobs.blend_backtest.run' }}
+          JOB: ${{ inputs.job || (startsWith(github.ref_name, 'spike/probe') && 'services.jobs.probe.run') || 'services.jobs.blend_backtest.run' }}
         run: |
           mkdir -p out
           set -o pipefail
@@ -36,7 +36,7 @@ jobs:
       - name: Publish output to spike-results branch
         if: always()
         env:
-          JOB: ${{ inputs.job || 'services.jobs.blend_backtest.run' }}
+          JOB: ${{ inputs.job || (startsWith(github.ref_name, 'spike/probe') && 'services.jobs.probe.run') || 'services.jobs.blend_backtest.run' }}
         run: |
           set -e
           RUN_DIR="runs/${GITHUB_RUN_ID}"

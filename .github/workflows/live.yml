@@ -1,0 +1,57 @@
+name: live
+# Twice a day after the ECMWF 00Z/12Z open data lands: forecast, keep history on
+# the live-data branch, and rebuild the site branch (main's apps/web + newest data)
+# that Vercel deploys as production. Code changes still reach the site only by
+# merging to main; this job adds data, never code.
+on:
+  schedule:
+    - cron: "40 8 * * *"
+    - cron: "40 20 * * *"
+  workflow_dispatch:
+  push:
+    branches: ["m2-*"]
+    paths: ["services/jobs/live_forecast/**", "features/live_state/**", "data/sources/ecmwf_open/**", "data/sources/gfs/**",
+            "layers/**", "apps/web/**", ".github/workflows/live.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: live-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Forecast
+        run: |
+          set -o pipefail
+          mkdir -p site-data
+          python -m services.jobs.live_forecast.run --out site-data --raw raw 2>&1 | tee site-data/run.log
+      - name: Keep history on live-data
+        run: |
+          set -e
+          git config user.name "forecast-bot"; git config user.email "forecast-bot@users.noreply.github.com"
+          cp -r site-data /tmp/site-data
+          SRC_SHA=$(git rev-parse HEAD)
+          if git fetch origin live-data 2>/dev/null; then git checkout -B live-data origin/live-data; else git checkout --orphan live-data; git rm -rfq .; fi
+          mkdir -p forecast/history
+          cp /tmp/site-data/forecast/latest.json forecast/latest.json
+          cp /tmp/site-data/forecast/history/*.json forecast/history/
+          git add forecast && git commit -qm "forecast $(date -u +%Y-%m-%dT%H:%MZ) from ${SRC_SHA::7} on ${GITHUB_REF_NAME}" && git push origin live-data
+      - name: Rebuild site branch
+        # main's site plus newest data; on m2-* branches, publish to site-preview instead
+        run: |
+          set -e
+          TARGET=site; [ "${GITHUB_REF_NAME}" = "main" ] || TARGET=site-preview
+          git checkout -q "${GITHUB_SHA}" -- apps/web vercel.json 2>/dev/null || git checkout -q "${GITHUB_SHA}" -- apps/web
+          mkdir -p /tmp/site && cp -r apps/web/. /tmp/site/ && cp vercel.json /tmp/site/ 2>/dev/null || true
+          git checkout --orphan "tmp-$TARGET" && git rm -rfq . && git clean -fdxq
+          cp -r /tmp/site/. . && sed -i 's#"outputDirectory": "apps/web"#"outputDirectory": "."#' vercel.json
+          mkdir -p data/forecast && cp /tmp/site-data/forecast/latest.json data/forecast/latest.json
+          git add -A && git commit -qm "site: ${GITHUB_SHA::7} + forecast $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f origin "HEAD:refs/heads/$TARGET"

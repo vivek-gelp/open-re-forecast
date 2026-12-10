@@ -1,22 +1,22 @@
 # web
 
 ## Purpose
-Public website: state pages (forecast vs demand, residual load, nowcast, alerts), accuracy page, API docs.
+Public website: per-state forecast (cards, 15-min chart with p10-p90 band and per-model lines, daily totals), accuracy page, method and sources.
 
 ## Inputs
-services/api only.
+`data/forecast/latest.json` (contract `state-forecast/v1`), copied in at deploy time by the `live` workflow.
 
 ## Outputs
-Next.js app on Vercel, preview per pull request.
+Static site (HTML, CSS, JS; Chart.js from jsDelivr). Deployed on Vercel from the `site` branch, which the `live` workflow rebuilds as main's `apps/web` plus the newest data.
 
 ## How to run and test
-Planned.
+`python -m services.jobs.live_forecast.run --out apps/web/data` then `python -m http.server -d apps/web`. Smoke test: `python -m pytest apps/web`.
 
 ## Depends on
-services/api.
+services/jobs/live_forecast output.
 
 ## How it fails
-API down: pages show last cached data with its as-of time.
+No data file: the page shows "Forecast data is not available right now". A model missing from a run is named under the chart.
 
 ## Owner and status
-Claude. Planned (M2).
+Claude. Active (M2). Static by design for v1 (decision 0007); Next.js only if interactivity needs it.
