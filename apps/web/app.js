@@ -35,7 +35,7 @@ function cards() {
     ["Solar tomorrow", `${fmt(tomorrow.solar_gwh, 1)} GWh`, `Peak ${fmt(tomorrow.solar_peak_mw)} MW of ${fmt(cap.solar.mw)} MW installed`],
     ["Wind tomorrow", `${fmt(tomorrow.wind_gwh, 1)} GWh`, `${fmt(cap.wind.mw)} MW installed`],
     ["Share of demand from solar + wind", `${fmt(tomorrow.re_share_pct, 0)}%`, `${fmt(tomorrow.re_gwh, 1)} of ${fmt(tomorrow.demand_gwh, 0)} GWh demand`],
-    ["Evening gap", `${fmt(tomorrow.evening_gap_mw)} MW`, `Peak demand ${fmt(tomorrow.peak_demand_mw)} MW minus ${fmt(tomorrow.wind_evening_mw)} MW evening wind`],
+    ["Evening gap", `${fmt(tomorrow.evening_gap_mw)} MW`, `Day's peak demand ${fmt(tomorrow.peak_demand_mw)} MW minus ${fmt(tomorrow.wind_evening_mw)} MW evening wind (upper bound)`],
   ].map(([k, v, sub]) => `<div class="card"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${sub}</div></div>`).join("");
 }
 

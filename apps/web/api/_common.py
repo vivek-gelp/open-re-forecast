@@ -1,6 +1,7 @@
 """Shared helpers for the site's Python functions (bundled into the site at deploy time)."""
 from __future__ import annotations
 
+import hmac
 import json
 import os
 import sys
@@ -20,7 +21,10 @@ def load_grids() -> dict:
 def authorized(headers) -> bool:
     tokens = {t.strip() for t in os.environ.get("PLANT_API_TOKENS", "").split(",") if t.strip()}
     auth = headers.get("Authorization", "")
-    return bool(tokens) and auth.startswith("Bearer ") and auth[7:] in tokens
+    if not tokens or not auth.startswith("Bearer "):
+        return False
+    given = auth[7:].encode()
+    return any(hmac.compare_digest(given, t.encode()) for t in tokens)
 
 
 def send(h, status: int, body: dict, cache: int = 0):
