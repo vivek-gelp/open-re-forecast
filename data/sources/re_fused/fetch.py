@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import zipfile
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -19,6 +20,7 @@ import requests
 RECORD = "23685972"  # RE-FUSED v1.1.0, DOI 10.5281/zenodo.23685972
 API = f"https://zenodo.org/api/records/{RECORD}"
 WANTED = ("refused_state_day.parquet", "FIELD_REGISTRY.csv", "refused_entities.csv")
+ZIP_NAME = "RE-FUSED_India_Datasets"  # v1.1 ships the panel inside this zip
 
 
 def download_panel(raw_dir: Path) -> Path:
@@ -28,7 +30,7 @@ def download_panel(raw_dir: Path) -> Path:
     manifest = []
     for f in meta.get("files", []):
         name = f.get("key", "")
-        if not any(name.endswith(w) for w in WANTED):
+        if not (any(name.endswith(w) for w in WANTED) or name.startswith(ZIP_NAME)):
             continue
         out = dest / Path(name).name
         url = f["links"]["self"]
@@ -43,15 +45,23 @@ def download_panel(raw_dir: Path) -> Path:
             "zenodo_checksum": f.get("checksum"),
             "fetched_at": datetime.now(UTC).isoformat(),
         })
-    if not any(m["file"].endswith(".parquet") for m in manifest):
+    for z in dest.glob(f"{ZIP_NAME}*.zip"):
+        with zipfile.ZipFile(z) as zf:
+            for member in zf.namelist():
+                if any(member.endswith(w) for w in WANTED):
+                    target = dest / Path(member).name
+                    if not target.exists():
+                        target.write_bytes(zf.read(member))
+        (dest / "zip_listing.txt").write_text("\n".join(zipfile.ZipFile(z).namelist()))
+    if not list(dest.glob("*.parquet")):
         raise RuntimeError(f"No parquet in Zenodo record {RECORD}; files: "
-                           f"{[f.get('key') for f in meta.get('files', [])]}")
+                           f"{[f.get('key') for f in meta.get('files', [])]}; zip listing in zip_listing.txt")
     (dest / "manifest.json").write_text(json.dumps(manifest, indent=2))
     return dest
 
 
 def load_panel(dest: Path) -> pd.DataFrame:
-    return pd.read_parquet(next(Path(dest).glob("*.parquet")))
+    return pd.read_parquet(next(Path(dest).glob("*state_day*.parquet"), None) or next(Path(dest).glob("*.parquet")))
 
 
 def _find(cols, patterns, exclude=()):

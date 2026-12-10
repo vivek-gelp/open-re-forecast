@@ -102,7 +102,11 @@ def main():
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    dest = re_fused.download_panel(Path(args.raw))
+    try:
+        dest = re_fused.download_panel(Path(args.raw))
+    finally:
+        for f in Path(args.raw).glob("re_fused/*/zip_listing.txt"):
+            (out / "zip_listing.txt").write_text(f.read_text())
     panel = re_fused.load_panel(dest)
     (out / "columns.txt").write_text("\n".join(map(str, panel.columns)))
     reg = next(dest.glob("FIELD_REGISTRY.csv"), None)
