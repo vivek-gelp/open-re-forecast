@@ -26,7 +26,7 @@ The `live` workflow copies only `scores/public.json` into the site, as `data/sco
 data/sources/cea_re, features/accuracy, pandas.
 
 ## How it fails
-- Scores are written with `published: false` until `PUBLISH_BASIS` in `run.py` is set. That waits on `services/jobs/basis_check`, which settles which CEA basis matches the calibration truth (RE-FUSED). The page then says scores are being collected.
+- Scores are published on CEA's geographic basis (`PUBLISH_BASIS`). It matches the calibration truth, RE-FUSED, exactly (decision 0013). Setting it back to `None` unpublishes them: `public.json` then holds no numbers and the page says scores are being collected.
 - These stop the run, and nothing is committed:
   - a parse failure (the report's own totals don't add up, an unknown state name, the wrong date in the file)
   - a value out of range (negative, or more than 2000 MU for one state-day)
@@ -36,4 +36,4 @@ data/sources/cea_re, features/accuracy, pandas.
 - Raw CEA files live on the private `live-data` branch. They must move to the private data repo before this repo goes public (docs/release.md).
 
 ## Owner and status
-Claude. New (M4). Unpublished until the basis is settled.
+Claude. New (M4). Published on the geographic basis (decision 0013).

@@ -23,7 +23,7 @@ import pandas as pd
 from data.sources import cea_re
 from features.accuracy import daily_scores
 
-PUBLISH_BASIS: str | None = None  # "geographic" or "state_control_area" once decided (docs/decisions)
+PUBLISH_BASIS: str | None = "geographic"  # matches RE-FUSED exactly (docs/decisions/0013)
 STATES = ("IN-RJ", "IN-GJ", "IN-TN")
 CLEAN_COLS = ["state_code", "date", "basis", "solar_mu", "wind_mu", "other_re_mu", "total_re_mu",
               "country_code", "source_id", "as_of", "source_url", "fetched_at"]
