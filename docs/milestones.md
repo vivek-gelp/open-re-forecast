@@ -14,4 +14,6 @@ Each milestone is a vertical slice from data source to screen, 1 to 3 days, endi
 | M8 | APIs for the other products + MCP: `plant-forecast/v1` (Plant Ledger), `weather/v1` (globe) | 2 | Plant Ledger's client checks pass against our preview URL; globe reads weather from it | Contract tests green |
 | M9 | Launch hardening: licences, as-of dates, error tracking, analytics, uptime check, report-wrong-data, budget alert | 1 | Release checklist in docs/release.md all ticked | Production link |
 
+Weather sources, nowcast inputs and scoring follow docs/decisions/0005.
+
 Current: M1.
