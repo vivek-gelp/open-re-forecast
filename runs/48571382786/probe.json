@@ -1,0 +1,90 @@
+{
+  "gfs_filter": {
+    "url": "https://nomads.ncep.noaa.gov/cgi-bin/filter_gfs_0p25_1hr.pl?dir=%2Fgfs.20261210%2F06%2Fatmos&file=gfs.t06z.pgrb2.0p25.f024&var_DSWRF=on&var_TMP=on&var_UGRD=on&var_VGRD=on&lev_surface=on&lev_2_m_above_ground=on&lev_100_m_above_ground=on&subregion=&toplat=38&leftlon=66&rightlon=98&bottomlat=5",
+    "status": 200,
+    "ctype": "application/octet-stream",
+    "bytes": 146936
+  },
+  "gfs_aws_listing": {
+    "url": "https://noaa-gfs-bdp-pds.s3.amazonaws.com/?list-type=2&prefix=gfs.20261210/06/atmos/gfs.t06z.pgrb2.0p25.f02&max-keys=5",
+    "status": 200,
+    "ctype": "application/xml",
+    "bytes": 2099
+  },
+  "ecmwf_ifs": {
+    "ok": true,
+    "datetime": "2026-12-10 00:00:00",
+    "bytes": 2085535
+  },
+  "ecmwf_aifs-single": {
+    "ok": true,
+    "datetime": "2026-12-10 06:00:00",
+    "bytes": 1660105
+  },
+  "dwd_icon_listing": {
+    "url": "https://opendata.dwd.de/weather/nwp/icon/grib/00/aswdir_s/",
+    "status": 404,
+    "ctype": "text/html",
+    "bytes": 146
+  },
+  "cea_re_page": {
+    "url": "https://cea.nic.in/renewable-generation-report/?lang=en",
+    "status": 404,
+    "ctype": "text/html;charset=UTF-8",
+    "bytes": 582
+  },
+  "cea_daily_re": {
+    "url": "https://cea.nic.in/daily-renewable-generation-report/?lang=en",
+    "status": 404,
+    "ctype": "text/html;charset=UTF-8",
+    "bytes": 582
+  },
+  "gridindia_home_plain": {
+    "url": "https://grid-india.in/",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "gridindia_home_ua": {
+    "url": "https://grid-india.in/",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "gridindia_psp_plain": {
+    "url": "https://grid-india.in/en/reports/daily-psp-report",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "gridindia_psp_ua": {
+    "url": "https://grid-india.in/en/reports/daily-psp-report",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "gridindia_report_plain": {
+    "url": "https://report.grid-india.in/",
+    "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'report.grid-india.in\\', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host=\\'report.grid-india.in\\', port=443): Failed to resolve \\'report.grid-india.in\\' ([Errno -2] Name or service not known)\"))"
+  },
+  "gridindia_report_ua": {
+    "url": "https://report.grid-india.in/",
+    "error": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'report.grid-india.in\\', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host=\\'report.grid-india.in\\', port=443): Failed to resolve \\'report.grid-india.in\\' ([Errno -2] Name or service not known)\"))"
+  },
+  "npp": {
+    "url": "https://npp.gov.in/dashBoard/cp-map-dashboard",
+    "status": 200,
+    "ctype": "text/html;charset=UTF-8",
+    "bytes": 232887
+  },
+  "meritindia": {
+    "url": "https://meritindia.in/",
+    "error": "ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')))"
+  },
+  "om_satellite": {
+    "url": "https://satellite-api.open-meteo.com/v1/archive?latitude=27.5&longitude=71.9&hourly=shortwave_radiation&start_date=2025-07-10&end_date=2025-07-11&models=satellite_radiation_seamless",
+    "status": 200,
+    "ctype": "application/json; charset=utf-8",
+    "bytes": 1408
+  },
+  "links": {
+    "cea_re_page.html": [],
+    "icon_listing.html": [],
+    "cea_daily_re.html": [],
+    "npp.html": [
+      "/resources/landing/documents/cea-cqw-certificate.pdf"
+    ]
+  }
+}
