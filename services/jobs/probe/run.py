@@ -71,6 +71,14 @@ def main():
                     "gridindia_report": "https://report.grid-india.in/"}.items():
         res[nm + "_plain"] = get(url, s, nm + "_plain.html")
         res[nm + "_ua"] = get(url, s, nm + "_ua.html", headers=UA)
+    for nm, url in {
+        "sldc_gj": "https://www.sldcguj.com/", "sldc_gj_rt": "https://www.sldcguj.com/RealTimeData/RealTimeDemand.php",
+        "sldc_rj": "https://sldc.rajasthan.gov.in/", "sldc_tn": "https://www.tnebsldc.org/", "sldc_ka": "https://kptclsldc.in/",
+        "cea_api": "https://cea.nic.in/api-for-central-electricity-authority-data/?lang=en", "cea_home": "https://cea.nic.in/?lang=en",
+        "iced": "https://iced.niti.gov.in/", "npp_reports": "https://npp.gov.in/publishedReports",
+        "vidyut_pravah": "https://vidyutpravah.in/", "mnre": "https://mnre.gov.in/physical-progress/",
+    }.items():
+        res[nm] = get(url, s, nm + ".html", headers=UA)
     res["npp"] = get("https://npp.gov.in/dashBoard/cp-map-dashboard", s, "npp.html", headers=UA)
     res["meritindia"] = get("https://meritindia.in/", s, "merit.html", headers=UA)
     res["om_satellite"] = get("https://satellite-api.open-meteo.com/v1/archive?latitude=27.5&longitude=71.9&hourly=shortwave_radiation"
