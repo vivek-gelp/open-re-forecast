@@ -116,7 +116,8 @@ def main():
         "band_method": "provisional: fixed +/-20% solar, +/-35% wind, widened by model spread; NOT calibrated percentiles",
         "scored": False,
         "method": "Per-model 15-min solar (clear-sky-shaped GHI) and wind (turbine curve on 100 m wind) at cluster points, "
-                  "scaled by state capacity and fixed factors fitted on Jan-Nov 2025 actuals (not recalibrated daily yet); models averaged; p10/p90 from a "
+                  "scaled by state capacity and fixed factors fitted on Jan-Nov 2025 actuals "
+                  "(not recalibrated daily yet); models averaged; p10/p90 from a "
                   "provisional band widened by model spread.",
         "attribution": "Weather: ECMWF open data (CC BY 4.0), NOAA GFS. Capacity: MNRE. "
                        "Calibration actuals: RE-FUSED (CC BY 4.0) from CEA/Grid-India.",
