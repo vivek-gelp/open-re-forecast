@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/open-re-forecast/open-re-forecast/services/jobs/basis_check/run.py", line 90, in <module>
+    main()
+  File "/home/runner/work/open-re-forecast/open-re-forecast/services/jobs/basis_check/run.py", line 65, in main
+    for r in cea_re.parse_report(got[0]):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/open-re-forecast/open-re-forecast/data/sources/cea_re/parse.py", line 106, in parse_report
+    raise ParseError(f"sheets missing: {missing}; found {wb.sheetnames}")
+data.sources.cea_re.parse.ParseError: sheets missing: ['Generation', 'State-Wise']; found ['Sheet1']
