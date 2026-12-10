@@ -23,6 +23,7 @@ from features.demand import daily_demand
 from features.live_state import MODEL_VERSION, blend_models, daily_summary, model_blocks
 from layers import state_capacity
 from layers.state_points import POINTS
+from layers.weather_grid import build_grid
 from layers.weather_points import to_15min
 
 STATE_NAMES = {"IN-RJ": "Rajasthan", "IN-GJ": "Gujarat", "IN-TN": "Tamil Nadu"}
@@ -37,16 +38,23 @@ def all_points():
     return sorted({p for st in POINTS.values() for tech in st.values() for p in tech})
 
 
-def fetch_models(raw: Path):
+def fetch_models(raw: Path, grid_dir: Path | None = None):
     pts = all_points()
     got, failed = {}, {}
-    fetchers = {"ifs": lambda: ecmwf_open.fetch_point_series("ifs", pts, raw),
-                "aifs": lambda: ecmwf_open.fetch_point_series("aifs", pts, raw),
-                "gfs": lambda: gfs.fetch_point_series(pts, raw)}
+    grids = {k: {} for k in ("ifs", "aifs", "gfs")}
+    fetchers = {"ifs": lambda: ecmwf_open.fetch_point_series("ifs", pts, raw, grids["ifs"]),
+                "aifs": lambda: ecmwf_open.fetch_point_series("aifs", pts, raw, grids["aifs"]),
+                "gfs": lambda: gfs.fetch_point_series(pts, raw, grids["gfs"])}
     for key, fn in fetchers.items():
         try:
             series, run, label = fn()
             got[key] = {"series": series, "run": run, "label": label}
+            if grid_dir is not None:
+                try:  # a grid failure must not drop the model from the state forecast
+                    build_grid(grids[key], run, "gfs" if key == "gfs" else "ecmwf", grid_dir / f"{key}.npz")
+                except Exception as exc:  # noqa: BLE001
+                    print(f"{key} grid FAILED: {exc!r}")
+            grids[key] = None
             print(f"{key}: {label}")
         except Exception:  # noqa: BLE001 - keep other models
             failed[key] = traceback.format_exc()[-600:]
@@ -71,7 +79,7 @@ def main():
     out = Path(args.out) / "forecast"
     (out / "history").mkdir(parents=True, exist_ok=True)
     issued = datetime.now(UTC).replace(microsecond=0)
-    got, failed = fetch_models(Path(args.raw))
+    got, failed = fetch_models(Path(args.raw), Path(args.out) / "grids")
     if not got:
         raise SystemExit("No weather model succeeded")
     caps = state_capacity.load()

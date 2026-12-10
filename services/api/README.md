@@ -1,22 +1,31 @@
-# api
+# services/api
 
 ## Purpose
-Public API and MCP server. Serves state forecasts, nowcast, accuracy, `weather/v1` (to the globe) and `plant-forecast/v1` (to Plant Ledger).
+The public and partner HTTP API. Stage 1 (now) is static JSON plus two small Python functions that Vercel runs next to the site:
+
+| Route | Contract | Access |
+|---|---|---|
+| `/data/forecast/latest.json` | state-forecast/v1 | open, cached 5 min |
+| `/v1/weather/point?lat&lon[&start&end]` | weather/v1 point (`shared/contracts/weather-v1.md`) | open, cached 5 min |
+| `/v1/weather/grid?valid_time&bbox[&vars&model]` | weather/v1 grid | open, cached 5 min |
+| `/v1/plant-forecast?lat&lon&capacity_ac_kw&capacity_dc_kwp&tilt&azimuth&tracking&start&end` | plant-forecast/v1 (`shared/contracts/plant-forecast-v1.md`) | `Authorization: Bearer <token>`; tokens in the `PLANT_API_TOKENS` environment setting (comma separated) |
+
+The `/v1/...` paths are rewrites in `vercel.json` to functions in `apps/web/api/`; a test checks the rewrites match the contracts. The function code lives in `apps/web/api/` because Vercel serves functions from the deployed folder; this README is the service's description. FastAPI and the MCP server come at the trigger in `docs/scale.md`.
 
 ## Inputs
-Result files and (later) tables written by jobs. The API never computes state forecasts.
+Weather grids `data/grids/<model>.npz` (written by `services/jobs/live_forecast`, copied into the `site` branch by `live.yml`); `layers/weather_grid`, `features/plant_forecast`.
 
 ## Outputs
-Day one: static JSON at `/data/forecast/latest.json` on the site (contract `state-forecast/v1`, CORS open, 5-minute cache). Later: REST + MCP per contracts in `shared/contracts/`.
+JSON responses as above. Errors: 400 bad parameter, 401 bad token, 422 dates outside the forecast window, 501 calibrated tier (`plant_ref`) not enabled, 503 grids missing.
 
 ## How to run and test
-Static stage: covered by `apps/web` smoke tests and the `live` workflow. Service stage: planned (M8).
+`python -m pytest -q apps/web/test_api.py` (writes a tiny grid, checks auth, validation and a 96-block day).
 
 ## Depends on
-services/jobs/live_forecast.
+layers/weather_grid, layers/weather_points, features/plant_forecast; Vercel Python runtime; `apps/web/requirements.txt`.
 
 ## How it fails
-Stale data: every response carries issue_time; the site shows it. A failed run leaves the previous file in place.
+503 when the last live run wrote no grids (check the `live` workflow log); 422 when a client asks for a day the newest run does not fully cover (GFS/IFS reach about 78 h); 401 when `PLANT_API_TOKENS` is unset in Vercel.
 
 ## Owner and status
-Claude. Static stage live with M2; service planned (M8).
+Forecast thread. Stage 1 built on m8-apis; not yet deployed (Vercel project not created).

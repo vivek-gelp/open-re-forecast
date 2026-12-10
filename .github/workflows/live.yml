@@ -9,8 +9,8 @@ on:
     - cron: "40 20 * * *"
   workflow_dispatch:
   push:
-    branches: ["m2-*", "m5-*"]
-    paths: ["services/jobs/live_forecast/**", "features/live_state/**", "data/sources/ecmwf_open/**", "data/sources/gfs/**", "features/demand/**",
+    branches: ["m2-*", "m5-*", "m8-*"]
+    paths: ["services/jobs/live_forecast/**", "features/live_state/**", "data/sources/ecmwf_open/**", "data/sources/gfs/**", "features/demand/**", "features/plant_forecast/**",
             "layers/**", "apps/web/**", ".github/workflows/live.yml"]
 permissions:
   contents: write
@@ -48,10 +48,17 @@ jobs:
         run: |
           set -e
           TARGET=site; [ "${GITHUB_REF_NAME}" = "main" ] || TARGET=site-preview
-          git checkout -q "${GITHUB_SHA}" -- apps/web vercel.json 2>/dev/null || git checkout -q "${GITHUB_SHA}" -- apps/web
+          git checkout -q "${GITHUB_SHA}" -- apps/web vercel.json layers features 2>/dev/null || git checkout -q "${GITHUB_SHA}" -- apps/web
           mkdir -p /tmp/site && cp -r apps/web/. /tmp/site/ && cp vercel.json /tmp/site/ 2>/dev/null || true
+          # Python functions (api/) need these packages and the weather grids next to them
+          mkdir -p /tmp/site/layers /tmp/site/features
+          for d in layers/__init__.py layers/weather_grid layers/weather_points features/__init__.py features/plant_forecast; do
+            [ -e "$d" ] && cp -r "$d" "/tmp/site/$d"
+          done
+          find /tmp/site -name '__pycache__' -prune -exec rm -rf {} + ; find /tmp/site -name 'test_*.py' -delete
+          if [ -d /tmp/site-data/grids ]; then mkdir -p /tmp/site/data/grids && cp /tmp/site-data/grids/*.npz /tmp/site/data/grids/; fi
           git checkout --orphan "tmp-$TARGET" && git rm -rfq . && git clean -fdxq
-          cp -r /tmp/site/. . && sed -i 's#"outputDirectory": "apps/web"#"outputDirectory": "."#' vercel.json
+          cp -r /tmp/site/. . && python3 -c "import json; d=json.load(open('vercel.json')); d['outputDirectory']='.'; d['functions']={'api/*.py': {'includeFiles': '{layers,features,data/grids}/**', 'maxDuration': 30}}; json.dump(d, open('vercel.json','w'), indent=2)"
           mkdir -p data/forecast && cp /tmp/site-data/forecast/latest.json data/forecast/latest.json
           git add -A && git commit -qm "site: ${GITHUB_SHA::7} + forecast $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -f origin "HEAD:refs/heads/$TARGET"
