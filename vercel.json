@@ -1,12 +1,6 @@
 {
   "buildCommand": "",
   "outputDirectory": "apps/web",
-  "functions": {
-    "api/*.py": {
-      "includeFiles": "{layers,features,data/grids}/**",
-      "maxDuration": 30
-    }
-  },
   "headers": [
     {
       "source": "/data/(.*)",
