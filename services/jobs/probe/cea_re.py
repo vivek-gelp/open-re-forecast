@@ -60,7 +60,8 @@ def main():
     for d in days + [(datetime.now(UTC) - timedelta(days=k)).date() for k in (30, 200)]:
         for kind, ext in (("excel", "xlsx"), ("pdf", "pdf")):
             name = f"Report-{d:%Y-%m-%d}.{ext}"
-            res[f"cea_re_{name}"] = get(f"https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/{kind}/{name}", s, f"cea_re_{name}", headers=UA)
+            url = f"https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/{kind}/{name}"
+            res[f"cea_re_{name}"] = get(url, s, f"cea_re_{name}", headers=UA)
     (out / "probe_cea.json").write_text(json.dumps(res, indent=2, default=str))
     print(json.dumps({k: v for k, v in res.items() if k != "tried"}, indent=1, default=str)[:4000])
 
