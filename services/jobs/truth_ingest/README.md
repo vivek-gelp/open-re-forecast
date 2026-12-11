@@ -15,7 +15,7 @@ These are written on `live-data`:
 - `truth/raw/cea_re/YYYY/MM/Report-<date>.xlsx` plus its `.json` manifest, untouched
 - `truth/clean/cea_re.csv`: one row per state, day and basis, carrying `country_code`, `source_id`, `as_of`, the source URL and the fetch time
 - `scores/latest.json` (contract `scores/v1`, private): `published`, `basis`, truth attribution and `last_day`, plus the per-day pairs and a per-state summary (NMAE, persistence NMAE, skill) under each basis
-- `scores/public.json`: what the site may show. Until a basis is published it holds no forecast or actual numbers, only the matched day count, the truth name and the last day.
+- `scores/public.json`: what the site may show. Until a basis is published it holds no forecast or actual numbers, only the matched day count, the truth name and the last day. Once published it holds only the per-state summary (error ratios, day counts). CEA's printed daily figures never go to the site; their terms allow derived numbers with attribution only.
 
 The `live` workflow copies only `scores/public.json` into the site, as `data/scores/latest.json`.
 
@@ -26,7 +26,7 @@ The `live` workflow copies only `scores/public.json` into the site, as `data/sco
 data/sources/cea_re, features/accuracy, pandas.
 
 ## How it fails
-- Scores are written with `published: false` until `PUBLISH_BASIS` in `run.py` is set. That waits on `services/jobs/basis_check`, which settles which CEA basis matches the calibration truth (RE-FUSED). The page then says scores are being collected.
+- Scores are published on CEA's geographic basis (`PUBLISH_BASIS`). It matches the calibration truth, RE-FUSED, exactly (decision 0013). Setting it back to `None` unpublishes them: `public.json` then holds no numbers and the page says scores are being collected.
 - These stop the run, and nothing is committed:
   - a parse failure (the report's own totals don't add up, an unknown state name, the wrong date in the file)
   - a value out of range (negative, or more than 2000 MU for one state-day)
@@ -36,4 +36,4 @@ data/sources/cea_re, features/accuracy, pandas.
 - Raw CEA files live on the private `live-data` branch. They must move to the private data repo before this repo goes public (docs/release.md).
 
 ## Owner and status
-Claude. New (M4). Unpublished until the basis is settled.
+Claude. New (M4). Published on the geographic basis (decision 0013).
