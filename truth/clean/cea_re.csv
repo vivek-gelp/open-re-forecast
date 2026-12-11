@@ -17,6 +17,8 @@ IN-AN,2026-12-08,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://
 IN-AN,2026-12-08,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-AN,2026-12-09,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-AN,2026-12-09,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-AN,2026-12-10,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-AN,2026-12-10,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-AP,2026-12-01,geographic,43.96,10.09,0.0,54.05,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-AP,2026-12-01,state_control_area,19.03,9.07,0.0,28.1,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-AP,2026-12-02,geographic,21.15,13.16,0.0,34.31,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -35,6 +37,8 @@ IN-AP,2026-12-08,geographic,40.52,10.05,0.0,50.57,IND,cea_daily_re,2026-12-08,ht
 IN-AP,2026-12-08,state_control_area,16.53,8.65,0.0,25.18,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-AP,2026-12-09,geographic,43.78,13.07,0.0,56.85,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-AP,2026-12-09,state_control_area,19.48,11.21,0.0,30.69,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-AP,2026-12-10,geographic,47.33,9.95,0.0,57.28,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-AP,2026-12-10,state_control_area,20.64,8.42,0.0,29.06,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-AR,2026-12-01,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-AR,2026-12-01,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-AR,2026-12-02,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -53,6 +57,8 @@ IN-AR,2026-12-08,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://
 IN-AR,2026-12-08,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-AR,2026-12-09,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-AR,2026-12-09,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-AR,2026-12-10,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-AR,2026-12-10,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-AS,2026-12-01,geographic,1.7,0.0,0.0,1.7,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-AS,2026-12-01,state_control_area,1.7,0.0,0.0,1.7,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-AS,2026-12-02,geographic,1.7,0.0,0.0,1.7,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -71,6 +77,8 @@ IN-AS,2026-12-08,geographic,0.84,0.0,0.0,0.84,IND,cea_daily_re,2026-12-08,https:
 IN-AS,2026-12-08,state_control_area,0.84,0.0,0.0,0.84,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-AS,2026-12-09,geographic,0.99,0.0,0.0,0.99,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-AS,2026-12-09,state_control_area,0.99,0.0,0.0,0.99,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-AS,2026-12-10,geographic,1.12,0.0,0.0,1.12,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-AS,2026-12-10,state_control_area,1.12,0.0,0.0,1.12,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-BR,2026-12-01,geographic,2.19,0.0,0.0,2.19,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-BR,2026-12-01,state_control_area,2.19,0.0,0.0,2.19,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-BR,2026-12-02,geographic,1.7,0.0,0.0,1.7,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -89,6 +97,8 @@ IN-BR,2026-12-08,geographic,2.16,0.0,0.64,2.8,IND,cea_daily_re,2026-12-08,https:
 IN-BR,2026-12-08,state_control_area,2.16,0.0,0.64,2.8,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-BR,2026-12-09,geographic,2.06,0.0,0.64,2.7,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-BR,2026-12-09,state_control_area,2.06,0.0,0.64,2.7,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-BR,2026-12-10,geographic,1.76,0.0,0.0,1.76,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-BR,2026-12-10,state_control_area,1.76,0.0,0.0,1.76,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-CH,2026-12-01,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-CH,2026-12-01,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-CH,2026-12-02,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -107,6 +117,8 @@ IN-CH,2026-12-08,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://
 IN-CH,2026-12-08,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-CH,2026-12-09,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-CH,2026-12-09,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-CH,2026-12-10,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-CH,2026-12-10,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-CT,2026-12-01,geographic,4.74,0.0,1.0,5.74,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-CT,2026-12-01,state_control_area,4.5,0.0,1.0,5.5,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-CT,2026-12-02,geographic,4.6,0.0,1.04,5.64,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -125,6 +137,8 @@ IN-CT,2026-12-08,geographic,5.63,0.0,1.0,6.63,IND,cea_daily_re,2026-12-08,https:
 IN-CT,2026-12-08,state_control_area,5.4,0.0,1.0,6.4,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-CT,2026-12-09,geographic,4.81,0.0,1.1,5.91,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-CT,2026-12-09,state_control_area,4.6,0.0,1.1,5.7,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-CT,2026-12-10,geographic,4.5,0.0,1.06,5.56,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-CT,2026-12-10,state_control_area,4.27,0.0,1.06,5.33,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-DH,2026-12-01,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-DH,2026-12-01,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-DH,2026-12-02,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -143,6 +157,8 @@ IN-DH,2026-12-08,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://
 IN-DH,2026-12-08,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-DH,2026-12-09,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-DH,2026-12-09,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-DH,2026-12-10,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-DH,2026-12-10,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-DL,2026-12-01,geographic,0.0,0.0,1.23,1.23,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-DL,2026-12-01,state_control_area,0.0,0.0,1.23,1.23,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-DL,2026-12-02,geographic,0.0,0.0,1.24,1.24,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -161,6 +177,8 @@ IN-DL,2026-12-08,geographic,0.0,0.0,1.26,1.26,IND,cea_daily_re,2026-12-08,https:
 IN-DL,2026-12-08,state_control_area,0.0,0.0,1.26,1.26,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-DL,2026-12-09,geographic,0.0,0.0,1.12,1.12,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-DL,2026-12-09,state_control_area,0.0,0.0,1.12,1.12,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-DL,2026-12-10,geographic,0.0,0.0,1.05,1.05,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-DL,2026-12-10,state_control_area,0.0,0.0,1.05,1.05,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-GA,2026-12-01,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-GA,2026-12-01,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-GA,2026-12-02,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -179,6 +197,8 @@ IN-GA,2026-12-08,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://
 IN-GA,2026-12-08,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-GA,2026-12-09,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-GA,2026-12-09,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-GA,2026-12-10,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-GA,2026-12-10,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-GJ,2026-12-01,geographic,154.05,90.54,0.3,244.89,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-GJ,2026-12-01,state_control_area,80.9,52.1,0.3,133.3,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-GJ,2026-12-02,geographic,152.99,55.42,0.3,208.71,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -197,6 +217,8 @@ IN-GJ,2026-12-08,geographic,145.55,23.04,0.3,168.89,IND,cea_daily_re,2026-12-08,
 IN-GJ,2026-12-08,state_control_area,77.2,11.1,0.3,88.6,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-GJ,2026-12-09,geographic,134.76,27.16,0.3,162.22,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-GJ,2026-12-09,state_control_area,78.6,15.3,0.3,94.2,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-GJ,2026-12-10,geographic,141.14,28.18,2.13,171.45,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-GJ,2026-12-10,state_control_area,78.48,8.28,2.13,88.89,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-HP,2026-12-01,geographic,0.66,0.0,4.3,4.96,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-HP,2026-12-01,state_control_area,0.66,0.0,4.3,4.96,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-HP,2026-12-02,geographic,0.0,0.0,4.55,4.55,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -215,6 +237,8 @@ IN-HP,2026-12-08,geographic,0.96,0.0,4.07,5.03,IND,cea_daily_re,2026-12-08,https
 IN-HP,2026-12-08,state_control_area,0.96,0.0,4.07,5.03,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-HP,2026-12-09,geographic,0.93,0.0,3.79,4.72,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-HP,2026-12-09,state_control_area,0.93,0.0,3.79,4.72,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-HP,2026-12-10,geographic,0.49,0.0,3.75,4.24,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-HP,2026-12-10,state_control_area,0.49,0.0,3.75,4.24,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-HR,2026-12-01,geographic,0.75,0.0,1.04,1.79,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-HR,2026-12-01,state_control_area,0.75,0.0,1.04,1.79,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-HR,2026-12-02,geographic,0.65,0.0,0.87,1.52,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -233,6 +257,8 @@ IN-HR,2026-12-08,geographic,0.77,0.0,1.55,2.32,IND,cea_daily_re,2026-12-08,https
 IN-HR,2026-12-08,state_control_area,0.77,0.0,1.55,2.32,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-HR,2026-12-09,geographic,0.73,0.0,1.64,2.37,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-HR,2026-12-09,state_control_area,0.73,0.0,1.64,2.37,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-HR,2026-12-10,geographic,0.68,0.0,1.34,2.02,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-HR,2026-12-10,state_control_area,0.68,0.0,1.34,2.02,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-JH,2026-12-01,geographic,0.41,0.0,0.0,0.41,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-JH,2026-12-01,state_control_area,0.41,0.0,0.0,0.41,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-JH,2026-12-02,geographic,0.39,0.0,0.0,0.39,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -251,6 +277,8 @@ IN-JH,2026-12-08,geographic,0.5,0.0,0.0,0.5,IND,cea_daily_re,2026-12-08,https://
 IN-JH,2026-12-08,state_control_area,0.5,0.0,0.0,0.5,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-JH,2026-12-09,geographic,0.47,0.0,0.0,0.47,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-JH,2026-12-09,state_control_area,0.47,0.0,0.0,0.47,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-JH,2026-12-10,geographic,0.45,0.0,0.0,0.45,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-JH,2026-12-10,state_control_area,0.45,0.0,0.0,0.45,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-JK,2026-12-01,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-JK,2026-12-01,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-JK,2026-12-02,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -269,6 +297,8 @@ IN-JK,2026-12-08,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://
 IN-JK,2026-12-08,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-JK,2026-12-09,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-JK,2026-12-09,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-JK,2026-12-10,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-JK,2026-12-10,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-KA,2026-12-01,geographic,61.47,37.09,25.54,124.1,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-KA,2026-12-01,state_control_area,35.6,27.8,25.54,88.94,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-KA,2026-12-02,geographic,46.18,41.65,18.95,106.78,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -287,6 +317,8 @@ IN-KA,2026-12-08,geographic,62.75,27.0,10.45,100.2,IND,cea_daily_re,2026-12-08,h
 IN-KA,2026-12-08,state_control_area,36.63,22.52,10.45,69.6,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-KA,2026-12-09,geographic,64.91,42.53,7.28,114.72,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-KA,2026-12-09,state_control_area,35.99,35.66,7.28,78.93,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-KA,2026-12-10,geographic,60.51,24.46,19.16,104.13,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-KA,2026-12-10,state_control_area,37.82,19.73,19.16,76.71,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-KL,2026-12-01,geographic,1.49,0.28,0.0,1.77,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-KL,2026-12-01,state_control_area,1.49,0.28,0.0,1.77,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-KL,2026-12-02,geographic,1.21,0.39,0.0,1.6,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -305,6 +337,8 @@ IN-KL,2026-12-08,geographic,1.17,0.17,0.0,1.34,IND,cea_daily_re,2026-12-08,https
 IN-KL,2026-12-08,state_control_area,1.17,0.17,0.0,1.34,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-KL,2026-12-09,geographic,1.53,0.42,0.0,1.95,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-KL,2026-12-09,state_control_area,1.53,0.42,0.0,1.95,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-KL,2026-12-10,geographic,1.51,0.7,0.0,2.21,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-KL,2026-12-10,state_control_area,1.51,0.7,0.0,2.21,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-LA,2026-12-01,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-LA,2026-12-01,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-LA,2026-12-02,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -323,6 +357,8 @@ IN-LA,2026-12-08,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://
 IN-LA,2026-12-08,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-LA,2026-12-09,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-LA,2026-12-09,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-LA,2026-12-10,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-LA,2026-12-10,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-LD,2026-12-01,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-LD,2026-12-01,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-LD,2026-12-02,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -341,6 +377,8 @@ IN-LD,2026-12-08,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://
 IN-LD,2026-12-08,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-LD,2026-12-09,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-LD,2026-12-09,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-LD,2026-12-10,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-LD,2026-12-10,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-MH,2026-12-01,geographic,34.9,29.93,0.0,64.83,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-MH,2026-12-01,state_control_area,34.2,23.9,0.0,58.1,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-MH,2026-12-02,geographic,37.77,20.26,0.0,58.03,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -359,6 +397,8 @@ IN-MH,2026-12-08,geographic,37.34,13.46,0.0,50.8,IND,cea_daily_re,2026-12-08,htt
 IN-MH,2026-12-08,state_control_area,35.1,10.1,0.0,45.2,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-MH,2026-12-09,geographic,35.24,9.83,0.0,45.07,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-MH,2026-12-09,state_control_area,34.5,7.6,0.0,42.1,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-MH,2026-12-10,geographic,34.93,10.44,0.0,45.37,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-MH,2026-12-10,state_control_area,33.98,8.52,0.0,42.5,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-ML,2026-12-01,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-ML,2026-12-01,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-ML,2026-12-02,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -377,6 +417,8 @@ IN-ML,2026-12-08,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://
 IN-ML,2026-12-08,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-ML,2026-12-09,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-ML,2026-12-09,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-ML,2026-12-10,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-ML,2026-12-10,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-MN,2026-12-01,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-MN,2026-12-01,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-MN,2026-12-02,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -395,6 +437,8 @@ IN-MN,2026-12-08,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://
 IN-MN,2026-12-08,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-MN,2026-12-09,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-MN,2026-12-09,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-MN,2026-12-10,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-MN,2026-12-10,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-MP,2026-12-01,geographic,31.76,9.5,3.13,44.39,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-MP,2026-12-01,state_control_area,10.5,5.5,3.13,19.13,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-MP,2026-12-02,geographic,31.24,5.98,0.87,38.09,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -413,6 +457,8 @@ IN-MP,2026-12-08,geographic,26.66,5.08,2.4,34.14,IND,cea_daily_re,2026-12-08,htt
 IN-MP,2026-12-08,state_control_area,10.3,2.5,2.4,15.2,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-MP,2026-12-09,geographic,24.51,1.81,1.6,27.92,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-MP,2026-12-09,state_control_area,9.7,0.7,1.6,12.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-MP,2026-12-10,geographic,24.81,3.59,2.26,30.66,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-MP,2026-12-10,state_control_area,9.66,2.33,2.26,14.25,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-MZ,2026-12-01,geographic,0.03,0.0,0.0,0.03,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-MZ,2026-12-01,state_control_area,0.03,0.0,0.0,0.03,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-MZ,2026-12-02,geographic,0.03,0.0,0.0,0.03,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -431,6 +477,8 @@ IN-MZ,2026-12-08,geographic,0.2,0.0,0.0,0.2,IND,cea_daily_re,2026-12-08,https://
 IN-MZ,2026-12-08,state_control_area,0.2,0.0,0.0,0.2,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-MZ,2026-12-09,geographic,0.02,0.0,0.0,0.02,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-MZ,2026-12-09,state_control_area,0.02,0.0,0.0,0.02,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-MZ,2026-12-10,geographic,0.04,0.0,0.0,0.04,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-MZ,2026-12-10,state_control_area,0.04,0.0,0.0,0.04,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-NL,2026-12-01,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-NL,2026-12-01,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-NL,2026-12-02,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -449,6 +497,8 @@ IN-NL,2026-12-08,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://
 IN-NL,2026-12-08,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-NL,2026-12-09,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-NL,2026-12-09,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-NL,2026-12-10,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-NL,2026-12-10,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-OR,2026-12-01,geographic,2.2,0.0,1.35,3.55,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-OR,2026-12-01,state_control_area,2.2,0.0,1.35,3.55,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-OR,2026-12-02,geographic,2.36,0.0,1.37,3.73,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -467,6 +517,8 @@ IN-OR,2026-12-08,geographic,2.54,0.0,1.24,3.78,IND,cea_daily_re,2026-12-08,https
 IN-OR,2026-12-08,state_control_area,2.54,0.0,1.24,3.78,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-OR,2026-12-09,geographic,2.26,0.0,1.15,3.41,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-OR,2026-12-09,state_control_area,2.26,0.0,1.15,3.41,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-OR,2026-12-10,geographic,2.33,0.0,1.21,3.54,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-OR,2026-12-10,state_control_area,2.33,0.0,1.21,3.54,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-PB,2026-12-01,geographic,2.97,0.0,1.76,4.73,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-PB,2026-12-01,state_control_area,2.97,0.0,1.76,4.73,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-PB,2026-12-02,geographic,2.61,0.0,1.76,4.37,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -485,6 +537,8 @@ IN-PB,2026-12-08,geographic,3.62,0.0,1.76,5.38,IND,cea_daily_re,2026-12-08,https
 IN-PB,2026-12-08,state_control_area,3.62,0.0,1.76,5.38,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-PB,2026-12-09,geographic,3.37,0.0,1.76,5.13,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-PB,2026-12-09,state_control_area,3.37,0.0,1.76,5.13,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-PB,2026-12-10,geographic,2.8,0.0,1.76,4.56,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-PB,2026-12-10,state_control_area,2.8,0.0,1.76,4.56,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-PY,2026-12-01,geographic,0.04,0.0,0.0,0.04,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-PY,2026-12-01,state_control_area,0.04,0.0,0.0,0.04,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-PY,2026-12-02,geographic,0.03,0.0,0.0,0.03,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -503,6 +557,8 @@ IN-PY,2026-12-08,geographic,0.06,0.0,0.0,0.06,IND,cea_daily_re,2026-12-08,https:
 IN-PY,2026-12-08,state_control_area,0.06,0.0,0.0,0.06,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-PY,2026-12-09,geographic,0.06,0.0,0.0,0.06,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-PY,2026-12-09,state_control_area,0.06,0.0,0.0,0.06,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-PY,2026-12-10,geographic,0.06,0.0,0.0,0.06,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-PY,2026-12-10,state_control_area,0.06,0.0,0.0,0.06,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-RJ,2026-12-01,geographic,184.36,17.32,2.64,204.32,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-RJ,2026-12-01,state_control_area,42.42,12.14,2.64,57.2,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-RJ,2026-12-02,geographic,181.73,12.21,2.06,196.0,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -521,6 +577,8 @@ IN-RJ,2026-12-08,geographic,158.92,8.62,2.7,170.24,IND,cea_daily_re,2026-12-08,h
 IN-RJ,2026-12-08,state_control_area,33.68,6.84,2.7,43.22,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-RJ,2026-12-09,geographic,159.4,6.31,2.85,168.56,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-RJ,2026-12-09,state_control_area,34.76,3.45,2.85,41.06,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-RJ,2026-12-10,geographic,136.36,10.54,2.32,149.22,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-RJ,2026-12-10,state_control_area,26.58,6.06,2.32,34.96,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-SK,2026-12-01,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-SK,2026-12-01,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-SK,2026-12-02,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -539,6 +597,8 @@ IN-SK,2026-12-08,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://
 IN-SK,2026-12-08,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-SK,2026-12-09,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-SK,2026-12-09,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-SK,2026-12-10,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-SK,2026-12-10,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-TG,2026-12-01,geographic,22.82,0.69,0.0,23.51,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-TG,2026-12-01,state_control_area,21.47,0.69,0.0,22.16,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-TG,2026-12-02,geographic,22.15,0.63,0.0,22.78,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -557,6 +617,8 @@ IN-TG,2026-12-08,geographic,24.42,0.47,0.0,24.89,IND,cea_daily_re,2026-12-08,htt
 IN-TG,2026-12-08,state_control_area,23.06,0.47,0.0,23.53,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-TG,2026-12-09,geographic,24.54,0.86,0.0,25.4,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-TG,2026-12-09,state_control_area,23.19,0.86,0.0,24.05,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-TG,2026-12-10,geographic,24.5,0.66,0.0,25.16,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-TG,2026-12-10,state_control_area,23.16,0.66,0.0,23.82,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-TN,2026-12-01,geographic,50.22,47.8,0.0,98.02,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-TN,2026-12-01,state_control_area,47.35,26.63,0.0,73.98,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-TN,2026-12-02,geographic,28.42,40.67,0.0,69.09,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -575,6 +637,8 @@ IN-TN,2026-12-08,geographic,56.61,33.77,0.0,90.38,IND,cea_daily_re,2026-12-08,ht
 IN-TN,2026-12-08,state_control_area,53.8,16.32,0.0,70.12,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-TN,2026-12-09,geographic,58.76,69.14,0.0,127.9,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-TN,2026-12-09,state_control_area,55.62,37.89,0.0,93.51,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-TN,2026-12-10,geographic,58.42,78.11,0.0,136.53,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-TN,2026-12-10,state_control_area,55.01,48.64,0.0,103.65,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-TR,2026-12-01,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-TR,2026-12-01,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-TR,2026-12-02,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -593,6 +657,8 @@ IN-TR,2026-12-08,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://
 IN-TR,2026-12-08,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-TR,2026-12-09,geographic,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-TR,2026-12-09,state_control_area,0.0,0.0,0.0,0.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-TR,2026-12-10,geographic,0.02,0.0,0.0,0.02,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-TR,2026-12-10,state_control_area,0.02,0.0,0.0,0.02,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-UP,2026-12-01,geographic,13.13,0.0,0.0,13.13,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-UP,2026-12-01,state_control_area,12.9,0.0,0.0,12.9,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-UP,2026-12-02,geographic,13.03,0.0,0.0,13.03,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -611,6 +677,8 @@ IN-UP,2026-12-08,geographic,16.1,0.0,0.0,16.1,IND,cea_daily_re,2026-12-08,https:
 IN-UP,2026-12-08,state_control_area,15.8,0.0,0.0,15.8,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-UP,2026-12-09,geographic,14.26,0.0,0.0,14.26,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-UP,2026-12-09,state_control_area,14.0,0.0,0.0,14.0,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-UP,2026-12-10,geographic,13.73,0.0,0.0,13.73,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-UP,2026-12-10,state_control_area,13.5,0.0,0.0,13.5,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-UT,2026-12-01,geographic,0.54,0.0,0.37,0.91,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-UT,2026-12-01,state_control_area,0.54,0.0,0.37,0.91,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-UT,2026-12-02,geographic,0.34,0.0,0.41,0.75,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -629,6 +697,8 @@ IN-UT,2026-12-08,geographic,0.4,0.0,0.43,0.83,IND,cea_daily_re,2026-12-08,https:
 IN-UT,2026-12-08,state_control_area,0.4,0.0,0.43,0.83,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-UT,2026-12-09,geographic,0.5,0.0,0.39,0.89,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-UT,2026-12-09,state_control_area,0.5,0.0,0.39,0.89,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-UT,2026-12-10,geographic,0.18,0.0,0.41,0.59,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-UT,2026-12-10,state_control_area,0.18,0.0,0.41,0.59,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
 IN-WB,2026-12-01,geographic,0.0,0.0,1.4,1.4,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-WB,2026-12-01,state_control_area,0.0,0.0,1.4,1.4,IND,cea_daily_re,2026-12-01,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-01.xlsx,2026-12-11T00:55:31+00:00
 IN-WB,2026-12-02,geographic,0.0,0.0,1.35,1.35,IND,cea_daily_re,2026-12-02,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-02.xlsx,2026-12-11T00:55:29+00:00
@@ -647,3 +717,5 @@ IN-WB,2026-12-08,geographic,0.0,0.0,1.43,1.43,IND,cea_daily_re,2026-12-08,https:
 IN-WB,2026-12-08,state_control_area,0.0,0.0,1.43,1.43,IND,cea_daily_re,2026-12-08,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-08.xlsx,2026-12-11T00:55:21+00:00
 IN-WB,2026-12-09,geographic,0.0,0.0,1.41,1.41,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
 IN-WB,2026-12-09,state_control_area,0.0,0.0,1.41,1.41,IND,cea_daily_re,2026-12-09,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-09.xlsx,2026-12-11T00:55:20+00:00
+IN-WB,2026-12-10,geographic,0.0,0.0,1.41,1.41,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00
+IN-WB,2026-12-10,state_control_area,0.0,0.0,1.41,1.41,IND,cea_daily_re,2026-12-10,https://gen-re.cea.gov.in/renewables/public/uploads/dailyReport/excel/Report-2026-12-10.xlsx,2026-12-11T23:50:45+00:00

@@ -1,19 +1,17 @@
 {
  "contract": "scores/v1",
- "generated_at": "2026-12-11T07:16:31+00:00",
+ "generated_at": "2026-12-11T23:50:45+00:00",
  "published": true,
  "basis": "geographic",
  "truth": {
   "source_id": "cea_daily_re",
   "name": "CEA Daily Renewable Generation Report",
   "attribution": "Actuals: Central Electricity Authority (CEA), derived figures",
-  "last_day": "2026-12-09",
-  "missing_recent_days": [
-   "2026-12-10"
-  ],
+  "last_day": "2026-12-10",
+  "missing_recent_days": [],
   "unverified_days": []
  },
- "forecasts_scored": 8,
+ "forecasts_scored": 9,
  "forecasts_excluded": [
   "20261210T1456Z.json",
   "20261210T1520Z.json",
