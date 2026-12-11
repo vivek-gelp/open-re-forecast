@@ -24,3 +24,9 @@ def test_accuracy_page_reads_live_scores():
     js = (WEB / "accuracy.js").read_text()
     for key in ("data/scores/latest.json", "published", "matched_forecast_days", "skill_vs_persistence", "attribution", "unverified_days"):
         assert key in js
+
+
+def test_accuracy_page_says_when_nothing_is_scored_yet():
+    # first live run: published, but no forecast day has actuals yet, so the summary is empty
+    js = (WEB / "accuracy.js").read_text()
+    assert "No forecast day has been scored yet" in js
