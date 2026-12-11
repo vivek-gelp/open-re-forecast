@@ -5,7 +5,7 @@ from pathlib import Path
 import openpyxl
 import pytest
 
-from data.sources.cea_re import LayoutError, ParseError, parse_report, report_url
+from data.sources.cea_re import LayoutError, ParseError, TotalsError, parse_report, report_url
 
 S = Path(__file__).parent / "samples"
 
@@ -43,7 +43,7 @@ def test_mismatch_with_own_totals_stops(tmp_path):
         if "Rajasthan" in str(row[0].value):
             row[2].value = 200.0  # solar no longer adds up to the printed total
     wb.save(p)
-    with pytest.raises(ParseError, match="Rajasthan"):
+    with pytest.raises(TotalsError, match="Rajasthan"):
         parse_report(p)
 
 
@@ -123,3 +123,17 @@ def test_blank_state_row_is_missing_not_zero(tmp_path):
     wb.save(p)
     with pytest.raises(ParseError, match="Southern Region"):  # region total no longer adds up
         parse_report(p)
+
+
+def test_structure_errors_are_not_totals_errors(tmp_path):
+    p = tmp_path / "bad.xlsx"
+    shutil.copy(S / "Report-2026-12-09.xlsx", p)
+    wb = openpyxl.load_workbook(p)
+    ws = wb["Generation"]
+    for row in ws.iter_rows():
+        if "Rajasthan" in str(row[0].value):
+            row[0].value = "Atlantis"
+    wb.save(p)
+    with pytest.raises(Exception) as e:  # UnknownState: a structure problem, so ingest stops
+        parse_report(p)
+    assert not isinstance(e.value, TotalsError)

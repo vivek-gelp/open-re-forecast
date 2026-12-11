@@ -28,5 +28,6 @@
       `<td>${r.n_days} (${esc(r.first_day)} to ${esc(r.last_day)})</td></tr>`).join("");
   box.innerHTML = `<h2>Live daily scoring: solar + wind energy</h2>` +
     `<table><thead><tr><th>State</th><th>Horizon</th><th>Error (NMAE)</th><th>vs persistence (D-2)</th><th>Days</th></tr></thead><tbody>${rows}</tbody></table>` +
-    `<p class="note">${esc(t.attribution || "")} (${esc(basisText[s.basis] || s.basis)}), up to ${esc(t.last_day)}. ${esc(s.note || "")} Updated ${esc(s.generated_at || "n/a")}.</p>`;
+    `<p class="note">${esc(t.attribution || "")} (${esc(basisText[s.basis] || s.basis)}), up to ${esc(t.last_day)}. ${esc(s.note || "")} Updated ${esc(s.generated_at || "n/a")}.</p>` +
+    ((t.unverified_days || []).length ? `<p class="note">Not scored, because the report failed its own checks: ${(t.unverified_days || []).map((u) => esc(u.date)).join(", ")}.</p>` : "");
 })();

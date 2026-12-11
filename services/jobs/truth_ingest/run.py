@@ -25,6 +25,7 @@ from features.accuracy import daily_scores
 
 PUBLISH_BASIS: str | None = "geographic"  # matches RE-FUSED exactly (docs/decisions/0013)
 STATES = ("IN-RJ", "IN-GJ", "IN-TN")
+MAX_BAD_TOTALS = 3  # this many reports in the window failing their totals stops the run (decision 0014)
 CLEAN_COLS = ["state_code", "date", "basis", "solar_mu", "wind_mu", "other_re_mu", "total_re_mu",
               "country_code", "source_id", "as_of", "source_url", "fetched_at"]
 
@@ -32,13 +33,16 @@ CLEAN_COLS = ["state_code", "date", "basis", "solar_mu", "wind_mu", "other_re_mu
 def ingest(data: Path, days: int, today: date) -> tuple[pd.DataFrame, list[str], list[dict]]:
     """Fetch, check and store the last `days` reports. Returns (truth, missing days, unverified days).
 
-    A report in a layout without totals is kept raw but not used (unverified). A report
-    whose own totals do not add up raises and stops the run.
+    A report in a layout without totals, or whose own totals don't add up, is kept raw but
+    not used, and listed as unverified (decision 0014). If 3 or more reports in the window,
+    or every fetched report, fail their totals, the run stops: that points to a format change.
+    Any other parse error (unknown state, wrong date, missing column) stops the run.
     """
     raw = data / "truth" / "raw"
     clean_path = data / "truth" / "clean" / "cea_re.csv"
     old = pd.read_csv(clean_path, dtype={"date": str}) if clean_path.exists() else pd.DataFrame(columns=CLEAN_COLS)
     new, missing, unverified = [], [], []
+    bad_totals, verified = [], 0
     for k in range(1, days + 1):
         d = today - timedelta(days=k)
         got = cea_re.fetch_day(d, raw)
@@ -51,9 +55,19 @@ def ingest(data: Path, days: int, today: date) -> tuple[pd.DataFrame, list[str],
         except cea_re.LayoutError as e:
             unverified.append({"date": d.isoformat(), "reason": str(e)})
             continue
+        except cea_re.TotalsError as e:
+            unverified.append({"date": d.isoformat(), "reason": str(e)})
+            bad_totals.append(e)
+            continue
+        verified += 1
         for r in rows:
             if r["level"] == "state":
                 new.append({c: r.get(c) for c in CLEAN_COLS})
+    if len(bad_totals) >= MAX_BAD_TOTALS:
+        raise cea_re.TotalsError(f"{len(bad_totals)} reports in the window fail their own totals "
+                                 f"(limit {MAX_BAD_TOTALS - 1}); the format may have changed. First: {bad_totals[0]}")
+    if bad_totals and not verified:
+        raise bad_totals[0]
     if new:
         fresh = pd.DataFrame(new)
         fresh["date"] = fresh["date"].astype(str)

@@ -5,7 +5,8 @@ Two sheets are read:
 - "State-Wise": the state control area only (ISGS plants excluded).
 Each sheet is checked against its own totals: wind + solar + others = total for
 every row, states add up to their region row, and regions add up to All India.
-Any mismatch raises ParseError, so a format change stops ingest.
+A mismatch raises TotalsError (a kind of ParseError); any other ParseError means
+the format changed.
 A workbook in another layout (some days are published as one flat sheet with no
 totals) raises LayoutError: it cannot be checked, so it is never used.
 """
@@ -26,6 +27,10 @@ TOL_MU = 0.06  # rounding: values are printed to 0.01 MU
 
 class ParseError(ValueError):
     pass
+
+
+class TotalsError(ParseError):
+    """The report's own figures don't add up (a row, a region or All India). The day can't be trusted."""
 
 
 class LayoutError(ParseError):
@@ -87,7 +92,7 @@ def _check(rows: list[dict], sheet: str) -> None:
     for r in rows:
         parts = r["wind_mu"] + r["solar_mu"] + r["other_re_mu"]
         if abs(parts - r["total_re_mu"]) > TOL_MU:
-            raise ParseError(f"{sheet}: {r['name']} wind+solar+others {parts:.2f} != total {r['total_re_mu']:.2f}")
+            raise TotalsError(f"{sheet}: {r['name']} wind+solar+others {parts:.2f} != total {r['total_re_mu']:.2f}")
     states, regions = [], []
     for r in rows:
         if r["level"] == "state":
@@ -95,13 +100,13 @@ def _check(rows: list[dict], sheet: str) -> None:
         elif r["level"] == "region":
             got = sum(s["total_re_mu"] for s in states)
             if abs(got - r["total_re_mu"]) > TOL_MU * max(1, len(states)):
-                raise ParseError(f"{sheet}: states of {r['name']} add to {got:.2f}, report says {r['total_re_mu']:.2f}")
+                raise TotalsError(f"{sheet}: states of {r['name']} add to {got:.2f}, report says {r['total_re_mu']:.2f}")
             regions.append(r)
             states = []
         elif r["level"] == "india":
             got = sum(g["total_re_mu"] for g in regions)
             if abs(got - r["total_re_mu"]) > TOL_MU * 6:
-                raise ParseError(f"{sheet}: regions add to {got:.2f}, All India says {r['total_re_mu']:.2f}")
+                raise TotalsError(f"{sheet}: regions add to {got:.2f}, All India says {r['total_re_mu']:.2f}")
     if len(regions) != 5 or not any(r["level"] == "india" for r in rows):
         raise ParseError(f"{sheet}: expected 5 regions and an All India row, got {len(regions)} regions")
     n_states = sum(r["level"] == "state" for r in rows)
