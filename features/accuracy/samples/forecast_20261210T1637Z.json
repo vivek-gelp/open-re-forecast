@@ -1,0 +1,179 @@
+{
+ "contract": "state-forecast/v1",
+ "model_version": "state-blend-0.2",
+ "issue_time": "2026-12-10T16:37:09+00:00",
+ "issue_time_ist": "2026-12-10T22:07:09+05:30",
+ "models": {
+  "ifs": {
+   "run": "2026-12-10T06:00:00+00:00",
+   "label": "ECMWF IFS open data 2026-12-10 06Z",
+   "name": "ECMWF IFS open data",
+   "licence": "CC BY 4.0, Copyright ECMWF"
+  },
+  "aifs": {
+   "run": "2026-12-10T06:00:00+00:00",
+   "label": "ECMWF AIFS-SINGLE open data 2026-12-10 06Z",
+   "name": "ECMWF AIFS open data",
+   "licence": "CC BY 4.0, Copyright ECMWF"
+  },
+  "gfs": {
+   "run": "2026-12-10T12:00:00+00:00",
+   "label": "NOAA GFS 0.25 2026-12-10 12Z",
+   "name": "NOAA GFS 0.25 deg",
+   "licence": "US public domain"
+  }
+ },
+ "models_failed": [],
+ "demand_method": "Daily energy met and peak demand from a temperature and calendar model fitted on 2019-2024 Grid-India data (RE-FUSED); not yet anchored to recent actuals; 4-9% error on 2025 data, probably larger now. Evening gap = day's peak demand minus average wind 6-10 pm (solar is zero then); an upper bound, as the daily peak may fall in daytime.",
+ "band_method": "provisional: fixed +/-20% solar, +/-35% wind, widened by model spread; NOT calibrated percentiles",
+ "scored": false,
+ "method": "Per-model 15-min solar (clear-sky-shaped GHI) and wind (turbine curve on 100 m wind) at cluster points, scaled by state capacity and fixed factors fitted on Jan-Nov 2025 actuals (not recalibrated daily yet); models averaged; p10/p90 from a provisional band widened by model spread.",
+ "attribution": "Weather: ECMWF open data (CC BY 4.0), NOAA GFS. Capacity: MNRE. Calibration actuals: RE-FUSED (CC BY 4.0) from CEA/Grid-India.",
+ "licence": "CC BY 4.0",
+ "states": {
+  "IN-RJ": {
+   "name": "Rajasthan",
+   "country_code": "IND",
+   "capacity": {
+    "solar": {
+     "mw": 45627.96,
+     "as_of": "2026-10-31",
+     "source_url": "https://mnre.gov.in/static/uploads/2026/11/4519bf2a3faca1ef18d71b8a267812a6.pdf"
+    },
+    "wind": {
+     "mw": 5840.29,
+     "as_of": "2026-10-31",
+     "source_url": "https://mnre.gov.in/static/uploads/2026/11/4519bf2a3faca1ef18d71b8a267812a6.pdf"
+    }
+   },
+   "days": [
+    {
+     "date": "2026-12-11",
+     "blocks": 96.0,
+     "solar_gwh": 135.0,
+     "wind_gwh": 4.1,
+     "solar_peak_mw": 22229.6,
+     "wind_evening_mw": 526.2,
+     "re_gwh": 139.1,
+     "demand_gwh": 396.8,
+     "peak_demand_mw": 21169.0,
+     "tmax_c": 26.6,
+     "re_share_pct": 35.1,
+     "residual_gwh": 257.7,
+     "evening_gap_mw": 20643.0
+    },
+    {
+     "date": "2026-12-12",
+     "blocks": 96.0,
+     "solar_gwh": 160.7,
+     "wind_gwh": 6.8,
+     "solar_peak_mw": 26360.3,
+     "wind_evening_mw": 321.0,
+     "re_gwh": 167.5,
+     "demand_gwh": 387.7,
+     "peak_demand_mw": 20691.0,
+     "tmax_c": 24.4,
+     "re_share_pct": 43.2,
+     "residual_gwh": 220.2,
+     "evening_gap_mw": 20370.0
+    }
+   ]
+  },
+  "IN-GJ": {
+   "name": "Gujarat",
+   "country_code": "IND",
+   "capacity": {
+    "solar": {
+     "mw": 36791.84,
+     "as_of": "2026-10-31",
+     "source_url": "https://mnre.gov.in/static/uploads/2026/11/4519bf2a3faca1ef18d71b8a267812a6.pdf"
+    },
+    "wind": {
+     "mw": 17253.26,
+     "as_of": "2026-10-31",
+     "source_url": "https://mnre.gov.in/static/uploads/2026/11/4519bf2a3faca1ef18d71b8a267812a6.pdf"
+    }
+   },
+   "days": [
+    {
+     "date": "2026-12-11",
+     "blocks": 96.0,
+     "solar_gwh": 113.6,
+     "wind_gwh": 11.7,
+     "solar_peak_mw": 17885.0,
+     "wind_evening_mw": 870.2,
+     "re_gwh": 125.3,
+     "demand_gwh": 491.1,
+     "peak_demand_mw": 25255.8,
+     "tmax_c": 29.3,
+     "re_share_pct": 25.5,
+     "residual_gwh": 365.8,
+     "evening_gap_mw": 24386.0
+    },
+    {
+     "date": "2026-12-12",
+     "blocks": 96.0,
+     "solar_gwh": 115.5,
+     "wind_gwh": 12.4,
+     "solar_peak_mw": 18300.8,
+     "wind_evening_mw": 764.6,
+     "re_gwh": 128.0,
+     "demand_gwh": 494.2,
+     "peak_demand_mw": 25546.8,
+     "tmax_c": 29.1,
+     "re_share_pct": 25.9,
+     "residual_gwh": 366.2,
+     "evening_gap_mw": 24782.0
+    }
+   ]
+  },
+  "IN-TN": {
+   "name": "Tamil Nadu",
+   "country_code": "IND",
+   "capacity": {
+    "solar": {
+     "mw": 14680.62,
+     "as_of": "2026-10-31",
+     "source_url": "https://mnre.gov.in/static/uploads/2026/11/4519bf2a3faca1ef18d71b8a267812a6.pdf"
+    },
+    "wind": {
+     "mw": 12339.02,
+     "as_of": "2026-10-31",
+     "source_url": "https://mnre.gov.in/static/uploads/2026/11/4519bf2a3faca1ef18d71b8a267812a6.pdf"
+    }
+   },
+   "days": [
+    {
+     "date": "2026-12-11",
+     "blocks": 96.0,
+     "solar_gwh": 59.8,
+     "wind_gwh": 17.7,
+     "solar_peak_mw": 8658.9,
+     "wind_evening_mw": 518.9,
+     "re_gwh": 77.5,
+     "demand_gwh": 356.3,
+     "peak_demand_mw": 17964.9,
+     "tmax_c": 28.7,
+     "re_share_pct": 21.7,
+     "residual_gwh": 278.8,
+     "evening_gap_mw": 17446.0
+    },
+    {
+     "date": "2026-12-12",
+     "blocks": 96.0,
+     "solar_gwh": 51.6,
+     "wind_gwh": 8.0,
+     "solar_peak_mw": 7874.0,
+     "wind_evening_mw": 73.3,
+     "re_gwh": 59.5,
+     "demand_gwh": 352.0,
+     "peak_demand_mw": 17744.8,
+     "tmax_c": 28.8,
+     "re_share_pct": 16.9,
+     "residual_gwh": 292.5,
+     "evening_gap_mw": 17672.0
+    }
+   ]
+  }
+ }
+}

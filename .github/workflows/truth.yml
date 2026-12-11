@@ -1,0 +1,39 @@
+name: truth
+# Each morning: fetch yesterday's CEA daily RE report (backup truth, decision 0011),
+# score kept forecasts, write truth/ and scores/ on live-data. Main only: live-data
+# is the scoring archive. The next live run copies scores into the site.
+on:
+  schedule:
+    - cron: "30 6 * * *"   # 12:00 IST; CEA reports appear the next day
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: live-data-writer
+  cancel-in-progress: false
+jobs:
+  ingest:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Check out live-data
+        run: |
+          git fetch origin live-data
+          git worktree add /tmp/live-data origin/live-data
+      - name: Ingest truth and score
+        run: python -m services.jobs.truth_ingest.run --data /tmp/live-data --days 10
+      - name: Commit to live-data
+        run: |
+          set -e
+          cd /tmp/live-data
+          git config user.name "truth-bot"; git config user.email "truth-bot@users.noreply.github.com"
+          git add truth scores
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -qm "truth + scores $(date -u +%Y-%m-%dT%H:%MZ) from ${GITHUB_SHA::7}"
+          git push origin HEAD:live-data

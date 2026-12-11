@@ -1,5 +1,6 @@
 """CEA Daily Renewable Generation Report: state-day solar, wind and other RE energy (MU)."""
 from .fetch import fetch_day, report_url
-from .parse import ParseError, parse_report
+from .parse import LayoutError, ParseError, parse_report
+from .states import UnknownState, state_code
 
-__all__ = ["ParseError", "fetch_day", "parse_report", "report_url"]
+__all__ = ["LayoutError", "ParseError", "UnknownState", "fetch_day", "parse_report", "report_url", "state_code"]

@@ -5,7 +5,7 @@ from pathlib import Path
 import openpyxl
 import pytest
 
-from data.sources.cea_re import ParseError, parse_report, report_url
+from data.sources.cea_re import LayoutError, ParseError, parse_report, report_url
 
 S = Path(__file__).parent / "samples"
 
@@ -53,8 +53,14 @@ def test_missing_sheet_stops(tmp_path):
     wb = openpyxl.load_workbook(p)
     del wb["State-Wise"]
     wb.save(p)
-    with pytest.raises(ParseError, match="sheets missing"):
+    with pytest.raises(LayoutError, match="sheets missing"):
         parse_report(p)
+
+
+def test_flat_layout_without_totals_is_a_layout_error():
+    # 14 Oct 2025 was published as one flat sheet with no region or All India totals
+    with pytest.raises(LayoutError, match="no totals to check"):
+        parse_report(S / "Report-2025-10-14.xlsx")
 
 
 def test_url():
@@ -82,3 +88,38 @@ def test_fetch_keeps_raw_and_manifest(tmp_path, monkeypatch):
 
     monkeypatch.setattr(fetch.requests, "get", lambda *a, **k: NotYet())
     assert fetch.fetch_day(date(2026, 12, 10), tmp_path) is None
+
+
+def test_state_codes_and_unknown_name_stops(tmp_path):
+    rows = parse_report(S / "Report-2026-05-24.xlsx")
+    assert {r["state_code"] for r in rows if r["name"] in ("Daman & Diu", "Dadra & Nagar Haveli")} == {"IN-DH"}
+    assert _row(rows, "Tamil Nadu", "geographic")["state_code"] == "IN-TN"
+    p = tmp_path / "bad.xlsx"
+    shutil.copy(S / "Report-2026-12-09.xlsx", p)
+    wb = openpyxl.load_workbook(p)
+    for sh in ("Generation", "State-Wise"):
+        for row in wb[sh].iter_rows():
+            if "Goa" in str(row[0].value):
+                row[0].value = "Atlantis"
+    wb.save(p)
+    from data.sources.cea_re import UnknownState
+    with pytest.raises(UnknownState, match="Atlantis"):
+        parse_report(p)
+
+
+def test_wrong_date_stops():
+    with pytest.raises(ParseError, match="asked for 2026-12-10"):
+        parse_report(S / "Report-2026-12-09.xlsx", expect_date=date(2026, 12, 10))
+
+
+def test_blank_state_row_is_missing_not_zero(tmp_path):
+    p = tmp_path / "blank.xlsx"
+    shutil.copy(S / "Report-2026-12-09.xlsx", p)
+    wb = openpyxl.load_workbook(p)
+    for row in wb["Generation"].iter_rows():
+        if "Tamil Nadu" in str(row[0].value):
+            for c in row[1:]:
+                c.value = None
+    wb.save(p)
+    with pytest.raises(ParseError, match="Southern Region"):  # region total no longer adds up
+        parse_report(p)
