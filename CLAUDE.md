@@ -25,7 +25,7 @@ Data jobs that need hosts this environment blocks run on GitHub Actions (`spike`
 - Small pull requests, one change each, opened as drafts and reviewed before merge. Nothing merges to main without review.
 - Tests with real sample files for every parser and calculation; one smoke test per screen; a bug fix starts with a failing test.
 - Secrets in environment settings, never in the repo.
-- A preview link per pull request; production changes only by merging to main.
+- A preview link per pull request through `site-preview` (m*-* and fix/** branches only; see docs/decisions/0012); production changes only by merging to main.
 - Data: keep raw, cleaned and served data apart; store raw files untouched with fetch date and URL; validate row counts, required fields and ranges on ingest and stop on failure; every number shows source and as-of; PDF extraction checked against the PDF's own totals.
 - Licences: Open-Meteo free API and AGPL code never in the live or paid product. Grid-India/CEA/GEM: publish derived numbers with attribution only.
 - Forecasts are batch jobs that write results with model_version; the API and app only read.
