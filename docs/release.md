@@ -16,4 +16,4 @@ Launch target 15 Jan 2027. Tick only with a link or screenshot.
 | Usage analytics | open | Vercel Web Analytics toggle (dashboard, Vivek) |
 | Report wrong data | open | needs a public contact address or form (Vivek to choose) |
 | Budget alert | open | Vercel spend alert (Hobby plan is free; set if upgraded) |
-| Repo public | open | spec promises open code; repo is private (Vivek's call) |
+| Repo public | open | spec promises open code; repo is private (Vivek's call). Before it opens: raw Grid-India files must not be in a public repo (derived numbers with attribution only), so delete this repo's leftover `truth-raw` branch (README only); raw files live in the private repo `open-re-truth-raw` |
