@@ -1,4 +1,5 @@
 """GET /v1/scores[?state=IN-RJ]  (contract scores/v1, public view; open, no token).
+GET /v1/scores?zone=DE[,FR]  European zone forecast scores (contract zone-scores/v1; zone=all for every zone).
 
 Serves the public accuracy file the truth job wrote (derived numbers only: error ratios and day counts;
 CEA's daily figures are never served). Until a basis is published it holds no numbers at all.
@@ -14,7 +15,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # Vercel does not put 
 from _common import load_json, send  # noqa: E402, I001
 
 
+def _zones(q: dict) -> tuple[int, dict]:
+    doc = load_json("scores/zones.json")
+    if not doc:
+        return 503, {"error": "no zone scores published yet (the first comes the day after the first zone forecast's delivery day)"}
+    want = {z.strip().upper() for z in q["zone"].split(",") if z.strip()} - {"ALL"}
+    want = {"DE" if z == "DE-LU" else z for z in want}
+    if want:
+        doc = {**doc, "summary": [r for r in doc.get("summary", []) if r["zone"] in want]}
+    return 200, doc
+
+
 def handle(q: dict) -> tuple[int, dict]:
+    if q.get("zone"):
+        return _zones(q)
     doc = load_json("scores/latest.json")
     if not doc:
         return 503, {"error": "no scores published yet"}

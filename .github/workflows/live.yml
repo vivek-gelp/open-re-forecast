@@ -97,5 +97,8 @@ jobs:
           if git fetch -q origin live-data 2>/dev/null && git cat-file -e origin/live-data:scores/public.json 2>/dev/null; then
             mkdir -p data/scores && git show origin/live-data:scores/public.json > data/scores/latest.json
           fi
+          if git cat-file -e origin/live-data:scores/zones.json 2>/dev/null; then
+            mkdir -p data/scores && git show origin/live-data:scores/zones.json > data/scores/zones.json
+          fi
           git add -A && git commit -qm "site: ${GITHUB_SHA::7} + forecast $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -f origin "HEAD:refs/heads/$TARGET"

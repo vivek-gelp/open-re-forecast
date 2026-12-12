@@ -301,3 +301,16 @@ def json_dumps(x):
     import json
 
     return json.dumps(x)
+
+
+def test_zone_scores_api(tmp_path, monkeypatch):
+    import json
+
+    _site_data(tmp_path, monkeypatch)
+    s = _load("scores")
+    assert s.handle({"zone": "DE"})[0] == 503
+    (tmp_path / "scores" / "zones.json").write_text(json.dumps({"contract": "zone-scores/v1", "summary": [
+        {"zone": "DE", "series": "wind_onshore", "window_days": 7}, {"zone": "FR", "series": "solar", "window_days": 7}]}))
+    st, body = s.handle({"zone": "DE-LU"})
+    assert st == 200 and [r["zone"] for r in body["summary"]] == ["DE"]
+    assert len(s.handle({"zone": "all"})[1]["summary"]) == 2

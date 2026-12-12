@@ -50,9 +50,11 @@ TOOLS = [
      "rest": "zone-forecast"},
     {"name": "get_accuracy",
      "description": "Public daily accuracy of the live forecast against official actuals: normalised mean absolute "
-                    "error and skill versus persistence, per state and horizon, with the day count.",
+                    "error and skill versus persistence, per state and horizon, with the day count. With zone, the European "
+                    "zone forecasts' rolling error and skill versus persistence and the TSOs' own forecast.",
      "inputSchema": {"type": "object", "properties": {
-         "state": {"type": "string", "description": "IN-RJ, IN-GJ or IN-TN; omit for all"}}},
+         "state": {"type": "string", "description": "IN-RJ, IN-GJ or IN-TN; omit for all"},
+         "zone": {"type": "string", "description": "European zone code(s), e.g. DE, or all; replaces state"}}},
      "rest": "scores"},
     {"name": "get_weather_point",
      "description": "Weather forecast series at a point from each model: GHI (W/m2, mean over the interval ending at "
