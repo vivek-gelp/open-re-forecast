@@ -17,7 +17,7 @@ The `/v1/...` paths and `/mcp` are rewrites in `vercel.json` to functions in `ap
 
 Weather covers the regions in `_common.REGIONS`: India and Europe. A point outside them gets 400 with the coverage. Plant forecasts are India only.
 
-MCP clients connect to `https://open-re-forecast.vercel.app/mcp`. It was tested with the official MCP Python SDK 2.3 client (initialize, tools/list, tools/call).
+MCP clients connect to `https://open-re-forecast.vercel.app/mcp`. It was tested with the official MCP Python SDK 2.3 client (initialize, tools/list, tools/call). Limits: 64 KB per request (413 above), 20 messages per batch; params that are not an object get -32602; a failing tool returns a fixed message and the detail goes to the function log only. Per-client rate limits come with M9.
 
 ## Inputs
 Weather grids `data/grids/<region>/<model>.npz`, `data/forecast/latest.json` and `data/scores/latest.json` (written by `services/jobs/live_forecast`, copied into the `site` branch by `live.yml`); `layers/weather_grid`, `features/plant_forecast`.

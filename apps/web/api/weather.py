@@ -39,13 +39,16 @@ def handle(q: dict) -> tuple[int, dict]:
     region = region_for(lat, lon)
     if region is None:
         return 400, {"error": f"point outside coverage: {coverage()}"}
+    try:
+        start, end = _bound(q.get("start"), tz=TZ[region]), _bound(q.get("end"), end=True, tz=TZ[region])
+    except (ValueError, TypeError):
+        return 400, {"error": "start and end must be ISO times or YYYY-MM-DD"}
     from layers.weather_grid import sample_series
 
     out = {"contract": "weather/v1", "lat": lat, "lon": lon, "region": region,
            "licence": "ECMWF open data CC BY 4.0; NOAA GFS public domain", "models": {}}
     for name, g in load_grids(region).items():
         s = sample_series(g, lat, lon)
-        start, end = _bound(q.get("start"), tz=TZ[region]), _bound(q.get("end"), end=True, tz=TZ[region])
         s = s[(s.index >= start) if start is not None else slice(None)]
         s = s[(s.index < end) if end is not None else slice(None)]
         out["models"][name] = {"run": int(g["run"]), "valid_time": [t.isoformat() for t in s.index],
