@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import logging
 import sys
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
@@ -63,6 +64,9 @@ TOOLS = [
      "rest": "weather-grid"},
 ]
 BY_NAME = {t["name"]: t for t in TOOLS}
+MAX_BODY = 64 * 1024   # bytes per POST (same cap as the globe's /mcp)
+MAX_BATCH = 20         # JSON-RPC messages per batch
+log = logging.getLogger("mcp")
 
 
 def _q(args: dict) -> dict:
@@ -81,7 +85,7 @@ def call_tool(name: str, args: dict) -> dict:
 
 def rpc(msg: dict) -> dict | None:
     """One JSON-RPC message in, one response out (None for a notification)."""
-    mid, method, params = msg.get("id"), msg.get("method"), msg.get("params") or {}
+    mid, method, params = msg.get("id"), msg.get("method"), msg.get("params")
     if mid is None:
         return None  # notifications (initialized, cancelled) need no answer
 
@@ -91,6 +95,10 @@ def rpc(msg: dict) -> dict | None:
     def err(code, text):
         return {"jsonrpc": "2.0", "id": mid, "error": {"code": code, "message": text}}
 
+    if params is None:
+        params = {}
+    if not isinstance(params, dict):
+        return err(-32602, "params must be an object")
     if method == "initialize":
         asked = params.get("protocolVersion")
         return ok({"protocolVersion": asked if asked in VERSIONS else VERSIONS[0], "capabilities": {"tools": {"listChanged": False}},
@@ -103,23 +111,35 @@ def rpc(msg: dict) -> dict | None:
         name = params.get("name")
         if name not in BY_NAME:
             return err(-32602, f"unknown tool {name!r}")
+        args = params.get("arguments") or {}
+        if not isinstance(args, dict):
+            return err(-32602, "arguments must be an object")
         try:
-            return ok(call_tool(name, params.get("arguments") or {}))
-        except Exception as exc:  # noqa: BLE001 - report as a tool error, never a crash
-            return ok({"content": [{"type": "text", "text": f"tool failed: {exc}"}], "isError": True})
+            return ok(call_tool(name, args))
+        except Exception:  # noqa: BLE001 - report as a tool error, never a crash; detail goes to the log only
+            log.exception("tool %s failed", name)
+            return ok({"content": [{"type": "text", "text": "tool failed; try again later"}], "isError": True})
     return err(-32601, f"method not found: {method}")
 
 
+def _fail(status: int, text: str) -> tuple[int, dict]:
+    return status, {"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": text}}
+
+
 def handle_body(raw: bytes) -> tuple[int, dict | list | None]:
+    if len(raw) > MAX_BODY:
+        return _fail(413, f"request over {MAX_BODY} bytes")
     try:
         msg = json.loads(raw or b"null")
     except ValueError:
         return 400, {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "parse error"}}
     if isinstance(msg, list):
+        if len(msg) > MAX_BATCH:
+            return _fail(400, f"batch over {MAX_BATCH} messages")
         out = [r for r in (rpc(m) for m in msg if isinstance(m, dict)) if r is not None]
         return (200, out) if out else (202, None)
     if not isinstance(msg, dict) or msg.get("jsonrpc") != "2.0":
-        return 400, {"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "invalid request"}}
+        return _fail(400, "invalid request")
     r = rpc(msg)
     return (200, r) if r is not None else (202, None)
 
@@ -144,8 +164,16 @@ class handler(BaseHTTPRequestHandler):  # noqa: N801
     do_DELETE = do_GET  # noqa: N815 - no sessions to end
 
     def do_POST(self):  # noqa: N802
-        n = int(self.headers.get("Content-Length") or 0)
-        status, body = handle_body(self.rfile.read(n) if n else b"")
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            n = -1
+        if n > MAX_BODY:
+            status, body = _fail(413, f"request over {MAX_BODY} bytes")  # refuse before reading
+        elif n < 0:
+            status, body = _fail(400, "bad Content-Length")
+        else:
+            status, body = handle_body(self.rfile.read(n) if n else b"")
         self.send_response(status)
         self._cors()
         if body is None:

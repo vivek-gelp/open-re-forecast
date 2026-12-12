@@ -20,7 +20,7 @@ These are written on `live-data`:
 The `live` workflow copies only `scores/public.json` into the site, as `data/scores/latest.json`.
 
 ## How to run and test
-`python -m pytest -q services/jobs/truth_ingest`. Runs daily from the `truth` workflow at 06:30 UTC on main only. To run it by hand: `python -m services.jobs.truth_ingest.run --data <live-data checkout>`.
+`python -m pytest -q services/jobs/truth_ingest`. Runs from the `truth` workflow on main only, daily at 06:30 UTC and again at 12:30 UTC (GitHub drops or delays crons, and CEA is sometimes late; a re-run replaces the day it re-fetches). To run it by hand: `python -m services.jobs.truth_ingest.run --data <live-data checkout>`.
 
 ## Depends on
 data/sources/cea_re, features/accuracy, pandas.

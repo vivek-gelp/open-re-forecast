@@ -198,3 +198,40 @@ def test_mcp_initialize_list_and_call(tmp_path, monkeypatch):
     st, r = m.handle_body(json.dumps([{"jsonrpc": "2.0", "id": 8, "method": "ping"},
                                       {"jsonrpc": "2.0", "method": "notifications/initialized"}]).encode())
     assert st == 200 and r == [{"jsonrpc": "2.0", "id": 8, "result": {}}]
+
+
+def test_weather_point_bad_dates_give_400(tmp_path, monkeypatch):
+    _site_data(tmp_path, monkeypatch)
+    w = _load("weather")
+    for q in ({"start": "zzz"}, {"end": "2026-13-45"}):
+        st, body = w.handle({"lat": "52.52", "lon": "13.4", **q})
+        assert st == 400 and "start and end" in body["error"]
+
+
+def test_mcp_rejects_bad_params_hides_errors_and_caps_size(tmp_path, monkeypatch):
+    import json
+
+    _site_data(tmp_path, monkeypatch)
+    m = _load("mcp")
+
+    def call(msg):
+        return m.handle_body(json.dumps(msg).encode())
+
+    st, r = call({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": [1, 2]})
+    assert st == 200 and r["error"]["code"] == -32602
+    st, r = call({"jsonrpc": "2.0", "id": 2, "method": "tools/call",
+                  "params": {"name": "get_accuracy", "arguments": ["x"]}})
+    assert r["error"]["code"] == -32602
+
+    def boom(_q):
+        raise RuntimeError("secret internal detail /var/task/x.py")
+
+    monkeypatch.setattr(m, "_rest", lambda name: boom)
+    st, r = call({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "get_accuracy"}})
+    text = r["result"]["content"][0]["text"]
+    assert r["result"]["isError"] is True and "secret" not in text and "/var/task" not in text
+
+    assert m.handle_body(b" " * (m.MAX_BODY + 1))[0] == 413
+    batch = [{"jsonrpc": "2.0", "id": i, "method": "ping"} for i in range(m.MAX_BATCH + 1)]
+    assert call(batch)[0] == 400
+    assert call(batch[: m.MAX_BATCH])[0] == 200
