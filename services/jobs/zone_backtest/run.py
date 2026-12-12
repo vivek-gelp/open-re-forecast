@@ -302,7 +302,7 @@ def main(argv=None) -> int:
     ap.add_argument("--archive", default=os.environ.get("ZB_ARCHIVE", "archive"), help="one subfolder per model")
     ap.add_argument("--models", default=os.environ.get("ZB_MODELS", "ifs,aifs"))
     ap.add_argument("--raw", default=os.environ.get("ZB_RAW", "archive/raw"))
-    ap.add_argument("--workers", type=int, default=int(os.environ.get("ZB_WORKERS", "6")))
+    ap.add_argument("--workers", type=int, default=int(os.environ.get("ZB_WORKERS", "10")))
     a = ap.parse_args(argv)
     out, archive, raw = Path(a.out), Path(a.archive), Path(a.raw)
     out.mkdir(parents=True, exist_ok=True)
