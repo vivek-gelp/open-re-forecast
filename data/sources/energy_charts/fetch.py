@@ -7,7 +7,9 @@ kept untouched with its URL and fetch time; parsers return hourly MW in UTC.
     /installed_power?country=de&time_step=monthly                 installed capacity by type, GW
     /public_power_forecast?country=de&production_type=wind_onshore&forecast_type=day-ahead   TSO forecast, MW
 
-The API rate-limits after about 30 quick calls (429); calls back off 20/60/120 s.
+The API rate-limits after about 30 quick calls (429): calls are 2 s apart, back off 20/60/120 s,
+and a raw file already on disk is reused (closed quarters never change; the open quarter's file
+name carries its end date).
 """
 from __future__ import annotations
 
@@ -31,8 +33,24 @@ class FetchError(Exception):
     pass
 
 
+PAUSE_S = 2.0  # between calls, to stay under the rate limit
+
+
+def _chunks(start: str, end: str, months: int = 3):
+    """[start, end] in calendar quarters (each call stays small)."""
+    s, e = pd.Timestamp(start), pd.Timestamp(end)
+    m0 = s.replace(day=1)
+    while m0 <= e:
+        m1 = min(m0 + pd.DateOffset(months=months) - pd.Timedelta(days=1), e)
+        yield max(m0, s), m1, m0
+        m0 = m0 + pd.DateOffset(months=months)
+
+
 def _get(path: str, params: dict, raw_dir: Path | None, name: str):
     url = f"{BASE}{path}"
+    if raw_dir is not None and (raw_dir / f"{name}.json").exists():  # raw file already fetched (closed periods never change)
+        return json.loads((raw_dir / f"{name}.json").read_text())
+    time.sleep(PAUSE_S)
     for wait in (0, 20, 60, 120):
         time.sleep(wait)
         r = requests.get(url, params=params, headers=UA, timeout=120)
@@ -89,12 +107,11 @@ def parse_tso_forecast(js: dict) -> pd.Series:
 
 
 def fetch_actuals(country: str, start: str, end: str, raw_dir: Path | None = None) -> pd.DataFrame:
-    """Month by month (keeps each call small)."""
+    """Quarter by quarter (keeps each call small)."""
     frames = []
-    for m0 in pd.date_range(pd.Timestamp(start).replace(day=1), end, freq="MS"):
-        m1 = min(m0 + pd.offsets.MonthEnd(0), pd.Timestamp(end))
-        js = _get("/public_power", {"country": country, "start": f"{max(m0, pd.Timestamp(start)):%Y-%m-%d}",
-                                    "end": f"{m1:%Y-%m-%d}"}, raw_dir, f"public_power_{country}_{m0:%Y%m}")
+    for a, b, m0 in _chunks(start, end):
+        js = _get("/public_power", {"country": country, "start": f"{a:%Y-%m-%d}", "end": f"{b:%Y-%m-%d}"},
+                  raw_dir, f"public_power_{country}_{m0:%Y%m}_{b:%Y%m%d}")
         if js:
             frames.append(parse_actuals(js))
     if not frames:
@@ -110,11 +127,10 @@ def fetch_installed(country: str, raw_dir: Path | None = None) -> pd.DataFrame:
 
 def fetch_tso_forecast(country: str, tech: str, start: str, end: str, raw_dir: Path | None = None) -> pd.Series:
     frames = []
-    for m0 in pd.date_range(pd.Timestamp(start).replace(day=1), end, freq="MS"):
-        m1 = min(m0 + pd.offsets.MonthEnd(0), pd.Timestamp(end))
+    for a, b, m0 in _chunks(start, end):
         js = _get("/public_power_forecast", {"country": country, "production_type": TSO_TYPES[tech], "forecast_type": "day-ahead",
-                                             "start": f"{max(m0, pd.Timestamp(start)):%Y-%m-%d}", "end": f"{m1:%Y-%m-%d}"},
-                  raw_dir, f"tso_{country}_{tech}_{m0:%Y%m}")
+                                             "start": f"{a:%Y-%m-%d}", "end": f"{b:%Y-%m-%d}"},
+                  raw_dir, f"tso_{country}_{tech}_{m0:%Y%m}_{b:%Y%m%d}")
         if js:
             frames.append(parse_tso_forecast(js))
     if not frames:
