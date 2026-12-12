@@ -29,4 +29,6 @@ def test_accuracy_page_reads_live_scores():
 def test_accuracy_page_says_when_nothing_is_scored_yet():
     # first live run: published, but no forecast day has actuals yet, so the summary is empty
     js = (WEB / "accuracy.js").read_text()
-    assert "No forecast day has been scored yet" in js
+    assert "No forecast day has been scored yet" in js and "s.live_since" in js and "10 Dec 2026" not in js
+    html = (WEB / "accuracy.html").read_text()
+    assert "no recent state actuals are being collected" not in html

@@ -16,12 +16,14 @@ def _load(name):
     return m
 
 
-def _write_grid(dirpath):
+def _write_grid(dirpath, region="in", lat=(27.5, 27.75), lon=(71.75, 72.0)):
+    dirpath = dirpath / region
+    dirpath.mkdir(parents=True, exist_ok=True)
     t = pd.date_range(pd.Timestamp.now(tz="UTC").normalize(), periods=25, freq="3h")
     shape = (len(t), 2, 2)
     ghi = np.full(shape, 400.0)
     ghi[0] = np.nan
-    np.savez_compressed(dirpath / "ifs.npz", lat=np.array([27.5, 27.75], "float32"), lon=np.array([71.75, 72.0], "float32"),
+    np.savez_compressed(dirpath / "ifs.npz", lat=np.array(lat, "float32"), lon=np.array(lon, "float32"),
                         valid_time=np.array([x.timestamp() for x in t]), interval_h=np.array([np.nan] + [3.0] * 24),
                         ghi_wm2=ghi.astype("float16"), ws100=np.full(shape, 6, "float16"), t2m_c=np.full(shape, 25, "float16"),
                         run=np.array(t[0].timestamp()))
@@ -72,7 +74,8 @@ def test_weather_grid_and_point_window(tmp_path, monkeypatch):
 def test_routes_match_contracts():
     import json
     rw = {r["source"]: r["destination"] for r in json.loads((Path(__file__).parents[2] / "vercel.json").read_text())["rewrites"]}
-    assert rw == {"/v1/plant-forecast": "/api/plant-forecast", "/v1/weather/point": "/api/weather", "/v1/weather/grid": "/api/weather-grid"}
+    assert rw == {"/v1/plant-forecast": "/api/plant-forecast", "/v1/weather/point": "/api/weather", "/v1/weather/grid": "/api/weather-grid",
+                  "/v1/forecast": "/api/forecast", "/v1/scores": "/api/scores", "/mcp": "/api/mcp"}
     for dest in rw.values():
         assert (API / f"{dest.split('/')[-1]}.py").exists()
 
@@ -81,7 +84,7 @@ def test_functions_import_like_vercel(tmp_path):
     """Vercel loads api/<name>.py by file path with only the task root on sys.path, not api/ itself."""
     import subprocess
 
-    for name in ("weather", "weather-grid", "plant-forecast"):
+    for name in ("weather", "weather-grid", "plant-forecast", "forecast", "scores", "mcp"):
         code = (
             "import importlib.util, sys\n"
             f"spec = importlib.util.spec_from_file_location('m', {str(API / (name + '.py'))!r})\n"
@@ -89,3 +92,109 @@ def test_functions_import_like_vercel(tmp_path):
         )
         r = subprocess.run([sys.executable, "-I", "-c", code], cwd=tmp_path, capture_output=True, text=True)
         assert r.returncode == 0, f"{name}: {r.stderr[-400:]}"
+
+
+def _site_data(tmp_path, monkeypatch):
+    """A site data folder like the live job publishes: grids per region, forecast and public scores."""
+    import json
+
+    common = _load("_common")
+    monkeypatch.setattr(common, "GRID_DIR", tmp_path / "grids")
+    monkeypatch.setattr(common, "DATA_DIR", tmp_path)
+    sys.modules["_common"] = common
+    _write_grid(tmp_path / "grids")
+    _write_grid(tmp_path / "grids", "eu", lat=(52.5, 52.75), lon=(13.25, 13.5))
+    fc = json.loads(FORECAST_SAMPLE.read_text())
+    day = fc["states"]["IN-RJ"]["days"][0]["date"]  # the sample has its blocks removed; add two in the live format
+    fc["states"]["IN-RJ"]["blocks"] = [{"start": f"{day}T00:00:00+05:30", "solar_p50_mw": 0.0},
+                                       {"start": "2099-01-01T00:00:00+05:30", "solar_p50_mw": 0.0}]
+    (tmp_path / "forecast").mkdir()
+    (tmp_path / "forecast" / "latest.json").write_text(json.dumps(fc))
+    (tmp_path / "scores").mkdir()
+    (tmp_path / "scores" / "latest.json").write_text(json.dumps({
+        "contract": "scores/v1", "published": True, "basis": "geographic", "truth": {"last_day": "2026-12-11"},
+        "scores": {"summary": [{"state_code": "IN-RJ", "horizon": "day_ahead", "tech": "re", "nmae": 0.1, "n_days": 1},
+                               {"state_code": "IN-TN", "horizon": "day_ahead", "tech": "re", "nmae": 0.2, "n_days": 1}]}}))
+    return fc
+
+
+FORECAST_SAMPLE = Path(__file__).parents[2] / "features" / "accuracy" / "samples" / "forecast_20261210T1637Z.json"
+
+
+def test_regions_match_the_sources():
+    from data.sources import REGIONS
+
+    assert _load("_common").REGIONS == REGIONS
+
+
+def test_weather_point_in_europe_and_outside_coverage(tmp_path, monkeypatch):
+    _site_data(tmp_path, monkeypatch)
+    w = _load("weather")
+    st, body = w.handle({"lat": "52.52", "lon": "13.4"})
+    assert st == 200 and body["region"] == "eu" and "ifs" in body["models"]
+    st, body = w.handle({"lat": "40.7", "lon": "-74.0"})
+    assert st == 400 and "Europe" in body["error"] and "India" in body["error"]
+    wg = _load("weather-grid")
+    t = (pd.Timestamp.now(tz="UTC").normalize() + pd.Timedelta(hours=6)).isoformat()
+    st, body = wg.handle({"valid_time": t, "bbox": "13,52,14,53"})
+    assert st == 200 and body["region"] == "eu"
+
+
+def test_state_forecast_api(tmp_path, monkeypatch):
+    fc = _site_data(tmp_path, monkeypatch)
+    f = _load("forecast")
+    st, body = f.handle({})
+    assert st == 200 and body["contract"] == fc["contract"] and set(body["states"]) == set(fc["states"])
+    assert all("blocks" not in s for s in body["states"].values())
+    day = fc["states"]["IN-RJ"]["days"][0]["date"]
+    st, body = f.handle({"state": "in-rj", "date": day, "blocks": "1"})
+    rj = body["states"]["IN-RJ"]
+    assert st == 200 and list(body["states"]) == ["IN-RJ"] and [d["date"] for d in rj["days"]] == [day]
+    assert [b["start"] for b in rj["blocks"]] == [f"{day}T00:00:00+05:30"]
+    assert f.handle({"state": "IN-XX"})[0] == 404
+    assert f.handle({"state": "IN-RJ", "date": "1999-01-01"})[0] == 404
+
+
+def test_scores_api(tmp_path, monkeypatch):
+    _site_data(tmp_path, monkeypatch)
+    s = _load("scores")
+    st, body = s.handle({"state": "IN-TN"})
+    assert st == 200 and [r["state_code"] for r in body["scores"]["summary"]] == ["IN-TN"]
+
+
+def test_mcp_initialize_list_and_call(tmp_path, monkeypatch):
+    import json
+
+    _site_data(tmp_path, monkeypatch)
+    m = _load("mcp")
+
+    def call(msg):
+        return m.handle_body(json.dumps(msg).encode())
+
+    def tool(i, name, args):
+        return call({"jsonrpc": "2.0", "id": i, "method": "tools/call", "params": {"name": name, "arguments": args}})
+
+    st, r = call({"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                  "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "t", "version": "0"}}})
+    assert st == 200 and r["result"]["protocolVersion"] == "2025-06-18" and "tools" in r["result"]["capabilities"]
+    assert call({"jsonrpc": "2.0", "method": "notifications/initialized"}) == (202, None)
+    st, r = call({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
+    names = [t["name"] for t in r["result"]["tools"]]
+    assert names == ["get_state_forecast", "get_accuracy", "get_weather_point", "get_weather_grid"]
+    assert all("rest" not in t and t["inputSchema"]["type"] == "object" for t in r["result"]["tools"])
+    st, r = tool(3, "get_state_forecast", {"state": "IN-GJ"})
+    res = r["result"]
+    assert res["isError"] is False and list(res["structuredContent"]["states"]) == ["IN-GJ"]
+    assert json.loads(res["content"][0]["text"]) == res["structuredContent"]
+    st, r = tool(4, "get_weather_point", {"lat": 52.52, "lon": 13.4})
+    assert r["result"]["structuredContent"]["region"] == "eu"
+    st, r = tool(5, "get_weather_point", {"lat": 0, "lon": 0})
+    assert r["result"]["isError"] is True
+    st, r = call({"jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": {"name": "nope"}})
+    assert r["error"]["code"] == -32602
+    st, r = call({"jsonrpc": "2.0", "id": 7, "method": "resources/list"})
+    assert r["error"]["code"] == -32601
+    assert m.handle_body(b"{bad")[0] == 400
+    st, r = m.handle_body(json.dumps([{"jsonrpc": "2.0", "id": 8, "method": "ping"},
+                                      {"jsonrpc": "2.0", "method": "notifications/initialized"}]).encode())
+    assert st == 200 and r == [{"jsonrpc": "2.0", "id": 8, "result": {}}]

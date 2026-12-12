@@ -1,4 +1,7 @@
-"""GET /v1/weather/grid?valid_time&bbox=minlon,minlat,maxlon,maxlat[&vars=ghi,t2m,ws100][&model=ifs]  (contract weather/v1)."""
+"""GET /v1/weather/grid?valid_time&bbox=minlon,minlat,maxlon,maxlat[&vars=ghi,t2m,ws100][&model=ifs]  (contract weather/v1).
+
+The region (India or Europe) is the one that holds the centre of the bbox.
+"""
 from __future__ import annotations
 
 import sys
@@ -10,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # Vercel does not put api/ on sys.path
-from _common import load_grids, send  # noqa: E402, I001
+from _common import coverage, load_grids, region_for, send  # noqa: E402, I001
 
 VARS = {"ghi": "ghi_wm2", "t2m": "t2m_c", "ws100": "ws100"}
 MAX_CELLS = 40_000
@@ -27,7 +30,10 @@ def handle(q: dict) -> tuple[int, dict]:
         return 400, {"error": "valid_time (ISO 8601) and bbox=minlon,minlat,maxlon,maxlat required"}
     if any(n not in VARS for n in names) or not (minlon < maxlon and minlat < maxlat):
         return 400, {"error": f"vars must be among {sorted(VARS)}; bbox min must be below max"}
-    grids = load_grids()
+    region = region_for((minlat + maxlat) / 2, (minlon + maxlon) / 2)
+    if region is None:
+        return 400, {"error": f"bbox centre outside coverage: {coverage()}"}
+    grids = load_grids(region)
     model = q.get("model", "ifs" if "ifs" in grids else next(iter(grids), ""))
     if model not in grids:
         return 503, {"error": f"model {model!r} not available; have {sorted(grids)}"}
@@ -40,11 +46,11 @@ def handle(q: dict) -> tuple[int, dict]:
     lon = np.where(g["lon"] > 180, g["lon"] - 360, g["lon"])
     li, lj = np.where((g["lat"] >= minlat) & (g["lat"] <= maxlat))[0], np.where((lon >= minlon) & (lon <= maxlon))[0]
     if li.size == 0 or lj.size == 0:
-        return 400, {"error": "bbox has no cells; v1 covers India (lat 6-37, lon 68-98)"}
+        return 400, {"error": f"bbox has no cells; coverage: {coverage()}"}
     if li.size * lj.size > MAX_CELLS:
         return 400, {"error": f"bbox too large ({li.size * lj.size} cells, max {MAX_CELLS})"}
     sub = np.ix_(li, lj)
-    out = {"contract": "weather/v1", "source": model, "licence": LICENCE.get(model, ""),
+    out = {"contract": "weather/v1", "region": region, "source": model, "licence": LICENCE.get(model, ""),
            "run_time": pd.Timestamp(float(g["run"]), unit="s", tz="UTC").isoformat(),
            "valid_time": pd.Timestamp(vt[k], unit="s", tz="UTC").isoformat(),
            "as_of": pd.Timestamp(float(g["run"]), unit="s", tz="UTC").isoformat(),

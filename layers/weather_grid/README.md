@@ -1,7 +1,7 @@
 # weather_grid
 
 ## Purpose
-One compact India grid file per weather model per run (GHI, 100 m wind, 2 m temperature), so plant forecasts and the globe's `weather/v1` can read weather anywhere in India without re-downloading GRIB.
+One compact grid file per weather model per region per run (India and Europe, `data/sources` `REGIONS`) (GHI, 100 m wind, 2 m temperature), so plant forecasts and the globe's `weather/v1` can read weather anywhere in a covered region without re-downloading GRIB.
 
 ## Inputs
 Per-step datasets cropped by `data/sources/_grib.crop` inside the ECMWF and GFS fetchers (ECMWF 0.25 deg; GFS thinned to 0.5 deg).
@@ -16,7 +16,7 @@ Per-step datasets cropped by `data/sources/_grib.crop` inside the ECMWF and GFS 
 data/sources/_grib, numpy, pandas.
 
 ## How it fails
-float16 rounds GHI to about 0.5 W/m2 at 1000 W/m2, which is below model error. Points outside India return the nearest edge cell; the API rejects them first.
+float16 rounds GHI to about 0.5 W/m2 at 1000 W/m2, which is below model error. Points outside a region return the nearest edge cell; the API picks the region first and rejects points outside every region.
 
 ## Owner and status
 Claude. Active (M8).

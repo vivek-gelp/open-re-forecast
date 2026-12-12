@@ -12,6 +12,7 @@ from datetime import UTC, datetime
 import requests
 
 MAX_AGE_H = 14  # live job runs every 12 h
+MAX_SCORES_AGE_H = 30  # truth job runs daily; a missed cron run is caught the next day
 
 
 def evaluate(latest: dict, now: datetime) -> list[str]:
@@ -32,16 +33,35 @@ def evaluate(latest: dict, now: datetime) -> list[str]:
     return problems
 
 
-def check(base: str, now: datetime | None = None, get=requests.get) -> list[str]:
+def evaluate_scores(doc: dict, now: datetime) -> list[str]:
+    try:
+        made = datetime.fromisoformat(doc["generated_at"])
+    except (KeyError, ValueError):
+        return ["scores have no valid generated_at"]
+    age_h = (now - made).total_seconds() / 3600
+    return [f"scores are {age_h:.1f} h old (limit {MAX_SCORES_AGE_H} h): did the truth job run?"] if age_h > MAX_SCORES_AGE_H else []
+
+
+MCP_INIT = {"jsonrpc": "2.0", "id": 1, "method": "initialize",
+            "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "health-check", "version": "1"}}}
+
+
+def check(base: str, now: datetime | None = None, get=requests.get, post=requests.post) -> list[str]:
     now = now or datetime.now(UTC)
     problems = []
     r = get(f"{base}/data/forecast/latest.json", timeout=30)
     if r.status_code != 200:
         return [f"latest.json HTTP {r.status_code}"]
     problems += evaluate(r.json(), now)
-    w = get(f"{base}/v1/weather/point?lat=27.5&lon=71.9", timeout=60)
-    if w.status_code != 200:
-        problems.append(f"/v1/weather/point HTTP {w.status_code}")
+    sc = get(f"{base}/v1/scores", timeout=30)
+    problems += evaluate_scores(sc.json(), now) if sc.status_code == 200 else [f"/v1/scores HTTP {sc.status_code}"]
+    for path in ("/v1/weather/point?lat=27.5&lon=71.9", "/v1/weather/point?lat=52.5&lon=13.4", "/v1/forecast?state=IN-RJ"):
+        w = get(f"{base}{path}", timeout=60)
+        if w.status_code != 200:
+            problems.append(f"{path.split('?')[0]} ({path.split('?')[1]}) HTTP {w.status_code}")
+    m = post(f"{base}/mcp", json=MCP_INIT, headers={"Accept": "application/json, text/event-stream"}, timeout=30)
+    if m.status_code != 200 or "result" not in (m.json() or {}):
+        problems.append(f"/mcp initialize HTTP {m.status_code}")
     return problems
 
 

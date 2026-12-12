@@ -7,7 +7,7 @@ Live weather for the product and for the globe: ECMWF open data, IFS (3-hourly) 
 data.ecmwf.int open data, 00/12 UTC runs, steps 0-72 h.
 
 ## Outputs
-`fetch_point_series(key, points, raw_dir)` -> ({(lat, lon): frame of valid_time UTC, interval_h, ghi_wm2, ws100, t2m_c}, run, label). Raw GRIB per run under raw/ecmwf_open/<model>/<run>/ with manifest.json. Later also the grid served by `weather/v1`.
+`fetch_point_series(key, points, raw_dir)` -> ({(lat, lon): frame of valid_time UTC, interval_h, ghi_wm2, ws100, t2m_c}, run, label). Raw GRIB per run under raw/ecmwf_open/<model>/<run>/ with manifest.json. With a `grid` dict it also collects each step cropped to every region in `REGIONS` (India, Europe) for the `weather/v1` grids. The files are global, so a new region costs no extra download.
 
 ## How to run and test
 `python -m pytest data/sources/ecmwf_open` (parses the real sample in `samples/`).

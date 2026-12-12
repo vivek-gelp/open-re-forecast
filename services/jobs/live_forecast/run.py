@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from data.sources import ecmwf_open, gfs
+from data.sources import REGIONS, ecmwf_open, gfs
 from features.demand import daily_demand
 from features.live_state import MODEL_VERSION, blend_models, daily_summary, model_blocks
 from layers import state_capacity
@@ -38,6 +38,24 @@ def all_points():
     return sorted({p for st in POINTS.values() for tech in st.values() for p in tech})
 
 
+def write_grids(key: str, per_region: dict, run, raw: Path, grid_dir: Path) -> None:
+    """One weather/v1 grid file per region: <grid_dir>/<region>/<model>.npz. A grid failure never drops the
+    model from the state forecast. GFS is fetched per region, so non-India regions are fetched here."""
+    kind = "gfs" if key == "gfs" else "ecmwf"
+    if key == "gfs":
+        for region in REGIONS:
+            if region not in per_region:
+                try:
+                    gfs.fetch_region_grid(region, run, raw, per_region)
+                except Exception as exc:  # noqa: BLE001
+                    print(f"gfs {region} fetch FAILED: {exc!r}")
+    for region, steps in per_region.items():
+        try:
+            build_grid(steps, run, kind, grid_dir / region / f"{key}.npz")
+        except Exception as exc:  # noqa: BLE001
+            print(f"{key} {region} grid FAILED: {exc!r}")
+
+
 def fetch_models(raw: Path, grid_dir: Path | None = None):
     pts = all_points()
     got, failed = {}, {}
@@ -50,10 +68,7 @@ def fetch_models(raw: Path, grid_dir: Path | None = None):
             series, run, label = fn()
             got[key] = {"series": series, "run": run, "label": label}
             if grid_dir is not None:
-                try:  # a grid failure must not drop the model from the state forecast
-                    build_grid(grids[key], run, "gfs" if key == "gfs" else "ecmwf", grid_dir / f"{key}.npz")
-                except Exception as exc:  # noqa: BLE001
-                    print(f"{key} grid FAILED: {exc!r}")
+                write_grids(key, grids[key], run, raw, grid_dir)
             grids[key] = None
             print(f"{key}: {label}")
         except Exception:  # noqa: BLE001 - keep other models
