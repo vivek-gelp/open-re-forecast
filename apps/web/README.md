@@ -18,5 +18,8 @@ services/jobs/live_forecast output.
 ## How it fails
 No data file: the page shows "Forecast data is not available right now". A model missing from a run is named under the chart.
 
+## Data freshness
+Rebuilt by every `live` run; each page shows the issue time and source of its numbers.
+
 ## Owner and status
 Claude. Active (M2). Static by design for v1 (decision 0007); Next.js only if interactivity needs it.

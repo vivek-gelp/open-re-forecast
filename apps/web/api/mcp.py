@@ -19,7 +19,8 @@ HERE = Path(__file__).resolve().parent
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 SERVER = {"name": "open-re-forecast", "title": "Open RE Forecast", "version": "1.0.0"}
 INSTRUCTIONS = ("Open day-ahead solar, wind and demand forecasts for Indian states (Rajasthan IN-RJ, Gujarat IN-GJ, "
-                "Tamil Nadu IN-TN), their public daily accuracy, and blended weather (ECMWF IFS, AIFS, NOAA GFS) for "
+                "Tamil Nadu IN-TN), their public daily accuracy, hourly wind and solar MW for European zones, and blended "
+                "weather (ECMWF IFS, AIFS, NOAA GFS) for "
                 f"{coverage()}. Energy in GWh (1 GWh = 1 MU), power in MW. Cite the attribution field.")
 
 
@@ -39,6 +40,14 @@ TOOLS = [
          "date": {"type": "string", "description": "YYYY-MM-DD (IST day); omit for every forecast day"},
          "blocks": {"type": "boolean", "description": "include 15-minute blocks (large)"}}},
      "rest": "forecast"},
+    {"name": "get_zone_forecast",
+     "description": "Hourly wind (onshore, offshore) and solar generation forecast in MW for European zones (DE, FR, NL, BE, AT, "
+                    "CH, CZ, PL, HU, SI, DK) for the next local day, issued from the ECMWF 00Z run around 08:00 UTC, before "
+                    "the day-ahead gate. Includes installed capacity and the model's backtest error.",
+     "inputSchema": {"type": "object", "properties": {
+         "zone": {"type": "string", "description": "zone code, e.g. DE (DE-LU accepted); comma-separated; omit for all"},
+         "all_hours": {"type": "boolean", "description": "every hour the run covers, not only the delivery day"}}},
+     "rest": "zone-forecast"},
     {"name": "get_accuracy",
      "description": "Public daily accuracy of the live forecast against official actuals: normalised mean absolute "
                     "error and skill versus persistence, per state and horizon, with the day count.",

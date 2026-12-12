@@ -22,4 +22,4 @@ No access yet: nothing depends on this folder in version 1.
 Unknown until access. Terms not published.
 
 ## Owner and status
-Claude. Planned, access to request.
+Planned, no code yet. Claude. Planned, access to request.

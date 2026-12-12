@@ -2,7 +2,7 @@
 panel ends Dec 2025). Compare: unanchored model, model anchored on demand
 two days earlier, and same-weekday-last-week persistence.
 
-    python -m services.jobs.demand_backtest.run --out out
+    python -m services.research.demand_backtest.run --out out
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ import pandas as pd
 from data.sources import re_fused
 from features.accuracy import nmae, skill
 from features.demand import design_matrix, fit, predict
-from services.jobs.backtest.run import STATE_NAMES, match_state
+from services.research.backtest import STATE_NAMES, match_state
 
 TRAIN = ("2019-07-01", "2024-12-31")
 TEST = ("2025-01-01", "2025-12-31")

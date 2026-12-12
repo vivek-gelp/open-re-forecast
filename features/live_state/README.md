@@ -18,5 +18,8 @@ layers/weather_points, layers/state_capacity, features/day_ahead (turbine curve)
 ## How it fails
 A missing model drops out of the blend for the blocks it lacks (`*_models_n` shows how many contributed). Calibration is from Aug-Nov 2025 scaled by today's capacity until live truth data arrives (M4); the site says so.
 
+## Data freshness
+Twice a day with each `live` run; fixed factors fitted on Jan-Nov 2025 (to be refitted on the ECMWF archive).
+
 ## Owner and status
 Claude. Active (M2). Model version `state-blend-0.1`.

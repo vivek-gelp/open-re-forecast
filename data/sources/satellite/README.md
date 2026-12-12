@@ -22,4 +22,4 @@ Feed gaps at eclipse season and outages: nowcast falls back to NWP and says so o
 Every 15 min. EUMETSAT and MOSDAC terms to be read before use; OCF archive licence to confirm.
 
 ## Owner and status
-Claude. Planned (M3, M7).
+Planned, no code yet. Claude. Planned (M3, M7).

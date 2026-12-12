@@ -10,13 +10,16 @@ RE-FUSED panel (dem_energy_met_gwh, dem_max_demand_mw, IMD weather at load centr
 `scores.csv`, `coefficients.json` (used by the live demand forecast).
 
 ## How to run and test
-`spike` workflow on an `m5-*` branch, or `python -m services.jobs.demand_backtest.run --out out`.
+`spike` workflow on an `m5-*` branch, or `python -m services.research.demand_backtest.run --out out`.
 
 ## Depends on
 data/sources/re_fused, features/demand, features/accuracy.
 
 ## How it fails
 Missing weather days are dropped from fitting and scoring. Column renames in RE-FUSED raise KeyError naming the column.
+
+## Data freshness
+n/a: one-off study (M5).
 
 ## Owner and status
 Claude. Active (M5).

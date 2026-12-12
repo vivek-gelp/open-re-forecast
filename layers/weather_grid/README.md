@@ -18,5 +18,8 @@ data/sources/_grib, numpy, pandas.
 ## How it fails
 float16 rounds GHI to about 0.5 W/m2 at 1000 W/m2, which is below model error. Points outside a region return the nearest edge cell; the API picks the region first and rejects points outside every region.
 
+## Data freshness
+Rebuilt by every `live` run (after the ECMWF 00Z and 12Z runs, plus GFS); each file carries `run` and `published`.
+
 ## Owner and status
 Claude. Active (M8).

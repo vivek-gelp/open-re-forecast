@@ -43,7 +43,7 @@ def _one_day(day: str, archive: str) -> tuple[str, str]:
         return day, "cached"
     try:
         d = ecmwf_archive.fetch_day(day)
-    except ecmwf_archive.fetch.MissingRun as exc:
+    except ecmwf_archive.MissingRun as exc:
         return day, f"missing: {exc}"
     except Exception as exc:  # noqa: BLE001
         return day, f"failed: {exc!r}"

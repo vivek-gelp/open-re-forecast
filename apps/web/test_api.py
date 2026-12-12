@@ -75,7 +75,8 @@ def test_routes_match_contracts():
     import json
     rw = {r["source"]: r["destination"] for r in json.loads((Path(__file__).parents[2] / "vercel.json").read_text())["rewrites"]}
     assert rw == {"/v1/plant-forecast": "/api/plant-forecast", "/v1/weather/point": "/api/weather", "/v1/weather/grid": "/api/weather-grid",
-                  "/v1/forecast": "/api/forecast", "/v1/scores": "/api/scores", "/mcp": "/api/mcp"}
+                  "/v1/forecast": "/api/forecast", "/v1/zone-forecast": "/api/zone-forecast", "/v1/scores": "/api/scores",
+                  "/mcp": "/api/mcp"}
     for dest in rw.values():
         assert (API / f"{dest.split('/')[-1]}.py").exists()
 
@@ -84,7 +85,7 @@ def test_functions_import_like_vercel(tmp_path):
     """Vercel loads api/<name>.py by file path with only the task root on sys.path, not api/ itself."""
     import subprocess
 
-    for name in ("weather", "weather-grid", "plant-forecast", "forecast", "scores", "mcp"):
+    for name in ("weather", "weather-grid", "plant-forecast", "forecast", "zone-forecast", "scores", "mcp", "cron-dispatch"):
         code = (
             "import importlib.util, sys\n"
             f"spec = importlib.util.spec_from_file_location('m', {str(API / (name + '.py'))!r})\n"
@@ -180,7 +181,7 @@ def test_mcp_initialize_list_and_call(tmp_path, monkeypatch):
     assert call({"jsonrpc": "2.0", "method": "notifications/initialized"}) == (202, None)
     st, r = call({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
     names = [t["name"] for t in r["result"]["tools"]]
-    assert names == ["get_state_forecast", "get_accuracy", "get_weather_point", "get_weather_grid"]
+    assert names == ["get_state_forecast", "get_zone_forecast", "get_accuracy", "get_weather_point", "get_weather_grid"]
     assert all("rest" not in t and t["inputSchema"]["type"] == "object" for t in r["result"]["tools"])
     st, r = tool(3, "get_state_forecast", {"state": "IN-GJ"})
     res = r["result"]
@@ -235,3 +236,68 @@ def test_mcp_rejects_bad_params_hides_errors_and_caps_size(tmp_path, monkeypatch
     batch = [{"jsonrpc": "2.0", "id": i, "method": "ping"} for i in range(m.MAX_BATCH + 1)]
     assert call(batch)[0] == 400
     assert call(batch[: m.MAX_BATCH])[0] == 200
+
+
+def _zones_file(tmp_path):
+    """A zones file from synthetic weather and a synthetic model (made by features/zone_wind_solar's test helpers)."""
+    (tmp_path / "forecast" / "zones.json").write_text((Path(__file__).parent / "samples" / "zones_synthetic.json").read_text())
+
+
+def test_zone_forecast_api_and_mcp(tmp_path, monkeypatch):
+    import json
+
+    _site_data(tmp_path, monkeypatch)
+    z = _load("zone-forecast")
+    assert z.handle({})[0] == 503
+    _zones_file(tmp_path)
+    st, body = z.handle({"zone": "DE-LU"})
+    de = body["zones"]["DE"]
+    assert st == 200 and body["contract"] == "zone-forecast/v1" and de["delivery_day"] == "2026-12-14"
+    assert len(de["hourly"]["time"]) == 24 and "in_delivery_day" not in de
+    st, body = z.handle({"zone": "DE", "all_hours": "1"})
+    assert len(body["zones"]["DE"]["hourly"]["time"]) == 27
+    assert z.handle({"zone": "XX"})[0] == 404
+    f = _load("forecast")
+    st, body = f.handle({"zone": "DE"})
+    assert st == 200 and "DE" in body["zones"]
+    m = _load("mcp")
+    st, r = m.handle_body(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                                      "params": {"name": "get_zone_forecast", "arguments": {"zone": "DE"}}}).encode())
+    assert r["result"]["isError"] is False and r["result"]["structuredContent"]["zones"]["DE"]["delivery_day_hours"] == 24
+
+
+def test_cron_dispatch_needs_secret_and_token():
+    c = _load("cron-dispatch")
+    assert c.handle("Bearer x", env={})[0] == 503
+    env = {"CRON_SECRET": "s3cret", "GH_DISPATCH_TOKEN": "tok"}
+    assert c.handle("Bearer wrong", env=env)[0] == 401
+    sent = {}
+
+    class _Resp:
+        status = 204
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def opener(req, timeout):
+        sent["url"], sent["auth"], sent["body"] = req.full_url, req.headers["Authorization"], req.data
+        return _Resp()
+
+    st, body = c.handle("Bearer s3cret", env=env, opener=opener)
+    assert st == 200 and sent["url"].endswith("/actions/workflows/live.yml/dispatches")
+    assert sent["auth"] == "Bearer tok" and b'"force": "false"' in sent["body"]
+
+    def boom(req, timeout):
+        raise OSError("tok leaked?")
+
+    st, body = c.handle("Bearer s3cret", env=env, opener=boom)
+    assert st == 502 and "tok" not in json_dumps(body)
+
+
+def json_dumps(x):
+    import json
+
+    return json.dumps(x)

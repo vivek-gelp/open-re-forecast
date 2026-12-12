@@ -23,7 +23,7 @@ from features.demand import daily_demand
 from features.live_state import MODEL_VERSION, blend_models, daily_summary, model_blocks
 from layers import state_capacity
 from layers.state_points import POINTS
-from layers.weather_grid import build_grid
+from layers.weather_grid import build_grid, load_grid
 from layers.weather_points import to_15min
 
 STATE_NAMES = {"IN-RJ": "Rajasthan", "IN-GJ": "Gujarat", "IN-TN": "Tamil Nadu"}
@@ -77,6 +77,34 @@ def fetch_models(raw: Path, grid_dir: Path | None = None):
     return got, failed
 
 
+def write_zone_forecast(grid_dir: Path, out: Path, issued) -> None:
+    """European zone wind/solar (features.zone_wind_solar) from the Europe IFS grid. Only a 00Z run is used (the models
+    are trained on it); after a 12Z run the previous zones forecast stays in place. Never fails the India forecast."""
+    from features.zone_wind_solar import NotA00ZRun, forecast_all, load_models
+
+    path = grid_dir / "eu" / "ifs.npz"
+    models = load_models()
+    if not path.exists() or not models:
+        print("zones: no Europe IFS grid or no trained zone models; skipped")
+        return
+    try:
+        doc = forecast_all(load_grid(path), pd.Timestamp(issued), models)
+    except NotA00ZRun as exc:
+        print(f"zones: {exc}; previous zones forecast kept")
+        return
+    except Exception:  # noqa: BLE001
+        print(f"zones FAILED:\n{traceback.format_exc()[-600:]}")
+        return
+    (out / "zones" / "history").mkdir(parents=True, exist_ok=True)
+    text = json.dumps(doc, separators=(",", ":"))
+    (out / "zones" / "latest.json").write_text(text)
+    (out / "zones" / "history" / f"{pd.Timestamp(doc['run']):%Y%m%dT%H}Z.json").write_text(text)
+    for code, z in doc["zones"].items():
+        h = z["hourly"]
+        day = [v for v, keep in zip(h["wind_solar_total_mw"], z["in_delivery_day"], strict=True) if keep]
+        print(f"zone {code} {z['delivery_day']}: wind+solar {sum(day) / 1000:.1f} GWh")
+
+
 def block_records(df: pd.DataFrame) -> list[dict]:
     recs = []
     for ts, row in df.iterrows():
@@ -97,6 +125,7 @@ def main():
     got, failed = fetch_models(Path(args.raw), Path(args.out) / "grids")
     if not got:
         raise SystemExit("No weather model succeeded")
+    write_zone_forecast(Path(args.out) / "grids", out, issued)
     caps = state_capacity.load()
     today = pd.Timestamp(issued).tz_convert("Asia/Kolkata").normalize()
     end = today + pd.Timedelta(days=3)

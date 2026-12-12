@@ -1,0 +1,86 @@
+import numpy as np
+import pandas as pd
+
+from features.zone_wind_solar import cos_zenith, fit, forecast_all, hourly_features, power_curve, predict, sample_cells, select_cells
+
+
+def synthetic_grid(run="2026-12-13T00:00Z", ws=9.0, ghi=200.0):
+    """A live-format grid (layers/weather_grid npz contents) over part of Germany, steps 0..78 every 3 h."""
+    run = pd.Timestamp(run)
+    steps = np.arange(0, 79, 3)
+    lat = np.arange(55.0, 46.9, -0.25)
+    lon = np.arange(5.5, 15.6, 0.25)
+    shape = (len(steps), len(lat), len(lon))
+    return {"lat": lat.astype("float32"), "lon": lon.astype("float32"),
+            "valid_time": np.array([(run + pd.Timedelta(hours=int(s))).timestamp() for s in steps]),
+            "interval_h": np.r_[np.nan, np.diff(steps)], "ws100": np.full(shape, ws, "float16"),
+            "ghi_wm2": np.full(shape, ghi, "float16"), "t2m_c": np.zeros(shape, "float16"), "run": np.array(run.timestamp())}
+
+
+def synthetic_model(installed=60000.0):
+    cells = {"cell_lat": [52.0, 52.5, 53.0], "cell_lon": [10.0, 10.5, 9.0]}
+    tech = lambda w: {**cells, "weights": w, "installed_mw": installed, "installed_as_of": "2026-11-01",  # noqa: E731
+                      "trained_from": "2025-01-01", "trained_to": "2026-12-01", "n_hours": 100, "backtest": {}}
+    return {"DE": {"zone": "DE", "name": "Germany", "tz": "Europe/Berlin", "note": "",
+                   "techs": {"wind_onshore": tech([0.2, 0.2, 0.2]), "solar": tech([0.3, 0.3, 0.3])}}}
+
+
+def test_power_curve_shape():
+    cf = power_curve(np.array([0, 2.9, 3, 7.5, 12, 20, 25, 30, np.nan]))
+    assert cf[0] == cf[1] == cf[2] == 0 and 0 < cf[3] < 1 and cf[4] == cf[5] == 1 and cf[6] == cf[7] == cf[8] == 0
+
+
+def test_cos_zenith_noon_vs_night():
+    t = pd.DatetimeIndex(["2026-06-21 11:00", "2026-06-21 23:00"], tz="UTC")
+    cz = cos_zenith(t, np.array([52.0]), np.array([13.0]))
+    assert 0.85 < cz[0, 0] < 0.95 and cz[1, 0] == 0  # Berlin: sun ~61 deg up at midsummer noon
+
+
+def test_hourly_features_and_fit_recover_weights():
+    rng = np.random.default_rng(0)
+    steps = np.arange(21, 49, 3)
+    lat, lon = np.array([50.0, 52.0]), np.array([8.0, 12.0])
+    X_rows, y_rows = [], []
+    for d in range(40):
+        run = pd.Timestamp("2026-05-01", tz="UTC") + pd.Timedelta(days=d)
+        ws = rng.uniform(2, 16, size=(len(steps), 2))
+        ghi = rng.uniform(0, 600, size=(len(steps), 2))
+        t, w, s = hourly_features(run, steps, ws, ghi, lat, lon)
+        assert len(t) == 27 and t[0] == run + pd.Timedelta(hours=21) and w.shape == s.shape == (27, 2)
+        X_rows.append(w)
+        y_rows.append(w @ np.array([0.7, 0.2]))
+    X, y = np.vstack(X_rows), np.concatenate(y_rows)
+    wts = fit(X, y)
+    assert np.allclose(wts, [0.7, 0.2], atol=1e-6)
+    assert np.allclose(predict(X, wts), np.clip(y, 0, 1))
+
+
+def test_cells_selection_and_sampling():
+    lat, lon = np.arange(61, 40.9, -0.5), np.arange(-5, 25.1, 0.5)
+    ii, jj = select_cells(lat, lon, (47.0, 55.5, 5.5, 15.5))
+    assert len(ii) == 18 * 21 and lat[ii].min() >= 47 and lon[jj].max() <= 15.5
+    fine_lat, fine_lon = np.arange(72, 33.9, -0.25), np.arange(-12, 35.1, 0.25)
+    i, j = sample_cells(fine_lat, fine_lon, lat[ii], lon[jj])
+    assert np.allclose(fine_lat[i], lat[ii]) and np.allclose(fine_lon[j], lon[jj])
+
+
+def test_live_forecast_from_grid():
+    doc = forecast_all(synthetic_grid(), pd.Timestamp("2026-12-13T08:05Z"), synthetic_model())
+    de = doc["zones"]["DE"]
+    assert doc["contract"] == "zone-forecast/v1" and doc["run"].startswith("2026-12-13T00:00")
+    assert de["delivery_day"] == "2026-12-14" and de["delivery_day_hours"] == 24
+    h = de["hourly"]
+    assert len(h["time"]) == 27 and h["time"][0] == "2026-12-13T21:00:00+00:00"
+    wind_cf = float(power_curve(np.array([9.0]))[0])
+    assert abs(h["wind_onshore_mw"][5] - round(min(0.6 * wind_cf, 1.0) * 60000)) <= 1
+    assert all(v >= 0 for v in h["solar_mw"]) and max(h["solar_mw"]) > 0 and h["solar_mw"][3] == 0  # 00 UTC night
+    assert h["wind_solar_total_mw"][5] == h["wind_onshore_mw"][5] + h["solar_mw"][5]
+
+
+def test_12z_run_is_refused():
+    import pytest
+
+    from features.zone_wind_solar import NotA00ZRun
+
+    with pytest.raises(NotA00ZRun):
+        forecast_all(synthetic_grid("2026-12-13T12:00Z"), pd.Timestamp("2026-12-13T20:05Z"), synthetic_model())

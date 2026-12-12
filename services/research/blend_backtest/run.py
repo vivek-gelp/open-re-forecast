@@ -1,9 +1,9 @@
 """Backtest: day-ahead daily state solar+wind energy from a blend of weather
 models (ECMWF IFS, ECMWF AIFS, DWD ICON, NOAA GFS) vs each model alone and vs
 persistence. Same states, windows, timing and stop rule as M1
-(services/jobs/backtest); the verdict uses held-out windows only.
+(services/research/backtest); the verdict uses held-out windows only.
 
-    python -m services.jobs.blend_backtest.run --out out
+    python -m services.research.blend_backtest.run --out out
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from features.accuracy import nmae, skill
 from features.blend import equal_blend, inverse_error_blend
 from features.day_ahead import rolling_calibrated_forecast, rolling_ols_forecast, solar_proxy, wind_power_proxy
 from layers.state_points import POINTS
-from services.jobs.backtest.run import CAL_DAYS, DEV, HELD_OUT, STATE_NAMES, STOP_SKILL, WX_RANGE, match_state
+from services.research.backtest import CAL_DAYS, DEV, HELD_OUT, STATE_NAMES, STOP_SKILL, WX_RANGE, match_state
 
 # First name that works per model is used; alternatives cover Open-Meteo naming differences.
 MODELS = {

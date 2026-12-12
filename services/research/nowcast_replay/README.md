@@ -10,13 +10,16 @@ Open-Meteo satellite radiation archive (Himawari-9, research use) and previous-r
 `scores_<state>_<window>.csv` (per lead 15 min..6 h: NMAE and ramp hit rate for nwp, persist, blend), `summary.json`.
 
 ## How to run and test
-`spike` workflow with job `services.jobs.nowcast_replay.run` on an `m3-*` branch. Unit tests for the model live in `features/nowcast`.
+`spike` workflow with job `services.research.nowcast_replay.run` on an `m3-*` branch. Unit tests for the model live in `features/nowcast`.
 
 ## Depends on
 data/sources/open_meteo, layers/state_points, layers/weather_points, features/nowcast, features/accuracy.
 
 ## How it fails
 Satellite truth is itself an estimate, not metered output; this replay measures the cloud signal, not state MW. A failed state/window is recorded in summary.json.
+
+## Data freshness
+n/a: one-off study (decision 0010).
 
 ## Owner and status
 Claude. Active (M3).

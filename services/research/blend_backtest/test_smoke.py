@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 
 from layers.state_points import POINTS
-from services.jobs.blend_backtest import run as job
+from services.research.blend_backtest import run as job
 
 
 def test_run_window_smoke():

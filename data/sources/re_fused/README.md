@@ -10,7 +10,7 @@ Zenodo record 23685972 (refused_state_day.parquet, FIELD_REGISTRY.csv, refused_e
 `download_panel(raw_dir)` stores raw files untouched with manifest.json (URL, md5, fetch time). `load_panel()` returns a DataFrame. `pick_columns()` names the state, date, solar, wind and demand columns.
 
 ## How to run and test
-`python -m pytest data/sources/re_fused`. Download runs inside `services/jobs/backtest` on GitHub Actions.
+`python -m pytest data/sources/re_fused`. Download runs inside `services/research/backtest` on GitHub Actions.
 
 ## Depends on
 requests, pandas, pyarrow.

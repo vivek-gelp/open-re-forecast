@@ -18,5 +18,8 @@ pandas, numpy.
 ## How it fails
 Too little history: falls back to equal weights. A model missing on a day is dropped for that day. Weights are logged per day so a sudden swing can be traced to one model.
 
+## Data freshness
+n/a: combines the model series of the run it is given.
+
 ## Owner and status
 Claude. Active (M2).

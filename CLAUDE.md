@@ -9,15 +9,16 @@ Python 3.12 (data, models, jobs), Supabase Postgres + PostGIS (own database), Fa
 ## Run and test
 ```
 pip install -r requirements.txt
-ruff check . && python scripts/check_readmes.py && python -m pytest -q
-python -m services.jobs.backtest.run --out out   # needs network to zenodo.org and open-meteo.com
+ruff check . && python scripts/check_readmes.py && python scripts/check_imports.py && python -m pytest -q
+python -m services.research.backtest.run --out out   # needs network to zenodo.org and open-meteo.com
 ```
 Data jobs that need hosts this environment blocks run on GitHub Actions (`spike` workflow) and publish to the `spike-results` branch.
 
 ## Folder rules
-- Every data source, layer, feature, service and app is its own folder with a README having: Purpose; Inputs; Outputs; How to run and test; Depends on; How it fails; Data freshness (sources); Owner and status. CI fails otherwise.
+- Every data source, layer, feature, service and app is its own folder with a README having: Purpose; Inputs; Outputs; How to run and test; Depends on; How it fails; Data freshness; Owner and status (all eight everywhere; Data freshness may say n/a). CI fails otherwise.
+- Layout: data/sources, layers, features, services/jobs/JOB (scheduled), services/research/STUDY (one-off studies and spikes), apps (apps/web/api holds the API and MCP functions); docs holds spec, architecture, decisions, contracts and the validation dossier (docs/dossier).
 - Dependencies run one way: data/sources -> layers -> features -> services -> apps.
-- Import a folder only through its `__init__.py`, never its internals.
+- Import a folder only through its `__init__.py`, never its internals. `scripts/check_imports.py` enforces this and the tier order in CI.
 - A feature can be removed by deleting its folder. Tests and sample data live in the folder they test.
 - Every record carries country_code, source_id and as_of. New source or country = new adapter folder.
 

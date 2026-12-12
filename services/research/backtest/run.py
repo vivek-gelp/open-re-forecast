@@ -17,7 +17,7 @@ when Grid-India's report for d-2 is the latest available. So the "realistic"
 runs use actuals up to d-2 (lag 2); "lenient" runs use up to d-1 (lag 1).
 The stop rule is judged on the realistic pair.
 
-    python -m services.jobs.backtest.run --out out
+    python -m services.research.backtest.run --out out
 """
 from __future__ import annotations
 

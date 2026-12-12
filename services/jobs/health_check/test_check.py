@@ -26,6 +26,7 @@ class _R:
 
 
 SCORES = {"generated_at": (NOW - timedelta(hours=5)).isoformat()}
+ZONES = {"run": (NOW - timedelta(hours=12)).isoformat(), "zones": {"DE": {}}}
 
 
 def _post_ok(url, json, headers, timeout):
@@ -38,6 +39,8 @@ def test_check_reports_api_down():
             return _R(200, GOOD)
         if url.endswith("/v1/scores"):
             return _R(200, SCORES)
+        if "zone-forecast" in url:
+            return _R(200, ZONES)
         return _R(503) if "13.4" in url else _R(200, {})
     assert check("https://x", NOW, get, _post_ok) == ["/v1/weather/point (lat=52.5&lon=13.4) HTTP 503"]
 
@@ -48,9 +51,12 @@ def test_check_reports_stale_scores_and_mcp_down():
             return _R(200, GOOD)
         if url.endswith("/v1/scores"):
             return _R(200, {"generated_at": (NOW - timedelta(hours=31)).isoformat()})
+        if "zone-forecast" in url:
+            return _R(200, {"run": (NOW - timedelta(hours=40)).isoformat(), "zones": {}})
         return _R(200, {})
 
     def post(url, json, headers, timeout):
         return _R(404, {})
     p = check("https://x", NOW, get, post)
     assert any("scores are 31.0 h old" in x for x in p) and "/mcp initialize HTTP 404" in p
+    assert any("run 40.0 h old" in x for x in p) and "zone DE missing from the zone forecast" in p

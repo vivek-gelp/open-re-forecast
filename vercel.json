@@ -34,12 +34,26 @@
       "destination": "/api/forecast"
     },
     {
+      "source": "/v1/zone-forecast",
+      "destination": "/api/zone-forecast"
+    },
+    {
       "source": "/v1/scores",
       "destination": "/api/scores"
     },
     {
       "source": "/mcp",
       "destination": "/api/mcp"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron-dispatch",
+      "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/cron-dispatch",
+      "schedule": "0 20 * * *"
     }
   ]
 }

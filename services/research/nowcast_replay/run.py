@@ -10,7 +10,7 @@ the state's clear-sky peak within 1 h, in daylight.
 A ramp at t counts as warned at lead L if the forecast issued at t-L shows a
 change of more than half that size over the same hour, in the same direction.
 
-    python -m services.jobs.nowcast_replay.run --out out
+    python -m services.research.nowcast_replay.run --out out
 """
 from __future__ import annotations
 

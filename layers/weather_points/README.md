@@ -18,5 +18,8 @@ pandas, numpy, pvlib (BSD).
 ## How it fails
 Intervals with near-zero clear-sky radiation (dawn, dusk) get k = 0 to avoid division blow-ups. Missing intervals leave NaN, which the forecast step reports as missing blocks.
 
+## Data freshness
+n/a: pure transforms of whatever weather series it is given.
+
 ## Owner and status
 Claude. Active (M2).

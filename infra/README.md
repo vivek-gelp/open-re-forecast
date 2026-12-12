@@ -18,5 +18,8 @@ Accounts to be confirmed with Vivek.
 ## How it fails
 Secrets missing: jobs fail at start with the variable name.
 
+## Data freshness
+n/a: settings and runbooks.
+
 ## Owner and status
 Claude. Planned (M2).

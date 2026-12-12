@@ -37,5 +37,8 @@ Python 3.10+ standard library only. A fine-grained GitHub token with Contents re
 - Token scope: `main` of the code repo is not branch-protected (rulesets need a paid plan on a private repo), and a push to `main` deploys production. A token with write access to the code repo could therefore change the live site without review. So the token covers only the separate private data repo `open-re-truth-raw` (created 10 Dec 2026 at Vivek's request), whose `main` deploys nothing.
 - The script identifies itself honestly (`open-re-forecast-truth/1.0`), not as a browser. If Grid-India refuses that, the access request (decision 0011) is the route, not a disguised client.
 
+## Data freshness
+Daily on Vivek's PC once set up; Grid-India publishes the PSP report the morning after the day.
+
 ## Owner and status
 Claude (code), Vivek (runs it). New, M4. The parser that turns the raw files into a state-day table waits for the first real uploaded file, so it can be tested on real samples.

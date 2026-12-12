@@ -35,5 +35,8 @@ data/sources/cea_re, features/accuracy, pandas.
 - Re-running is safe: a re-fetched day replaces the stored rows for that day and source, never adds to them. Two-row territories (IN-DH) are summed within one parse only.
 - Raw CEA files live on the private `live-data` branch. They must move to the private data repo before this repo goes public (docs/release.md).
 
+## Data freshness
+Daily 06:30 and 12:30 UTC; CEA posts each day's report the next day, sometimes later.
+
 ## Owner and status
 Claude. New (M4). Published on the geographic basis (decision 0013).

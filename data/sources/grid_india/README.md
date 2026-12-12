@@ -22,4 +22,4 @@ Format changes are the main risk: ingest validates row counts and checks extract
 Daily, previous day, published next morning. No open licence stated: publish derived numbers with attribution only.
 
 ## Owner and status
-Claude. M4: fetch in place (grid_india_pc); parser next.
+Planned, no code yet. Claude. M4: fetch in place (grid_india_pc); parser next.
