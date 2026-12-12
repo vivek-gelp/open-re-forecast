@@ -10,7 +10,7 @@ import pandas as pd
 from .model import HOURS, MODEL_VERSION, hourly_features, predict, sample_cells
 
 MODELS_DIR = Path(__file__).resolve().parent / "models"
-STEPS = list(range(21, 49, 3))
+STEPS = {"ifs": list(range(21, 49, 3)), "aifs": list(range(18, 49, 6))}  # same as data/sources/ecmwf_archive
 
 
 class NotA00ZRun(ValueError):
@@ -27,21 +27,38 @@ def _grid_steps(grid: dict) -> tuple[pd.Timestamp, np.ndarray]:
     return run, steps
 
 
-def zone_forecast(model: dict, grid: dict) -> dict:
-    """One zone: hourly MW per tech for the hours the 00Z run covers (steps 21-48) and the next local day."""
+def _model_cf(m: dict, grid: dict, steps_wanted: list[int], tech: str) -> tuple[pd.DatetimeIndex, np.ndarray]:
     run, steps = _grid_steps(grid)
-    if run.hour != 0:
-        raise NotA00ZRun(f"zone models are trained on the 00Z run; got {run:%H}Z")
-    k = [int(np.where(steps == s)[0][0]) for s in STEPS]
-    techs, times = {}, None
-    for tech, m in model["techs"].items():
-        i, j = sample_cells(grid["lat"], grid["lon"], m["cell_lat"], m["cell_lon"])
-        ws = grid["ws100"][k][:, i, j].astype("float64")
-        gh = grid["ghi_wm2"][k][:, i, j].astype("float64")
-        times, wind, solar = hourly_features(run, np.array(STEPS), ws, gh, np.array(m["cell_lat"]), np.array(m["cell_lon"]))
-        X = wind if tech.startswith("wind") else solar
-        techs[tech] = np.round(predict(X, m["weights"]) * m["installed_mw"], 0)
-    local_day = (run.tz_convert(model["tz"]).normalize() + pd.Timedelta(days=1))
+    k = [int(np.where(steps == s)[0][0]) for s in steps_wanted]
+    i, j = sample_cells(grid["lat"], grid["lon"], m["cell_lat"], m["cell_lon"])
+    ws = grid["ws100"][k][:, i, j].astype("float64")
+    gh = grid["ghi_wm2"][k][:, i, j].astype("float64")
+    times, wind, solar = hourly_features(run, np.array(steps_wanted), ws, gh, np.array(m["cell_lat"]), np.array(m["cell_lon"]))
+    return times, predict(wind if tech.startswith("wind") else solar, m["weights"])
+
+
+def zone_forecast(model: dict, grids: dict) -> dict:
+    """One zone: hourly MW per tech, the mean of the capacity factors of every weather model with a grid and weights."""
+    runs = {name: _grid_steps(g)[0] for name, g in grids.items()}
+    if any(r.hour != 0 for r in runs.values()):
+        raise NotA00ZRun(f"zone models are trained on the 00Z run; got {', '.join(f'{k} {r:%H}Z' for k, r in runs.items())}")
+    run = max(runs.values())
+    used = [name for name in grids if name in model["models"] and runs[name] == run]
+    techs, cap, times, models_used = {}, {}, None, {}
+    for tech in sorted({t for name in used for t in model["models"][name]["techs"]}):
+        cfs = []
+        for name in used:
+            m = model["models"][name]["techs"].get(tech)
+            if m is None:
+                continue
+            times, cf = _model_cf(m, grids[name], STEPS[name], tech)
+            cfs.append(cf)
+            cap[tech] = {"mw": m["installed_mw"], "as_of": m["installed_as_of"]}
+            models_used.setdefault(tech, []).append(name)
+        techs[tech] = np.round(np.mean(cfs, axis=0) * cap[tech]["mw"], 0)
+    if not techs:
+        raise ValueError("no weather model with weights for this zone")
+    local_day = run.tz_convert(model["tz"]).normalize() + pd.Timedelta(days=1)
     series = {"time": [t.isoformat() for t in times]}
     for tech, v in techs.items():
         series[f"{tech}_mw"] = [float(x) for x in v]
@@ -50,36 +67,39 @@ def zone_forecast(model: dict, grid: dict) -> dict:
         series["wind_total_mw"] = [float(x) for x in sum(techs[t] for t in wind)]
     series["wind_solar_total_mw"] = [float(x) for x in sum(techs.values())]
     in_day = [t.tz_convert(model["tz"]).date() == local_day.date() for t in times]
+    any_model = model["models"][used[0]]["techs"]
     return {
         "name": model["name"], "tz": model["tz"], "note": model.get("note", ""), "delivery_day": str(local_day.date()),
-        "delivery_day_hours": int(sum(in_day)),
-        "installed_mw": {t: {"mw": m["installed_mw"], "as_of": m["installed_as_of"]} for t, m in model["techs"].items()},
-        "backtest": {t: m.get("backtest", {}) for t, m in model["techs"].items()},
-        "trained": {t: {"from": m["trained_from"], "to": m["trained_to"], "hours": m["n_hours"]} for t, m in model["techs"].items()},
-        "hourly": series,
-        "in_delivery_day": in_day,
+        "delivery_day_hours": int(sum(in_day)), "models_used": models_used, "installed_mw": cap,
+        "backtest": model.get("backtest", {}),
+        "trained": {t: {"from": m["trained_from"], "to": m["trained_to"], "hours": m["n_hours"]} for t, m in any_model.items()},
+        "hourly": series, "in_delivery_day": in_day,
     }
 
 
-def forecast_all(grid: dict, issued: pd.Timestamp, models: dict | None = None) -> dict:
+def forecast_all(grids: dict, issued: pd.Timestamp, models: dict | None = None) -> dict:
+    """grids: {"ifs": grid, "aifs": grid} (live-format Europe grids of the same 00Z run; either may be missing)."""
     models = load_models() if models is None else models
-    run, _ = _grid_steps(grid)
+    if not grids:
+        raise ValueError("no Europe grid")
+    run = max(_grid_steps(g)[0] for g in grids.values())
     zones, failed = {}, {}
     for code, m in models.items():
         try:
-            zones[code] = zone_forecast(m, grid)
+            zones[code] = zone_forecast(m, grids)
         except NotA00ZRun:
             raise
         except Exception as exc:  # noqa: BLE001 - one zone never stops the others
             failed[code] = repr(exc)[:300]
     return {
         "contract": "zone-forecast/v1", "model_version": MODEL_VERSION, "issue_time": pd.Timestamp(issued).isoformat(),
-        "run": run.isoformat(), "hours_after_run": [HOURS.start, HOURS.stop],
-        "source": "ECMWF IFS open data 0.25 deg, 00Z run", "licence": "CC BY 4.0",
+        "run": run.isoformat(), "hours_after_run": [HOURS.start, HOURS.stop], "models": sorted(grids),
+        "source": "ECMWF IFS and AIFS open data 0.25 deg, 00Z run", "licence": "CC BY 4.0",
         "attribution": "Weather: ECMWF open data (CC BY 4.0). Training and scoring actuals, installed capacity: "
                        "Energy-Charts (Fraunhofer ISE), data CC BY 4.0.",
-        "method": "Per zone and technology, non-negative weights on 0.5 deg weather cells (turbine curve on 100 m wind; "
-                  "clear-sky-shaped GHI) fitted on past ECMWF 00Z forecasts against Energy-Charts actuals as capacity "
-                  "factors, times the latest installed capacity. Hours are UTC starts; MW is the hour's mean.",
+        "method": "Per zone, technology and weather model (ECMWF IFS, AIFS), non-negative weights on 0.5 deg weather cells "
+                  "(turbine curve on 100 m wind; clear-sky-shaped GHI) fitted on past 00Z forecasts against Energy-Charts "
+                  "actuals as capacity factors; the models' capacity factors are averaged and multiplied by the latest "
+                  "installed capacity. Hours are UTC starts; MW is the hour's mean.",
         "zones": zones, "zones_failed": failed,
     }

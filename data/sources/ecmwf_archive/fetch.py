@@ -22,9 +22,11 @@ from data.sources._grib import crop, open_fields
 
 BUCKET = "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com"
 MODEL_PATH = {"ifs": "ifs", "aifs": "aifs-single"}
-# Steps 21..48 h of the 00Z run cover the next local (CET/CEST) day, which is what is
-# forecast before the noon day-ahead gate; step 21 is only used to de-accumulate ssrd.
-STEPS = list(range(21, 49, 3))
+# Steps up to 48 h of the 00Z run cover the next local (CET/CEST) day, which is what is
+# forecast before the noon day-ahead gate; the first step is only used to de-accumulate ssrd.
+# IFS open data is 3-hourly, AIFS 6-hourly (AIFS is on the bucket from about March 2025).
+MODEL_STEPS = {"ifs": list(range(21, 49, 3)), "aifs": list(range(18, 49, 6))}
+STEPS = MODEL_STEPS["ifs"]
 PARAMS = ("100u", "100v", "ssrd")
 ARCHIVE_BOX = (41.0, 61.0, -5.0, 25.0)  # lat_min, lat_max, lon_min, lon_max: every zone in layers/zones
 STRIDE = 2  # 0.25 deg grid sampled every second cell -> 0.5 deg
@@ -87,5 +89,5 @@ def parse_day(step_bytes: dict[int, bytes], box=ARCHIVE_BOX, stride: int = STRID
 
 
 def fetch_day(day: str, model: str = "ifs") -> dict:
-    """One 00Z run, steps STEPS, cropped and parsed. Raises MissingRun if the bucket lacks it."""
-    return parse_day({s: fetch_step(day, s, model) for s in STEPS})
+    """One 00Z run, steps MODEL_STEPS[model], cropped and parsed. Raises MissingRun if the bucket lacks it."""
+    return parse_day({s: fetch_step(day, s, model) for s in MODEL_STEPS[model]})

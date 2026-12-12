@@ -4,10 +4,10 @@ import pandas as pd
 from features.zone_wind_solar import cos_zenith, fit, forecast_all, hourly_features, power_curve, predict, sample_cells, select_cells
 
 
-def synthetic_grid(run="2026-12-13T00:00Z", ws=9.0, ghi=200.0):
-    """A live-format grid (layers/weather_grid npz contents) over part of Germany, steps 0..78 every 3 h."""
+def synthetic_grid(run="2026-12-13T00:00Z", ws=9.0, ghi=200.0, every=3):
+    """A live-format grid (layers/weather_grid npz contents) over part of Germany, steps 0..78 (IFS 3-hourly, AIFS 6)."""
     run = pd.Timestamp(run)
-    steps = np.arange(0, 79, 3)
+    steps = np.arange(0, 79, every)
     lat = np.arange(55.0, 46.9, -0.25)
     lon = np.arange(5.5, 15.6, 0.25)
     shape = (len(steps), len(lat), len(lon))
@@ -17,12 +17,13 @@ def synthetic_grid(run="2026-12-13T00:00Z", ws=9.0, ghi=200.0):
             "ghi_wm2": np.full(shape, ghi, "float16"), "t2m_c": np.zeros(shape, "float16"), "run": np.array(run.timestamp())}
 
 
-def synthetic_model(installed=60000.0):
+def synthetic_model(installed=60000.0, aifs_wind=0.2):
     cells = {"cell_lat": [52.0, 52.5, 53.0], "cell_lon": [10.0, 10.5, 9.0]}
     tech = lambda w: {**cells, "weights": w, "installed_mw": installed, "installed_as_of": "2026-11-01",  # noqa: E731
                       "trained_from": "2025-01-01", "trained_to": "2026-12-01", "n_hours": 100, "backtest": {}}
-    return {"DE": {"zone": "DE", "name": "Germany", "tz": "Europe/Berlin", "note": "",
-                   "techs": {"wind_onshore": tech([0.2, 0.2, 0.2]), "solar": tech([0.3, 0.3, 0.3])}}}
+    return {"DE": {"zone": "DE", "name": "Germany", "tz": "Europe/Berlin", "note": "", "backtest": {},
+                   "models": {"ifs": {"techs": {"wind_onshore": tech([0.2, 0.2, 0.2]), "solar": tech([0.3, 0.3, 0.3])}},
+                              "aifs": {"techs": {"wind_onshore": tech([aifs_wind] * 3)}}}}}
 
 
 def test_power_curve_shape():
@@ -65,7 +66,7 @@ def test_cells_selection_and_sampling():
 
 
 def test_live_forecast_from_grid():
-    doc = forecast_all(synthetic_grid(), pd.Timestamp("2026-12-13T08:05Z"), synthetic_model())
+    doc = forecast_all({"ifs": synthetic_grid()}, pd.Timestamp("2026-12-13T08:05Z"), synthetic_model())
     de = doc["zones"]["DE"]
     assert doc["contract"] == "zone-forecast/v1" and doc["run"].startswith("2026-12-13T00:00")
     assert de["delivery_day"] == "2026-12-14" and de["delivery_day_hours"] == 24
@@ -83,4 +84,13 @@ def test_12z_run_is_refused():
     from features.zone_wind_solar import NotA00ZRun
 
     with pytest.raises(NotA00ZRun):
-        forecast_all(synthetic_grid("2026-12-13T12:00Z"), pd.Timestamp("2026-12-13T20:05Z"), synthetic_model())
+        forecast_all({"ifs": synthetic_grid("2026-12-13T12:00Z")}, pd.Timestamp("2026-12-13T20:05Z"), synthetic_model())
+
+
+def test_models_are_blended():
+    grids = {"ifs": synthetic_grid(), "aifs": synthetic_grid(every=6)}
+    doc = forecast_all(grids, pd.Timestamp("2026-12-13T08:05Z"), synthetic_model(aifs_wind=0.1))
+    de = doc["zones"]["DE"]
+    cf = float(power_curve(np.array([9.0]))[0])
+    assert de["models_used"] == {"solar": ["ifs"], "wind_onshore": ["ifs", "aifs"]}
+    assert abs(de["hourly"]["wind_onshore_mw"][5] - round((0.6 * cf + 0.3 * cf) / 2 * 60000)) <= 1

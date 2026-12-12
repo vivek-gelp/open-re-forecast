@@ -1,6 +1,6 @@
 # zone-forecast/v1 (served to power-paper-trade and anyone else)
 
-Hourly wind (onshore, offshore) and solar generation forecasts, in MW, for European zones for the next local day: the delivery day of the day-ahead auction that closes at 12:00 CET. Issued once a day from the ECMWF IFS 00Z run, normally by about 08:15 UTC.
+Hourly wind (onshore, offshore) and solar generation forecasts, in MW, for European zones for the next local day: the delivery day of the day-ahead auction that closes at 12:00 CET. Issued once a day from the ECMWF IFS and AIFS 00Z runs (blended), normally by about 08:15 UTC.
 
 `GET https://open-re-forecast.vercel.app/v1/zone-forecast[?zone=DE,FR][&all_hours=1]` (also `/v1/forecast?zone=...`; MCP tool `get_zone_forecast`). Open, no token, cached 5 minutes.
 
@@ -18,6 +18,7 @@ Zones: DE (Germany, the German part of DE-LU; `DE-LU` is accepted), FR, NL, BE, 
       "name": "Germany", "tz": "Europe/Berlin", "note": "...",
       "delivery_day": "2026-12-14",               // local date
       "delivery_day_hours": 24,                   // 23 or 25 on clock-change days
+      "models_used": {"wind_onshore": ["ifs", "aifs"], ...},
       "installed_mw": {"wind_onshore": {"mw": 64000, "as_of": "2026-11-01"}, ...},
       "backtest": {"wind_onshore": {"ours": {"mae_mw", "nmae_pct_of_capacity", "bias_mw", "rmse_mw"}, "persistence": {...},
                                     "tso": {...}, "skill_vs_persistence_pct", "skill_vs_tso_pct"}, ...},

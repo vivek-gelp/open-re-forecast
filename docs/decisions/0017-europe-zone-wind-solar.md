@@ -8,11 +8,11 @@ Date: 12-13 Dec 2026. Status: built by the forecast thread under Vivek's standin
 - GitHub ran our 08:40 UTC cron at 10:44 UTC on 12 Dec, and the paper-trading repo saw no scheduled runs at all that day.
 
 ## Decision
-1. **Model.** For each zone and technology (wind onshore, wind offshore, solar), non-negative weights on 0.5 deg weather cells:
+1. **Model.** For each zone, technology (wind onshore, wind offshore, solar) and weather model (ECMWF IFS, ECMWF AIFS), non-negative weights on 0.5 deg weather cells:
    - wind: a generic turbine curve on 100 m wind;
    - solar: clear-sky-shaped GHI.
-   The weights are fitted as capacity factors against actuals, then multiplied by the latest installed capacity. It is simple, fast and explainable, and needs no plant list.
-2. **Training data.** ECMWF's own past open-data runs from the AWS Open Data bucket (CC BY 4.0), steps 21-48 of the 00Z run. These are the forecasts as they were issued, so the backtest has no hindsight weather. Only the needed fields are read, by byte range.
+   The weights are fitted as capacity factors against actuals. The two models' capacity factors are averaged (the blend) and multiplied by the latest installed capacity. It is simple, fast and explainable, and needs no plant list.
+2. **Training data.** ECMWF's own past open-data runs from the AWS Open Data bucket (CC BY 4.0), steps 21-48 (IFS, 3-hourly) and 18-48 (AIFS, 6-hourly, on the bucket from about March 2025) of the 00Z run. These are the forecasts as they were issued, so the backtest has no hindsight weather. Only the needed fields are read, by byte range.
    - This replaces any thought of using Open-Meteo, which stays out of the live and paid product (decision 0002).
    - The same archive can refit India's fixed factors (decision 0009).
 3. **Honest backtest.** Walk-forward by month, with installed capacity lagged a month. Results are scored on the next local day against:
@@ -31,7 +31,7 @@ Date: 12-13 Dec 2026. Status: built by the forecast thread under Vivek's standin
 See the PR and `report.md` on `spike-results` for the run that produced the models in `features/zone_wind_solar/models/`.
 
 ## Not yet
-- AIFS and GFS for the zones: only IFS is trained, because AIFS needs its own archive run.
+- GFS for the zones: its archive is on a different bucket (NOAA), so it is not in the blend yet.
 - Bidding zones inside countries (DK1/DK2, IT-North, SE4, NO2), which need their own actuals.
 - Probability bands.
 - Serving the honest past forecasts by API.

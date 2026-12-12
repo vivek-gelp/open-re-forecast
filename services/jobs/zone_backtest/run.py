@@ -37,12 +37,12 @@ MIN_TRAIN_MONTHS = 3
 
 
 # ---------- 1. archive ----------
-def _one_day(day: str, archive: str) -> tuple[str, str]:
+def _one_day(day: str, archive: str, model: str = "ifs") -> tuple[str, str]:
     path = Path(archive) / f"{day}.npz"
     if path.exists():
         return day, "cached"
     try:
-        d = ecmwf_archive.fetch_day(day)
+        d = ecmwf_archive.fetch_day(day, model)
     except ecmwf_archive.MissingRun as exc:
         return day, f"missing: {exc}"
     except Exception as exc:  # noqa: BLE001
@@ -54,16 +54,16 @@ def _one_day(day: str, archive: str) -> tuple[str, str]:
     return day, "fetched"
 
 
-def build_archive(days: list[str], archive: Path, workers: int) -> dict:
+def build_archive(days: list[str], archive: Path, workers: int, model: str = "ifs") -> dict:
     archive.mkdir(parents=True, exist_ok=True)
     status = {}
     with ProcessPoolExecutor(workers) as ex:
-        futs = [ex.submit(_one_day, d, str(archive)) for d in days]
+        futs = [ex.submit(_one_day, d, str(archive), model) for d in days]
         for n, f in enumerate(as_completed(futs), 1):
             day, st = f.result()
             status[day] = st
             if n % 50 == 0:
-                print(f"archive {n}/{len(days)}", flush=True)
+                print(f"archive {model} {n}/{len(days)}", flush=True)
     return status
 
 
@@ -95,15 +95,22 @@ def zone_features(arc: dict, box) -> dict:
     return {"cell_lat": cl, "cell_lon": cn, "rows": rows}
 
 
-def _target_day_mask(run: pd.Timestamp, times: pd.DatetimeIndex, tz: str) -> np.ndarray:
-    """Hours of the next local day after the run day (the day-ahead auction day)."""
-    local = times.tz_convert(tz)
-    target = (run.tz_convert(tz).normalize() + pd.Timedelta(days=1)).date()
-    return np.array([x.date() == target for x in local])
-
-
 # ---------- 3. backtest ----------
-def run_zone(z, arc: dict, start: str, end: str, raw: Path, out: Path) -> dict:
+def _walk_forward(X: np.ndarray, y_cf: np.ndarray, runs: list) -> tuple[np.ndarray, np.ndarray]:
+    """Each month predicted by a fit on earlier months only; plus the final fit on everything."""
+    months = pd.DatetimeIndex(runs).tz_convert(None).to_period("M")
+    preds = np.full(len(y_cf), np.nan)
+    for m in sorted(set(months))[MIN_TRAIN_MONTHS:]:
+        tr, te = months < m, months == m
+        try:
+            w = fit(X[tr], y_cf[tr])
+        except ValueError:
+            continue
+        preds[te] = predict(X[te], w)
+    return preds, fit(X, y_cf)
+
+
+def run_zone(z, arcs: dict, start: str, end: str, raw: Path, out: Path) -> dict:
     act = energy_charts.fetch_actuals(z.ec_country, start, end, raw / z.code)
     inst = energy_charts.fetch_installed(z.ec_country, raw / z.code)
     tso = {}
@@ -113,43 +120,67 @@ def run_zone(z, arc: dict, start: str, end: str, raw: Path, out: Path) -> dict:
         except Exception as exc:  # noqa: BLE001
             print(f"{z.code} TSO {tech} unavailable: {exc!r}")
             tso[tech] = pd.Series(dtype="float64")
-    feats = zone_features(arc, z.box)
+    feats = {m: zone_features(a, z.box) for m, a in arcs.items()}
     techs = [t for t in TECHS if t in act.columns and act[t].notna().sum() > 24 * 60 and act[t].max() > 10]
-    result = {"zone": z.code, "name": z.name, "techs": techs, "cells": len(feats["cell_lat"]), "metrics": {}}
-    models = {}
+    result = {"zone": z.code, "name": z.name, "techs": techs, "models": list(arcs), "metrics": {}}
+    models: dict = {m: {"techs": {}} for m in arcs}
     for tech in techs:
-        X_all, y_cf, times_all, runs_all, inst_lag = _stack(feats, act[tech], inst.get(tech), z.tz, tech)
-        if X_all is None:
-            continue
-        months = pd.DatetimeIndex(runs_all).tz_convert(None).to_period("M")
-        preds = np.full(len(y_cf), np.nan)
-        for m in sorted(set(months))[MIN_TRAIN_MONTHS:]:
-            tr, te = months < m, months == m
-            try:
-                w = fit(X_all[tr], y_cf[tr])
-            except ValueError:
+        per_model = []
+        for m, f in feats.items():
+            X, y_cf, times, runs, inst_lag = _stack(f, act[tech], inst.get(tech), z.tz, tech)
+            if X is None:
                 continue
-            preds[te] = predict(X_all[te], w)
-        w_all = fit(X_all, y_cf)
-        mw_hat = preds * inst_lag
-        frame = pd.DataFrame({"run": runs_all, "time": times_all, "actual_mw": act[tech].reindex(pd.DatetimeIndex(times_all)).values,
-                              "forecast_mw": mw_hat, "installed_mw": inst_lag})
-        frame["persistence_mw"] = act[tech].reindex(pd.DatetimeIndex(times_all) - pd.Timedelta(hours=48)).values
-        frame["tso_mw"] = tso[tech].reindex(pd.DatetimeIndex(times_all)).values if len(tso[tech]) else np.nan
-        frame = frame[_eval_mask(frame)]
+            preds, w_all = _walk_forward(X, y_cf, runs)
+            per_model.append(pd.DataFrame({"run": runs, "time": times, f"cf_{m}": preds, "installed_mw": inst_lag}))
+            cap_now, cap_as_of = _capacity_now(inst, tech, act)
+            models[m]["techs"][tech] = ZoneModel(z.code, tech, list(f["cell_lat"]), list(f["cell_lon"]), list(map(float, w_all)),
+                                                 cap_now, cap_as_of, start, end, int(np.isfinite(y_cf).sum())).to_json()
+        if not per_model:
+            continue
+        frame = per_model[0]
+        for other in per_model[1:]:
+            frame = frame.merge(other.drop(columns="installed_mw"), on=["run", "time"], how="outer")
+        frame = frame.sort_values(["run", "time"]).reset_index(drop=True)
+        frame["installed_mw"] = _installed_hourly(inst.get(tech), pd.DatetimeIndex(frame["time"]), float(np.nanmax(act[tech])), 1)
+        t = pd.DatetimeIndex(frame["time"])
+        for m in feats:
+            if f"cf_{m}" in frame:
+                frame[f"forecast_{m}_mw"] = frame[f"cf_{m}"] * frame["installed_mw"]
+        cf_cols = [c for c in frame if c.startswith("cf_")]
+        frame["forecast_mw"] = frame[cf_cols].mean(axis=1, skipna=True) * frame["installed_mw"]
+        frame["actual_mw"] = act[tech].reindex(t).values
+        frame["persistence_mw"] = act[tech].reindex(t - pd.Timedelta(hours=48)).values
+        frame["tso_mw"] = tso[tech].reindex(t).values if len(tso[tech]) else np.nan
+        frame = frame[_eval_mask(frame) & _next_local_day(frame, z.tz)].drop(columns=cf_cols)
         (out / "backtest").mkdir(parents=True, exist_ok=True)
         frame.to_parquet(out / "backtest" / f"{z.code}_{tech}.parquet", index=False)
         result["metrics"][tech] = _metrics(frame)
-        cap_now = float(inst[tech].dropna().iloc[-1]) if tech in inst and inst[tech].notna().any() else float(np.nanmax(act[tech]))
-        models[tech] = ZoneModel(z.code, tech, list(feats["cell_lat"]), list(feats["cell_lon"]), list(map(float, w_all)),
-                                 cap_now, str(inst[tech].dropna().index[-1].date()) if tech in inst and inst[tech].notna().any()
-                                 else "max of actuals", start, end, int(np.isfinite(y_cf).sum()),
-                                 backtest=result["metrics"][tech]).to_json()
+        for m in feats:
+            col = f"forecast_{m}_mw"
+            if col in frame and tech in models[m]["techs"]:
+                mm = _metrics(frame.assign(forecast_mw=frame[col])[frame[col].notna()])
+                result["metrics"][tech][f"ours_{m}"] = mm.get("ours", {})
+                models[m]["techs"][tech]["backtest"] = mm
     _totals(result, out, z.code, techs)
     (out / "models").mkdir(parents=True, exist_ok=True)
-    (out / "models" / f"{z.code}.json").write_text(json.dumps({"zone": z.code, "name": z.name, "tz": z.tz, "note": z.note,
-                                                              "techs": models}, indent=1))
+    (out / "models" / f"{z.code}.json").write_text(json.dumps({
+        "zone": z.code, "name": z.name, "tz": z.tz, "note": z.note, "blend": "mean of model capacity factors",
+        "backtest": result["metrics"], "models": {m: v for m, v in models.items() if v["techs"]}}, indent=1))
     return result
+
+
+def _capacity_now(inst: pd.DataFrame, tech: str, act: pd.DataFrame) -> tuple[float, str]:
+    if tech in inst and inst[tech].notna().any():
+        s = inst[tech].dropna()
+        return float(s.iloc[-1]), str(s.index[-1].date())
+    return float(np.nanmax(act[tech])), "max of actuals"
+
+
+def _next_local_day(frame: pd.DataFrame, tz: str) -> np.ndarray:
+    """Score only the hours of the next local day after the run day (the day-ahead auction day)."""
+    run = pd.DatetimeIndex(frame["run"]).tz_convert(tz)
+    t = pd.DatetimeIndex(frame["time"]).tz_convert(tz)
+    return np.asarray((t.normalize() - run.normalize()) == pd.Timedelta(days=1))
 
 
 def _installed_hourly(inst: pd.Series | None, times: pd.DatetimeIndex, fallback: float, lag_months: int) -> np.ndarray:
@@ -157,7 +188,7 @@ def _installed_hourly(inst: pd.Series | None, times: pd.DatetimeIndex, fallback:
         return np.full(len(times), fallback)
     s = inst.dropna()
     s.index = s.index + pd.DateOffset(months=lag_months)
-    return s.reindex(s.index.union(times)).ffill().bfill().reindex(times).values
+    return s.reindex(s.index.union(times.unique())).ffill().bfill().reindex(times).values
 
 
 def _stack(feats, actual: pd.Series, inst: pd.Series | None, tz: str, tech: str):
@@ -241,11 +272,13 @@ def write_samples(raw: Path, out: Path) -> None:
 
 
 def report(summary: dict) -> str:
-    lines = ["# Zone wind and solar backtest", "", f"Model {summary['model_version']}, ECMWF IFS 00Z open data, "
-             f"{summary['start']} to {summary['end']} ({summary['days_used']} runs). Walk-forward by month, scored on the "
-             "next local day. nMAE is mean absolute error as % of installed capacity; skill is the MAE cut vs the baseline.", "",
-             "| Zone | Series | Hours | ours nMAE % | persistence nMAE % | TSO nMAE % | skill vs persistence % | skill vs TSO % |",
-             "|---|---|---|---|---|---|---|---|"]
+    lines = ["# Zone wind and solar backtest", "", f"Model {summary['model_version']}, ECMWF IFS and AIFS 00Z open data, "
+             f"{summary['start']} to {summary['end']} (runs per model: {summary['days_used']}). Walk-forward by month, scored "
+             "on the next local day. 'ours' is the blend (mean of the models' capacity factors). nMAE is mean absolute error "
+             "as % of installed capacity; skill is the MAE cut vs the baseline.", "",
+             "| Zone | Series | Hours | ours nMAE % | IFS alone | AIFS alone | persistence nMAE % | TSO nMAE % | skill vs persistence % "
+             "| skill vs TSO % |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
     for code, r in summary["zones"].items():
         if "error" in r:
             lines.append(f"| {code} | failed: {r['error'][:80]} | | | | | | |")
@@ -253,8 +286,9 @@ def report(summary: dict) -> str:
         for series, m in r["metrics"].items():
             if not m:
                 continue
-            g = {k: m.get(k, {}).get("nmae_pct_of_capacity", "") for k in ("ours", "persistence", "tso")}
-            lines.append(f"| {code} | {series} | {m['hours']} | {g['ours']} | {g['persistence']} | {g['tso']} | "
+            g = {k: m.get(k, {}).get("nmae_pct_of_capacity", "") for k in ("ours", "ours_ifs", "ours_aifs", "persistence", "tso")}
+            lines.append(f"| {code} | {series} | {m['hours']} | {g['ours']} | {g['ours_ifs']} | {g['ours_aifs']} | {g['persistence']} | "
+                         f"{g['tso']} | "
                          f"{m.get('skill_vs_persistence_pct', '')} | {m.get('skill_vs_tso_pct', '')} |")
     return "\n".join(lines) + "\n"
 
@@ -265,22 +299,29 @@ def main(argv=None) -> int:
     ap.add_argument("--start", default=os.environ.get("ZB_START", "2025-01-01"))
     ap.add_argument("--end", default=os.environ.get("ZB_END") or str((datetime.now(UTC) - pd.Timedelta(days=3)).date()))
     ap.add_argument("--zones", default=os.environ.get("ZB_ZONES", ",".join(ZONES)))
-    ap.add_argument("--archive", default=os.environ.get("ZB_ARCHIVE", "archive/ifs"))
+    ap.add_argument("--archive", default=os.environ.get("ZB_ARCHIVE", "archive"), help="one subfolder per model")
+    ap.add_argument("--models", default=os.environ.get("ZB_MODELS", "ifs,aifs"))
     ap.add_argument("--raw", default=os.environ.get("ZB_RAW", "archive/raw"))
     ap.add_argument("--workers", type=int, default=int(os.environ.get("ZB_WORKERS", "6")))
     a = ap.parse_args(argv)
     out, archive, raw = Path(a.out), Path(a.archive), Path(a.raw)
     out.mkdir(parents=True, exist_ok=True)
     days = [str(d.date()) for d in pd.date_range(a.start, a.end, freq="D")]
-    status = build_archive(days, archive, a.workers)
-    bad = {d: s for d, s in status.items() if not s.startswith(("cached", "fetched"))}
-    print(f"archive: {len(days) - len(bad)} of {len(days)} runs; {len(bad)} missing/failed", flush=True)
-    arc = load_archive(days, archive)
-    summary = {"model_version": "zone-ws-1.0", "start": a.start, "end": a.end, "days_used": len(arc["days"]),
-               "archive_missing": bad, "generated_at": datetime.now(UTC).isoformat(), "zones": {}}
+    arcs, bad = {}, {}
+    for model in a.models.split(","):
+        status = build_archive(days, archive / model, a.workers, model)
+        bad[model] = {d: s for d, s in status.items() if not s.startswith(("cached", "fetched"))}
+        print(f"archive {model}: {len(days) - len(bad[model])} of {len(days)} runs; {len(bad[model])} missing/failed", flush=True)
+        arc = load_archive(days, archive / model)
+        if arc["days"]:
+            arcs[model] = arc
+    summary = {"model_version": "zone-ws-1.0", "start": a.start, "end": a.end,
+               "days_used": {m: len(v["days"]) for m, v in arcs.items()},
+               "archive_missing": {m: len(v) for m, v in bad.items()}, "archive_missing_days": bad,
+               "generated_at": datetime.now(UTC).isoformat(), "zones": {}}
     for code in a.zones.split(","):
         try:
-            summary["zones"][code] = run_zone(ZONES[code], arc, a.start, a.end, raw, out)
+            summary["zones"][code] = run_zone(ZONES[code], arcs, a.start, a.end, raw, out)
             print(f"{code}: {json.dumps(summary['zones'][code]['metrics'])[:600]}", flush=True)
         except Exception as exc:  # noqa: BLE001 - one zone failing never stops the others
             traceback.print_exc()
