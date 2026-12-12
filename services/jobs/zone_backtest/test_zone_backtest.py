@@ -22,7 +22,7 @@ def test_metrics_and_report():
     assert m["skill_vs_persistence_pct"] == 75.0 and m["skill_vs_tso_pct"] == 50.0
     text = report({"model_version": "zone-ws-1.0", "start": "a", "end": "b", "days_used": 2,
                    "zones": {"DE": {"metrics": {"wind_onshore": m}}, "XX": {"error": "boom"}}})
-    assert "| DE | wind_onshore | 48 | 1.0 |  |  | 4.0 | 2.0 | 75.0 | 50.0 |" in text and "| XX | failed: boom" in text
+    assert "| DE | wind_onshore | 48 | 1.0 |  |  |  | 4.0 | 2.0 | 75.0 | 50.0 |" in text and "| XX | failed: boom" in text
 
 
 def _synthetic_arc(days, steps, seed):

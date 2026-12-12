@@ -1,6 +1,6 @@
 # zone-forecast/v1 (served to power-paper-trade and anyone else)
 
-Hourly wind (onshore, offshore) and solar generation forecasts, in MW, for European zones for the next local day: the delivery day of the day-ahead auction that closes at 12:00 CET. Issued once a day from the ECMWF IFS and AIFS 00Z runs (blended), normally by about 08:15 UTC.
+Hourly wind (onshore, offshore) and solar generation forecasts, in MW, for European zones for the next local day: the delivery day of the day-ahead auction that closes at 12:00 CET. Issued once a day from the 00Z runs of ECMWF IFS, ECMWF AIFS and NOAA GFS (blended), normally by about 08:15 UTC. `models` lists the weather models used that day and `models_left_out` any whose newest run was not that 00Z run.
 
 `GET https://open-re-forecast.vercel.app/v1/zone-forecast[?zone=DE,FR][&all_hours=1]` (also `/v1/forecast?zone=...`; MCP tool `get_zone_forecast`). Open, no token, cached 5 minutes.
 
@@ -38,6 +38,6 @@ Zones: DE (Germany, the German part of DE-LU; `DE-LU` is accepted), FR, NL, BE, 
 - After a 12Z run no new zone forecast is made; the morning's stays until the next 00Z run.
 - Honest past forecasts for backtests (walk-forward, each month forecast by a model fitted only on earlier months): `out/backtest/<zone>_<tech>.parquet` from the training job on the `spike-results` branch; to be served at `/v1/zone-forecast/history` once the format settles.
 
-Licence: our forecasts are CC BY 4.0. Inputs: ECMWF open data (CC BY 4.0) for weather; Energy-Charts (Fraunhofer ISE, CC BY 4.0) for the actuals and capacity the models are trained on. Commercial and trading use is allowed with attribution. No Open-Meteo data is used anywhere in this chain.
+Licence: our forecasts are CC BY 4.0. Inputs: ECMWF open data (CC BY 4.0) and NOAA GFS (US public domain) for weather; Energy-Charts (Fraunhofer ISE, CC BY 4.0) for the actuals and capacity the models are trained on. Commercial and trading use is allowed with attribution. No Open-Meteo data is used anywhere in this chain.
 
 Status: v1, 13 Dec 2026 (decision 0017).

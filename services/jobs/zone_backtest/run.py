@@ -28,7 +28,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from data.sources import ecmwf_archive, energy_charts
+from data.sources import ecmwf_archive, energy_charts, gfs_archive
 from features.zone_wind_solar import TECHS, ZoneModel, fit, hourly_features, predict, select_cells
 from layers.zones import ZONES
 
@@ -42,8 +42,8 @@ def _one_day(day: str, archive: str, model: str = "ifs") -> tuple[str, str]:
     if path.exists():
         return day, "cached"
     try:
-        d = ecmwf_archive.fetch_day(day, model)
-    except ecmwf_archive.MissingRun as exc:
+        d = gfs_archive.fetch_day(day) if model == "gfs" else ecmwf_archive.fetch_day(day, model)
+    except (ecmwf_archive.MissingRun, gfs_archive.MissingRun) as exc:
         return day, f"missing: {exc}"
     except Exception as exc:  # noqa: BLE001
         return day, f"failed: {exc!r}"
@@ -272,13 +272,13 @@ def write_samples(raw: Path, out: Path) -> None:
 
 
 def report(summary: dict) -> str:
-    lines = ["# Zone wind and solar backtest", "", f"Model {summary['model_version']}, ECMWF IFS and AIFS 00Z open data, "
+    lines = ["# Zone wind and solar backtest", "", f"Model {summary['model_version']}, ECMWF IFS, ECMWF AIFS and NOAA GFS 00Z runs, "
              f"{summary['start']} to {summary['end']} (runs per model: {summary['days_used']}). Walk-forward by month, scored "
              "on the next local day. 'ours' is the blend (mean of the models' capacity factors). nMAE is mean absolute error "
              "as % of installed capacity; skill is the MAE cut vs the baseline.", "",
-             "| Zone | Series | Hours | ours nMAE % | IFS alone | AIFS alone | persistence nMAE % | TSO nMAE % | skill vs persistence % "
-             "| skill vs TSO % |",
-             "|---|---|---|---|---|---|---|---|---|---|"]
+             "| Zone | Series | Hours | ours nMAE % | IFS alone | AIFS alone | GFS alone | persistence nMAE % | TSO nMAE % "
+             "| skill vs persistence % | skill vs TSO % |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
     for code, r in summary["zones"].items():
         if "error" in r:
             lines.append(f"| {code} | failed: {r['error'][:80]} | | | | | | |")
@@ -286,8 +286,10 @@ def report(summary: dict) -> str:
         for series, m in r["metrics"].items():
             if not m:
                 continue
-            g = {k: m.get(k, {}).get("nmae_pct_of_capacity", "") for k in ("ours", "ours_ifs", "ours_aifs", "persistence", "tso")}
-            lines.append(f"| {code} | {series} | {m['hours']} | {g['ours']} | {g['ours_ifs']} | {g['ours_aifs']} | {g['persistence']} | "
+            keys = ("ours", "ours_ifs", "ours_aifs", "ours_gfs", "persistence", "tso")
+            g = {k: m.get(k, {}).get("nmae_pct_of_capacity", "") for k in keys}
+            lines.append(f"| {code} | {series} | {m['hours']} | {g['ours']} | {g['ours_ifs']} | {g['ours_aifs']} | {g['ours_gfs']} | "
+                         f"{g['persistence']} | "
                          f"{g['tso']} | "
                          f"{m.get('skill_vs_persistence_pct', '')} | {m.get('skill_vs_tso_pct', '')} |")
     return "\n".join(lines) + "\n"
@@ -300,7 +302,7 @@ def main(argv=None) -> int:
     ap.add_argument("--end", default=os.environ.get("ZB_END") or str((datetime.now(UTC) - pd.Timedelta(days=3)).date()))
     ap.add_argument("--zones", default=os.environ.get("ZB_ZONES", ",".join(ZONES)))
     ap.add_argument("--archive", default=os.environ.get("ZB_ARCHIVE", "archive"), help="one subfolder per model")
-    ap.add_argument("--models", default=os.environ.get("ZB_MODELS", "ifs,aifs"))
+    ap.add_argument("--models", default=os.environ.get("ZB_MODELS", "ifs,aifs,gfs"))
     ap.add_argument("--raw", default=os.environ.get("ZB_RAW", "archive/raw"))
     ap.add_argument("--workers", type=int, default=int(os.environ.get("ZB_WORKERS", "10")))
     a = ap.parse_args(argv)

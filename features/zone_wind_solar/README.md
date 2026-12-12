@@ -4,8 +4,8 @@
 Hourly wind (onshore, offshore) and solar generation forecast, in MW, for European zones for the next local day, made from the ECMWF 00Z run before the 11:00 UTC day-ahead gate (decision 0017).
 
 ## Inputs
-- Training (`model.py`): 3-hourly 100 m wind and interval-mean GHI on 0.5 deg cells (past runs from `data/sources/ecmwf_archive`); capacity factors from Energy-Charts actuals over installed capacity.
-- Live (`live.py`): the Europe IFS and AIFS grids the `live` job writes (`data/grids/eu/{ifs,aifs}.npz`) and the trained models in `models/<zone>.json` (weights per weather model and technology). The models' capacity factors are averaged.
+- Training (`model.py`): 3-hourly 100 m wind and interval-mean GHI on 0.5 deg cells (past runs from `data/sources/ecmwf_archive` and `data/sources/gfs_archive`); capacity factors from Energy-Charts actuals over installed capacity.
+- Live (`live.py`): the Europe IFS, AIFS and GFS grids the `live` job writes (`data/grids/eu/{ifs,aifs,gfs}.npz`; hourly GFS GHI is averaged to the 3 h means it was trained on) and the trained models in `models/<zone>.json` (weights per weather model and technology). The models' capacity factors are averaged.
 
 ## Outputs
 `forecast_all(grid, issued)` -> the zone-forecast/v1 document (`docs/contracts/zone-forecast-v1.md`): per zone hourly MW per technology plus wind total and wind+solar total, delivery day, installed capacity and the model's backtest error.

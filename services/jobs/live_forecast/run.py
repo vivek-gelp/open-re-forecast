@@ -78,11 +78,11 @@ def fetch_models(raw: Path, grid_dir: Path | None = None):
 
 
 def write_zone_forecast(grid_dir: Path, out: Path, issued) -> None:
-    """European zone wind/solar (features.zone_wind_solar) from the Europe IFS and AIFS grids. Only a 00Z run is used (the models
+    """European zone wind/solar (features.zone_wind_solar) from the Europe IFS, AIFS and GFS grids. Only a 00Z run is used (the models
     are trained on it); after a 12Z run the previous zones forecast stays in place. Never fails the India forecast."""
     from features.zone_wind_solar import NotA00ZRun, forecast_all, load_models
 
-    grids = {m: load_grid(grid_dir / "eu" / f"{m}.npz") for m in ("ifs", "aifs") if (grid_dir / "eu" / f"{m}.npz").exists()}
+    grids = {m: load_grid(grid_dir / "eu" / f"{m}.npz") for m in ("ifs", "aifs", "gfs") if (grid_dir / "eu" / f"{m}.npz").exists()}
     models = load_models()
     if not grids or not models:
         print("zones: no Europe IFS/AIFS grid or no trained zone models; skipped")

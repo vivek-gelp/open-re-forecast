@@ -94,3 +94,23 @@ def test_models_are_blended():
     cf = float(power_curve(np.array([9.0]))[0])
     assert de["models_used"] == {"solar": ["ifs"], "wind_onshore": ["ifs", "aifs"]}
     assert abs(de["hourly"]["wind_onshore_mw"][5] - round((0.6 * cf + 0.3 * cf) / 2 * 60000)) <= 1
+
+
+def test_hourly_gfs_grid_is_averaged_to_3h():
+    g = synthetic_grid(every=1)
+    g["ghi_wm2"][:] = 0
+    g["ghi_wm2"][34:37] = np.array([300, 600, 900], "float16")[:, None, None]  # hours ending 34, 35, 36
+    model = synthetic_model()["DE"]
+    model["models"] = {"gfs": {"techs": {"solar": model["models"]["ifs"]["techs"]["solar"]}}}
+    doc = forecast_all({"gfs": g}, pd.Timestamp("2026-12-13T08:05Z"), {"DE": model})
+    h = doc["zones"]["DE"]["hourly"]
+    noonish = h["time"].index("2026-12-14T11:00:00+00:00")  # in the 3 h interval (33, 36], mean 600 W/m2
+    assert h["solar_mw"][noonish] > 0 and doc["zones"]["DE"]["models_used"] == {"solar": ["gfs"]}
+
+
+def test_a_non_00z_model_is_left_out_not_fatal():
+    grids = {"ifs": synthetic_grid(), "gfs": synthetic_grid("2026-12-13T06:00Z", every=1)}
+    model = synthetic_model()
+    doc = forecast_all(grids, pd.Timestamp("2026-12-13T10:05Z"), model)
+    assert doc["models"] == ["ifs"] and doc["models_left_out"] == {"gfs": "2026-12-13 06Z run"}
+    assert "DE" in doc["zones"]
