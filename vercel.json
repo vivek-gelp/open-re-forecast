@@ -28,6 +28,18 @@
     {
       "source": "/v1/weather/grid",
       "destination": "/api/weather-grid"
+    },
+    {
+      "source": "/v1/forecast",
+      "destination": "/api/forecast"
+    },
+    {
+      "source": "/v1/scores",
+      "destination": "/api/scores"
+    },
+    {
+      "source": "/mcp",
+      "destination": "/api/mcp"
     }
   ]
 }

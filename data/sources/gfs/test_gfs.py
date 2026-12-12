@@ -22,3 +22,15 @@ def test_deaverage():
         per[h] = {p: {"sdswrf": sum(hourly[:h]) / h}}
     s = to_series(per, pd.Timestamp("2026-01-01", tz="UTC"), [p])[p]
     assert [round(x) for x in s.ghi_wm2.iloc[1:]] == hourly
+
+
+def test_region_bbox_and_url():
+    from datetime import UTC, datetime
+
+    from data.sources.gfs.fetch import _bbox, _url
+
+    assert _bbox("in")["leftlon"] == 66
+    eu = _bbox("eu")
+    assert eu == {"toplat": 73.0, "leftlon": -13.0, "rightlon": 36.0, "bottomlat": 33.0}
+    u = _url(datetime(2026, 12, 10, 6, tzinfo=UTC), 24, "eu")
+    assert "leftlon=-13.0" in u and "gfs.t06z.pgrb2.0p25.f024" in u

@@ -10,12 +10,32 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 GRID_DIR = ROOT / "data" / "grids"
+DATA_DIR = ROOT / "data"
+# Same boxes as data/sources REGIONS (lat_min, lat_max, lon_min, lon_max); a test keeps them equal.
+REGIONS = {"in": (6.0, 37.0, 68.0, 98.0), "eu": (34.0, 72.0, -12.0, 35.0)}
+REGION_NAMES = {"in": "India", "eu": "Europe"}
 
 
-def load_grids() -> dict:
+def coverage() -> str:
+    return "; ".join(f"{REGION_NAMES[r]} (lat {a:g} to {b:g}, lon {c:g} to {d:g})" for r, (a, b, c, d) in REGIONS.items())
+
+
+def region_for(lat: float, lon: float) -> str | None:
+    for r, (a, b, c, d) in REGIONS.items():
+        if a <= lat <= b and c <= lon <= d:
+            return r
+    return None
+
+
+def load_grids(region: str = "in") -> dict:
     from layers.weather_grid import load_grid
 
-    return {p.stem: load_grid(p) for p in sorted(GRID_DIR.glob("*.npz"))}
+    return {p.stem: load_grid(p) for p in sorted((GRID_DIR / region).glob("*.npz"))}
+
+
+def load_json(rel: str) -> dict | None:
+    p = DATA_DIR / rel
+    return json.loads(p.read_text()) if p.exists() else None
 
 
 def authorized(headers) -> bool:

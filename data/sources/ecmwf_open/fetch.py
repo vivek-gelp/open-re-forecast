@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from data.sources._grib import crop, open_fields, sample_points
+from data.sources._grib import REGIONS, crop, open_fields, sample_points
 
 MODELS = {"ifs": {"model": "ifs", "steps": list(range(0, 79, 3))},
           "aifs": {"model": "aifs-single", "steps": list(range(0, 79, 6))}}
@@ -21,10 +21,12 @@ PARAMS = ["ssrd", "100u", "100v", "2t"]
 
 
 def parse_step_file(path, points, grid: dict | None = None, step: int | None = None) -> dict:
+    """grid, if given, collects {region: {step: cropped dataset}} for every region in REGIONS (files are global)."""
     ds = open_fields(path)
     vals = sample_points(ds, points)
     if grid is not None:
-        grid[step] = crop(ds)
+        for region, bbox in REGIONS.items():
+            grid.setdefault(region, {})[step] = crop(ds, bbox)
     step_h = float(pd.to_timedelta(ds["ssrd"].step.values).total_seconds() / 3600) if "step" in ds["ssrd"].coords else None
     return {"step_h": step_h, "values": vals}
 

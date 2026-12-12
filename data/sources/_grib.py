@@ -36,6 +36,9 @@ def sample_points(ds: xr.Dataset, points: list[tuple[float, float]]) -> dict:
 
 
 INDIA_BBOX = (6.0, 37.0, 68.0, 98.0)  # lat_min, lat_max, lon_min, lon_max
+# Weather grid regions served by weather/v1. India carries the state forecast; Europe (Germany first)
+# serves other products such as power-paper-trade. A new region is one line here plus a GFS fetch.
+REGIONS = {"in": INDIA_BBOX, "eu": (34.0, 72.0, -12.0, 35.0)}
 
 
 def crop(ds: xr.Dataset, bbox=INDIA_BBOX, stride: int = 1) -> xr.Dataset:
@@ -43,5 +46,9 @@ def crop(ds: xr.Dataset, bbox=INDIA_BBOX, stride: int = 1) -> xr.Dataset:
     la0, la1, lo0, lo1 = bbox
     lat = ds.latitude
     lat_sl = slice(la1, la0) if float(lat[0]) > float(lat[-1]) else slice(la0, la1)
-    out = ds.sel(latitude=lat_sl, longitude=slice(lo0 % 360 if ds.longitude.max() > 180 else lo0, lo1))
+    if ds.longitude.max() > 180 and lo0 < 0 <= lo1:  # 0..360 grid and a box across the prime meridian
+        ds = ds.assign_coords(longitude=((ds.longitude + 180) % 360) - 180).sortby("longitude")
+    elif ds.longitude.max() > 180:
+        lo0, lo1 = lo0 % 360, lo1 % 360
+    out = ds.sel(latitude=lat_sl, longitude=slice(lo0, lo1))
     return out.isel(latitude=slice(None, None, stride), longitude=slice(None, None, stride))

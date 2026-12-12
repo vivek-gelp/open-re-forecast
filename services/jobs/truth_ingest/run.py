@@ -110,6 +110,7 @@ def run(data: Path, days: int, today: date, basis: str | None) -> dict:
                   "last_day": None if t.empty else max(t["date"]).isoformat(), "missing_recent_days": missing,
                   "unverified_days": unverified},
         "forecasts_scored": len(history), "forecasts_excluded": sorted(skip),
+        "live_since": live_since(history),
         "note": ("Backup truth (decision 0011). Grid-India PSP scoring replaces it when that feed runs. "
                  "Persistence uses actuals from two days before, which a D+2 forecast could not have seen, "
                  "so the D+2 comparison is harder on our forecast than it should be."),
@@ -123,6 +124,12 @@ def run(data: Path, days: int, today: date, basis: str | None) -> dict:
     return out
 
 
+def live_since(history: list[dict]) -> str | None:
+    """IST date of the first kept live forecast (the page says when live forecasting started)."""
+    times = [pd.Timestamp(h["issue_time"]) for h in history if h.get("issue_time")]
+    return min(times).tz_convert("Asia/Kolkata").date().isoformat() if times else None
+
+
 def public_view(out: dict) -> dict:
     """What the site may show.
 
@@ -130,7 +137,7 @@ def public_view(out: dict) -> dict:
     per-state summary (error ratios and day counts): CEA figures may be published as derived
     numbers with attribution only, so the printed daily actuals never leave live-data.
     """
-    pub = {k: out[k] for k in ("contract", "generated_at", "published", "basis", "truth", "note")}
+    pub = {k: out.get(k) for k in ("contract", "generated_at", "published", "basis", "truth", "note", "live_since")}
     if out["published"]:
         pub["scores"] = {"summary": out["scores"]["summary"]}
     else:

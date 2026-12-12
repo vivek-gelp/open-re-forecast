@@ -99,6 +99,7 @@ def test_public_file_hides_numbers_until_published(tmp_path, monkeypatch):
     job.run(tmp_path, days=3, today=date(2026, 12, 10), basis=None)
     pub = json.loads((tmp_path / "scores" / "public.json").read_text())
     assert pub["published"] is False and pub["matched_forecast_days"] >= 1
+    assert pub["live_since"] == "2026-12-07"  # issued 7 Dec 22:07 IST
     def keys(o):
         return set(o) | set().union(*(keys(v) for v in o.values() if isinstance(v, dict))) if isinstance(o, dict) else set()
     assert not keys(pub) & {"days", "summary", "scores", "unpublished_by_basis", "solar_actual", "nmae"}

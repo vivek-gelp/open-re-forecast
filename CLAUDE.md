@@ -4,7 +4,7 @@
 Open solar and wind forecasts against demand, state by state (India first, country by country after), with a live satellite nowcast, ramp alerts and a public daily accuracy score. Free and open for everyone; paid only for more accuracy (plant-level calibrated forecasts, finer updates, SLA API). Scope lives in `docs/spec.md`; milestones in `docs/milestones.md`.
 
 ## Stack
-Python 3.12 (data, models, jobs), Supabase Postgres + PostGIS (own database), FastAPI REST + MCP, Next.js on Vercel, GitHub Actions for CI and scheduled jobs. Other products (renewables-globe, plant-ledger) are reached only by API or MCP: no shared code, no shared database (docs/decisions/0001).
+Python 3.12 (data, models, jobs), Supabase Postgres + PostGIS (own database), FastAPI REST + MCP, Next.js on Vercel, GitHub Actions for CI and scheduled jobs. Other products (renewables-globe, plant-ledger, power-paper-trade) are reached only by API or MCP: no shared code, no shared database, and no copies of another product's data; each dataset has one owner that serves it live (docs/decisions/0001, 0016).
 
 ## Run and test
 ```
@@ -22,7 +22,7 @@ Data jobs that need hosts this environment blocks run on GitHub Actions (`spike`
 - Every record carries country_code, source_id and as_of. New source or country = new adapter folder.
 
 ## Build rules
-- Small pull requests, one change each, opened as drafts and reviewed before merge. Nothing merges to main without review.
+- One milestone or one coherent feature per pull request; build and test locally, push when the batch is ready, and fold review fixes into one push (Vivek, 12 Dec 2026; docs/decisions/0015). Opened as drafts and reviewed before merge. Nothing merges to main without review.
 - Tests with real sample files for every parser and calculation; one smoke test per screen; a bug fix starts with a failing test.
 - Secrets in environment settings, never in the repo.
 - A preview link per pull request through `site-preview` (m*-* and fix/** branches only; see docs/decisions/0012); production changes only by merging to main.

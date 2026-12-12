@@ -5,8 +5,8 @@
 <header><h1>Open RE Forecast</h1><p class="lede">Every forecast we issue is kept and scored against official actuals. Nothing is hidden.</p>
 <nav><a href="index.html">Forecast</a><a href="accuracy.html" class="on">Accuracy</a><a href="about.html">Method and sources</a></nav></header>
 <main>
-<section class="panel"><h2>The live forecast is not scored yet</h2>
-<p class="warn">The numbers below are a backtest of a method that recalibrates every day on actuals from two days before. The live forecast on the front page cannot do that yet: no recent state actuals are being collected, so it uses fixed factors fitted on 2025 data and scaled to today's capacity. Its accuracy is unknown until daily scoring starts (below). Read the backtest as what the method can reach once actuals flow, not as the live forecast's score.</p></section>
+<section class="panel"><h2>Backtest first, live score below</h2>
+<p class="warn">The tables just below are a backtest of a method that recalibrates every day on actuals from two days before. The live forecast on the front page does not recalibrate yet: it uses fixed factors fitted on 2025 data and scaled to today's capacity. Daily actuals are now collected from CEA, and the live forecast is scored against them each morning (live daily scoring, at the bottom of this page). Read the backtest as what the method can reach once it recalibrates on those actuals, not as the live forecast's score.</p></section>
 <section class="panel">
 <h2>Backtest: day-ahead daily solar + wind energy (daily recalibration)</h2>
 <p>Forecast issued with only the data that would have been available (actuals up to two days before). Error is mean absolute error as a share of mean actual (NMAE); skill is how much smaller our error is than persistence (using the last known day as the forecast). Windows not used to build the model.</p>

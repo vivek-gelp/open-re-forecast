@@ -31,7 +31,7 @@ def handle(q: dict, headers) -> tuple[int, dict]:
         return 501, {"error": "calibrated tier not enabled yet; omit plant_ref for the physics tier"}
     from features.plant_forecast import plant_forecast
 
-    grids = load_grids()
+    grids = load_grids("in")  # plant-forecast/v1 is India-only (IST blocks)
     if not grids:
         return 503, {"error": "weather grids not available"}
     issue = pd.Timestamp(max(float(g["run"]) for g in grids.values()), unit="s", tz="UTC")
