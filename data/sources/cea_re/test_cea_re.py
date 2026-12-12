@@ -137,3 +137,12 @@ def test_structure_errors_are_not_totals_errors(tmp_path):
     with pytest.raises(Exception) as e:  # UnknownState: a structure problem, so ingest stops
         parse_report(p)
     assert not isinstance(e.value, TotalsError)
+
+
+def test_state_codes_follow_iso_3166_2_in_2023():
+    # Same codes as the globe's plants/v1, so joins on state_code match.
+    from data.sources.cea_re.states import state_code
+    assert state_code("Telangana") == "IN-TS"
+    assert state_code("Odisha") == "IN-OD"
+    assert state_code("Chhattisgarh") == "IN-CG"
+    assert state_code("Uttarakhand") == "IN-UK"

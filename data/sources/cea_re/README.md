@@ -31,7 +31,7 @@ A 404 means the report isn't out yet. Reports appear the next day; the time has 
 Which basis matches Grid-India's PSP state figures has not been checked yet. Compare them once the first PSP files arrive, before backup scores are mixed with Grid-India scores.
 
 Safeguards before scoring:
-- Names map to state codes through a fixed table (`states.py`), and an unknown name raises `UnknownState`. Daman & Diu and Dadra & Nagar Haveli map to IN-DH whether they print as one row or two.
+- Names map to state codes through a fixed table (`states.py`), and an unknown name raises `UnknownState`. Daman & Diu and Dadra & Nagar Haveli map to IN-DH whether they print as one row or two. Codes follow ISO 3166-2:IN as updated 23 Nov 2023 (IN-CG, IN-OD, IN-TS, IN-UK), the same as the globe's plants/v1.
 - `parse_report(..., expect_date=)` stops if the file prints a different day.
 - A wholly blank row is skipped as missing, not read as zeros, so the region totals check catches it.
 - Some days come in a different layout: one flat `Sheet1` with no region or All India totals. 14 Oct 2025 is an example, kept as a sample. That layout cannot be checked, so `parse_report` raises `LayoutError` (a kind of `ParseError`) and the day is not used.
