@@ -1,0 +1,62 @@
+archive ifs 50/708
+archive ifs 100/708
+archive ifs 150/708
+archive ifs 200/708
+archive ifs 250/708
+archive ifs 300/708
+archive ifs 350/708
+archive ifs 400/708
+archive ifs 450/708
+archive ifs 500/708
+archive ifs 550/708
+archive ifs 600/708
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/home/runner/work/open-re-forecast/open-re-forecast/services/jobs/zone_backtest/run.py", line 45, in _one_day
+    d = gfs_archive.fetch_day(day) if model == "gfs" else ecmwf_archive.fetch_day(day, model)
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/open-re-forecast/open-re-forecast/data/sources/ecmwf_archive/fetch.py", line 93, in fetch_day
+    return parse_day({s: fetch_step(day, s, model) for s in MODEL_STEPS[model]})
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/open-re-forecast/open-re-forecast/data/sources/ecmwf_archive/fetch.py", line 64, in fetch_step
+    index = [json.loads(line) for line in _get(f"{BUCKET}/{_key(day, step, model, 'index')}").decode().splitlines() if line]
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/open-re-forecast/open-re-forecast/data/sources/ecmwf_archive/fetch.py", line 51, in _get
+    r.raise_for_status()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20261012/00z/ifs/0p25/oper/20261012000000-21h-oper-fc.index
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/process.py", line 264, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/open-re-forecast/open-re-forecast/services/jobs/zone_backtest/run.py", line 46, in _one_day
+    except (ecmwf_archive.MissingRun, gfs_archive.MissingRun) as exc:
+                                      ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'data.sources.gfs_archive' has no attribute 'MissingRun'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/open-re-forecast/open-re-forecast/services/jobs/zone_backtest/run.py", line 339, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/runner/work/open-re-forecast/open-re-forecast/services/jobs/zone_backtest/run.py", line 314, in main
+    status = build_archive(days, archive / model, a.workers, model)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/open-re-forecast/open-re-forecast/services/jobs/zone_backtest/run.py", line 63, in build_archive
+    day, st = f.result()
+              ^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+AttributeError: module 'data.sources.gfs_archive' has no attribute 'MissingRun'
