@@ -16,7 +16,7 @@ Past ECMWF open-data forecast runs (IFS, optionally AIFS), for training and back
 requests, cfgrib/eccodes through `data/sources/_grib.py`.
 
 ## How it fails
-`MissingRun` when the bucket lacks a day or a field (logged and skipped by the training job; the count is in its summary). Network errors are retried four times. A changed index format would raise `MissingRun` listing the params found.
+`MissingRun` when the bucket lacks a day or a field (logged and skipped by the training job; the count is in its summary). Network errors and S3 throttling (503 SlowDown) are retried six times with backoff from 5 s. A changed index format would raise `MissingRun` listing the params found.
 
 ## Data freshness
 Runs appear on the bucket about 07:35 UTC (00Z). The archive reaches back to at least January 2025 at 0.25 deg. Licence CC BY 4.0, Copyright ECMWF (attribution in every output).

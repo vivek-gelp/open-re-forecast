@@ -64,6 +64,12 @@ def build_archive(days: list[str], archive: Path, workers: int, model: str = "if
             status[day] = st
             if n % 50 == 0:
                 print(f"archive {model} {n}/{len(days)}", flush=True)
+    retry = [d for d, st in status.items() if st.startswith("failed")]
+    if retry:  # usually S3 throttling: one slower second pass
+        print(f"archive {model}: retrying {len(retry)} failed days", flush=True)
+        with ProcessPoolExecutor(max(1, workers // 4)) as ex:
+            for day, st in ex.map(_one_day, retry, [str(archive)] * len(retry), [model] * len(retry)):
+                status[day] = st
     return status
 
 
@@ -304,7 +310,7 @@ def main(argv=None) -> int:
     ap.add_argument("--archive", default=os.environ.get("ZB_ARCHIVE", "archive"), help="one subfolder per model")
     ap.add_argument("--models", default=os.environ.get("ZB_MODELS", "ifs,aifs,gfs"))
     ap.add_argument("--raw", default=os.environ.get("ZB_RAW", "archive/raw"))
-    ap.add_argument("--workers", type=int, default=int(os.environ.get("ZB_WORKERS", "10")))
+    ap.add_argument("--workers", type=int, default=int(os.environ.get("ZB_WORKERS", "8")))
     a = ap.parse_args(argv)
     out, archive, raw = Path(a.out), Path(a.archive), Path(a.raw)
     out.mkdir(parents=True, exist_ok=True)

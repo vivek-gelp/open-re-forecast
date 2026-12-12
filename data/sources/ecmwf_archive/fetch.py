@@ -42,7 +42,7 @@ def _key(day: str, step: int, model: str, ext: str) -> str:
     return f"{d}/00z/{MODEL_PATH[model]}/0p25/oper/{d}000000-{step}h-oper-fc.{ext}"
 
 
-def _get(url: str, headers: dict | None = None, tries: int = 4) -> bytes:
+def _get(url: str, headers: dict | None = None, tries: int = 6) -> bytes:
     for attempt in range(tries):
         try:
             r = requests.get(url, headers={**UA, **(headers or {})}, timeout=60)
@@ -55,7 +55,7 @@ def _get(url: str, headers: dict | None = None, tries: int = 4) -> bytes:
         except requests.RequestException:
             if attempt == tries - 1:
                 raise
-            time.sleep(2 * (attempt + 1))
+            time.sleep(5 * 2 ** attempt)  # S3 answers 503 SlowDown under load: back off 5, 10, 20, 40, 80 s
     raise RuntimeError("unreachable")
 
 

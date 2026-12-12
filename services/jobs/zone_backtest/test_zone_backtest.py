@@ -67,3 +67,23 @@ def test_run_zone_end_to_end_on_synthetic_data(tmp_path, monkeypatch):
     local = pd.DatetimeIndex(f["time"]).tz_convert("Europe/Berlin").normalize()
     assert ((local - pd.DatetimeIndex(f["run"]).tz_convert("Europe/Berlin").normalize()) == pd.Timedelta(days=1)).all()
     assert pd.DatetimeIndex(f["run"]).min() >= pd.Timestamp("2026-04-01", tz="UTC")  # 3 training-only months
+
+
+def test_one_day_reports_missing_and_failed_runs(tmp_path, monkeypatch):
+    from services.jobs.zone_backtest import run as zb
+
+    def missing(day, model="ifs"):
+        raise zb.ecmwf_archive.MissingRun("404")
+
+    def gfs_missing(day):
+        raise zb.gfs_archive.MissingRun("404")
+
+    def boom(day, model="ifs"):
+        raise RuntimeError("503")
+
+    monkeypatch.setattr(zb.ecmwf_archive, "fetch_day", missing)
+    monkeypatch.setattr(zb.gfs_archive, "fetch_day", gfs_missing)
+    assert zb._one_day("2026-01-01", str(tmp_path), "ifs")[1].startswith("missing")
+    assert zb._one_day("2026-01-01", str(tmp_path), "gfs")[1].startswith("missing")
+    monkeypatch.setattr(zb.ecmwf_archive, "fetch_day", boom)
+    assert zb._one_day("2026-01-01", str(tmp_path), "aifs")[1].startswith("failed")

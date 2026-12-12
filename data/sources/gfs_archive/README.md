@@ -16,7 +16,7 @@ Past NOAA GFS forecast runs, as a third weather model for training and backtesti
 requests, cfgrib/eccodes through `data/sources/_grib.py`.
 
 ## How it fails
-`MissingRun` when a file or field is missing (skipped and listed by the training job). Network errors are retried four times.
+`MissingRun` when a file or field is missing (skipped and listed by the training job). Network errors and S3 throttling (503 SlowDown) are retried six times with backoff from 5 s.
 
 ## Data freshness
 The 00Z run appears about 03:30-04:00 UTC; the archive goes back years. US public domain (NOAA).
