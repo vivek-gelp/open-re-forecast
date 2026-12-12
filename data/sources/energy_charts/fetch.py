@@ -1,0 +1,123 @@
+"""Energy-Charts public API (api.energy-charts.info, Fraunhofer ISE; data CC BY 4.0 unless marked otherwise).
+
+Used for training and scoring the zone wind and solar forecast (decision 0017). Raw JSON is
+kept untouched with its URL and fetch time; parsers return hourly MW in UTC.
+
+    /public_power?country=de&start=YYYY-MM-DD&end=YYYY-MM-DD      15-min net public generation by type, MW
+    /installed_power?country=de&time_step=monthly                 installed capacity by type, GW
+    /public_power_forecast?country=de&production_type=wind_onshore&forecast_type=day-ahead   TSO forecast, MW
+
+The API rate-limits after about 30 quick calls (429); calls back off 20/60/120 s.
+"""
+from __future__ import annotations
+
+import json
+import time
+from datetime import UTC, datetime
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import requests
+
+BASE = "https://api.energy-charts.info"
+UA = {"User-Agent": "open-re-forecast/1.0 (wind and solar forecast scoring)"}
+# our tech -> names Energy-Charts uses in public_power and installed_power
+TECHS = {"wind_onshore": ("Wind onshore",), "wind_offshore": ("Wind offshore",), "solar": ("Solar",)}
+TSO_TYPES = {"wind_onshore": "wind_onshore", "wind_offshore": "wind_offshore", "solar": "solar"}
+
+
+class FetchError(Exception):
+    pass
+
+
+def _get(path: str, params: dict, raw_dir: Path | None, name: str):
+    url = f"{BASE}{path}"
+    for wait in (0, 20, 60, 120):
+        time.sleep(wait)
+        r = requests.get(url, params=params, headers=UA, timeout=120)
+        if r.status_code == 429:
+            continue
+        if r.status_code == 404:
+            return None  # "no content" for that country/type
+        if r.status_code != 200:
+            raise FetchError(f"{r.status_code} {r.url}")
+        if raw_dir is not None:
+            raw_dir.mkdir(parents=True, exist_ok=True)
+            (raw_dir / f"{name}.json").write_bytes(r.content)
+            (raw_dir / f"{name}.meta.json").write_text(json.dumps({"url": r.url, "fetched_at": datetime.now(UTC).isoformat()}))
+        return r.json()
+    raise FetchError(f"rate limited: {url} {params}")
+
+
+def _hourly(ts_s, values) -> pd.Series:
+    idx = pd.to_datetime(np.asarray(ts_s, dtype="int64"), unit="s", utc=True)
+    s = pd.Series(np.asarray([np.nan if v is None else v for v in values], dtype="float64"), index=idx)
+    return s.resample("1h").mean()
+
+
+def parse_actuals(js: dict) -> pd.DataFrame:
+    """public_power JSON -> hourly MW per tech (columns wind_onshore, wind_offshore, solar; missing types absent)."""
+    if not js or "unix_seconds" not in js:
+        raise FetchError("public_power: no unix_seconds")
+    cols = {}
+    for pt in js.get("production_types", []):
+        for tech, names in TECHS.items():
+            if pt.get("name") in names:
+                cols[tech] = _hourly(js["unix_seconds"], pt["data"])
+    return pd.DataFrame(cols)
+
+
+def parse_installed(js: dict) -> pd.DataFrame:
+    """installed_power JSON -> monthly installed MW per tech, indexed by month start (UTC)."""
+    if not js or "time" not in js:
+        raise FetchError("installed_power: no time axis")
+    idx = pd.to_datetime([str(t) for t in js["time"]], format="mixed", dayfirst=False, utc=True)
+    cols = {}
+    for pt in js.get("production_types", []):
+        for tech, names in TECHS.items():
+            if pt.get("name") in names:
+                cols[tech] = pd.Series([np.nan if v is None else 1000.0 * v for v in pt["data"]], index=idx)
+    return pd.DataFrame(cols).sort_index()
+
+
+def parse_tso_forecast(js: dict) -> pd.Series:
+    if not js or "unix_seconds" not in js:
+        return pd.Series(dtype="float64")
+    vals = js.get("forecast_values") or js.get("data") or []
+    return _hourly(js["unix_seconds"], vals)
+
+
+def fetch_actuals(country: str, start: str, end: str, raw_dir: Path | None = None) -> pd.DataFrame:
+    """Month by month (keeps each call small)."""
+    frames = []
+    for m0 in pd.date_range(pd.Timestamp(start).replace(day=1), end, freq="MS"):
+        m1 = min(m0 + pd.offsets.MonthEnd(0), pd.Timestamp(end))
+        js = _get("/public_power", {"country": country, "start": f"{max(m0, pd.Timestamp(start)):%Y-%m-%d}",
+                                    "end": f"{m1:%Y-%m-%d}"}, raw_dir, f"public_power_{country}_{m0:%Y%m}")
+        if js:
+            frames.append(parse_actuals(js))
+    if not frames:
+        raise FetchError(f"no actuals for {country}")
+    out = pd.concat(frames)
+    return out[~out.index.duplicated(keep="last")].sort_index()
+
+
+def fetch_installed(country: str, raw_dir: Path | None = None) -> pd.DataFrame:
+    js = _get("/installed_power", {"country": country, "time_step": "monthly"}, raw_dir, f"installed_{country}")
+    return parse_installed(js) if js else pd.DataFrame()
+
+
+def fetch_tso_forecast(country: str, tech: str, start: str, end: str, raw_dir: Path | None = None) -> pd.Series:
+    frames = []
+    for m0 in pd.date_range(pd.Timestamp(start).replace(day=1), end, freq="MS"):
+        m1 = min(m0 + pd.offsets.MonthEnd(0), pd.Timestamp(end))
+        js = _get("/public_power_forecast", {"country": country, "production_type": TSO_TYPES[tech], "forecast_type": "day-ahead",
+                                             "start": f"{max(m0, pd.Timestamp(start)):%Y-%m-%d}", "end": f"{m1:%Y-%m-%d}"},
+                  raw_dir, f"tso_{country}_{tech}_{m0:%Y%m}")
+        if js:
+            frames.append(parse_tso_forecast(js))
+    if not frames:
+        return pd.Series(dtype="float64")
+    s = pd.concat(frames)
+    return s[~s.index.duplicated(keep="last")].sort_index()

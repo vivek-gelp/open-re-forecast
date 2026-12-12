@@ -1,0 +1,296 @@
+"""Train and walk-forward backtest the zone wind and solar models (decision 0017).
+
+    python -m services.jobs.zone_backtest.run --out out [--start 2025-01-01] [--end 2026-12-10] [--zones DE,FR]
+
+1. Archive: past ECMWF IFS 00Z runs (steps 21-48) from the AWS open-data bucket, cropped
+   to 0.5 deg over layers.zones; one npz per day under --archive (cached between runs).
+2. Actuals, installed capacity and TSO day-ahead forecasts per zone from Energy-Charts.
+3. Walk-forward by month: each month is forecast by a model fitted only on earlier months,
+   with the installed capacity known a month before (no look-ahead). Scored on the next
+   local day (the day-ahead auction day) against persistence (same hour two days earlier,
+   known at the 09:00 UTC issue time) and the TSOs' own day-ahead forecast.
+4. Final model per zone fitted on all months -> out/models/<zone>.json.
+
+Outputs: out/summary.json, out/report.md, out/models/*.json, out/backtest/<zone>.parquet
+(hourly honest past forecasts), out/samples/ (small raw files for parser tests).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import traceback
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from datetime import UTC, datetime
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from data.sources import ecmwf_archive, energy_charts
+from features.zone_wind_solar import TECHS, ZoneModel, fit, hourly_features, predict, select_cells
+from layers.zones import ZONES
+
+FEATURE = {"wind_onshore": "wind", "wind_offshore": "wind", "solar": "solar"}
+MIN_TRAIN_MONTHS = 3
+
+
+# ---------- 1. archive ----------
+def _one_day(day: str, archive: str) -> tuple[str, str]:
+    path = Path(archive) / f"{day}.npz"
+    if path.exists():
+        return day, "cached"
+    try:
+        d = ecmwf_archive.fetch_day(day)
+    except ecmwf_archive.fetch.MissingRun as exc:
+        return day, f"missing: {exc}"
+    except Exception as exc:  # noqa: BLE001
+        return day, f"failed: {exc!r}"
+    tmp = path.with_suffix(".tmp.npz")
+    np.savez_compressed(tmp, steps=d["steps"], lat=d["lat"], lon=d["lon"], ws100=d["ws100"].astype("float16"),
+                        ghi_wm2=d["ghi_wm2"].astype("float16"))
+    tmp.rename(path)
+    return day, "fetched"
+
+
+def build_archive(days: list[str], archive: Path, workers: int) -> dict:
+    archive.mkdir(parents=True, exist_ok=True)
+    status = {}
+    with ProcessPoolExecutor(workers) as ex:
+        futs = [ex.submit(_one_day, d, str(archive)) for d in days]
+        for n, f in enumerate(as_completed(futs), 1):
+            day, st = f.result()
+            status[day] = st
+            if n % 50 == 0:
+                print(f"archive {n}/{len(days)}", flush=True)
+    return status
+
+
+def load_archive(days: list[str], archive: Path) -> dict:
+    keep, ws, ghi, lat, lon, steps = [], [], [], None, None, None
+    for d in days:
+        p = archive / f"{d}.npz"
+        if not p.exists():
+            continue
+        with np.load(p) as z:
+            lat, lon, steps = z["lat"], z["lon"], z["steps"]
+            ws.append(z["ws100"])
+            ghi.append(z["ghi_wm2"])
+        keep.append(d)
+    return {"days": keep, "lat": lat, "lon": lon, "steps": steps, "ws100": np.stack(ws), "ghi_wm2": np.stack(ghi)}
+
+
+# ---------- 2. features ----------
+def zone_features(arc: dict, box) -> dict:
+    ii, jj = select_cells(arc["lat"], arc["lon"], box)
+    cl, cn = arc["lat"][ii].astype(float), arc["lon"][jj].astype(float)
+    rows = []
+    for n, d in enumerate(arc["days"]):
+        run = pd.Timestamp(d, tz="UTC")
+        ws = arc["ws100"][n][:, ii, jj].astype("float64")
+        gh = arc["ghi_wm2"][n][:, ii, jj].astype("float64")
+        t, w, s = hourly_features(run, arc["steps"], ws, gh, cl, cn)
+        rows.append((run, t, w, s))
+    return {"cell_lat": cl, "cell_lon": cn, "rows": rows}
+
+
+def _target_day_mask(run: pd.Timestamp, times: pd.DatetimeIndex, tz: str) -> np.ndarray:
+    """Hours of the next local day after the run day (the day-ahead auction day)."""
+    local = times.tz_convert(tz)
+    target = (run.tz_convert(tz).normalize() + pd.Timedelta(days=1)).date()
+    return np.array([x.date() == target for x in local])
+
+
+# ---------- 3. backtest ----------
+def run_zone(z, arc: dict, start: str, end: str, raw: Path, out: Path) -> dict:
+    act = energy_charts.fetch_actuals(z.ec_country, start, end, raw / z.code)
+    inst = energy_charts.fetch_installed(z.ec_country, raw / z.code)
+    tso = {}
+    for tech in TECHS:
+        try:
+            tso[tech] = energy_charts.fetch_tso_forecast(z.ec_country, tech, start, end, raw / z.code)
+        except Exception as exc:  # noqa: BLE001
+            print(f"{z.code} TSO {tech} unavailable: {exc!r}")
+            tso[tech] = pd.Series(dtype="float64")
+    feats = zone_features(arc, z.box)
+    techs = [t for t in TECHS if t in act.columns and act[t].notna().sum() > 24 * 60 and act[t].max() > 10]
+    result = {"zone": z.code, "name": z.name, "techs": techs, "cells": len(feats["cell_lat"]), "metrics": {}}
+    models = {}
+    for tech in techs:
+        X_all, y_cf, times_all, runs_all, inst_lag = _stack(feats, act[tech], inst.get(tech), z.tz, tech)
+        if X_all is None:
+            continue
+        months = pd.DatetimeIndex(runs_all).tz_convert(None).to_period("M")
+        preds = np.full(len(y_cf), np.nan)
+        for m in sorted(set(months))[MIN_TRAIN_MONTHS:]:
+            tr, te = months < m, months == m
+            try:
+                w = fit(X_all[tr], y_cf[tr])
+            except ValueError:
+                continue
+            preds[te] = predict(X_all[te], w)
+        w_all = fit(X_all, y_cf)
+        mw_hat = preds * inst_lag
+        frame = pd.DataFrame({"run": runs_all, "time": times_all, "actual_mw": act[tech].reindex(pd.DatetimeIndex(times_all)).values,
+                              "forecast_mw": mw_hat, "installed_mw": inst_lag})
+        frame["persistence_mw"] = act[tech].reindex(pd.DatetimeIndex(times_all) - pd.Timedelta(hours=48)).values
+        frame["tso_mw"] = tso[tech].reindex(pd.DatetimeIndex(times_all)).values if len(tso[tech]) else np.nan
+        frame = frame[_eval_mask(frame)]
+        (out / "backtest").mkdir(parents=True, exist_ok=True)
+        frame.to_parquet(out / "backtest" / f"{z.code}_{tech}.parquet", index=False)
+        result["metrics"][tech] = _metrics(frame)
+        cap_now = float(inst[tech].dropna().iloc[-1]) if tech in inst and inst[tech].notna().any() else float(np.nanmax(act[tech]))
+        models[tech] = ZoneModel(z.code, tech, list(feats["cell_lat"]), list(feats["cell_lon"]), list(map(float, w_all)),
+                                 cap_now, str(inst[tech].dropna().index[-1].date()) if tech in inst and inst[tech].notna().any()
+                                 else "max of actuals", start, end, int(np.isfinite(y_cf).sum()),
+                                 backtest=result["metrics"][tech]).to_json()
+    _totals(result, out, z.code, techs)
+    (out / "models").mkdir(parents=True, exist_ok=True)
+    (out / "models" / f"{z.code}.json").write_text(json.dumps({"zone": z.code, "name": z.name, "tz": z.tz, "note": z.note,
+                                                              "techs": models}, indent=1))
+    return result
+
+
+def _installed_hourly(inst: pd.Series | None, times: pd.DatetimeIndex, fallback: float, lag_months: int) -> np.ndarray:
+    if inst is None or inst.dropna().empty:
+        return np.full(len(times), fallback)
+    s = inst.dropna()
+    s.index = s.index + pd.DateOffset(months=lag_months)
+    return s.reindex(s.index.union(times)).ffill().bfill().reindex(times).values
+
+
+def _stack(feats, actual: pd.Series, inst: pd.Series | None, tz: str, tech: str):
+    Xs, ts, runs = [], [], []
+    for run, t, w, s in feats["rows"]:
+        X = w if FEATURE[tech] == "wind" else s
+        Xs.append(X)
+        ts.extend(t)
+        runs.extend([run] * len(t))
+    if not Xs:
+        return (None,) * 5
+    X = np.vstack(Xs)
+    times = pd.DatetimeIndex(ts)
+    y = actual.reindex(times).values
+    cap_fallback = float(np.nanmax(actual.values))
+    inst_now = _installed_hourly(inst, times, cap_fallback, 0)
+    inst_lag = _installed_hourly(inst, times, cap_fallback, 1)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        y_cf = np.where(inst_now > 0, y / inst_now, np.nan)
+    y_cf[(y_cf < 0) | (y_cf > 1.2)] = np.nan
+    return X, y_cf, list(times), runs, inst_lag
+
+
+def _eval_mask(frame: pd.DataFrame) -> np.ndarray:
+    return frame["forecast_mw"].notna().values & frame["actual_mw"].notna().values
+
+
+def _metrics(f: pd.DataFrame) -> dict:
+    if f.empty:
+        return {}
+    cap = float(f["installed_mw"].mean())
+    out = {"hours": int(len(f)), "from": str(pd.Timestamp(f["time"].min()).date()), "to": str(pd.Timestamp(f["time"].max()).date()),
+           "installed_mw_mean": round(cap, 0)}
+    for col, name in (("forecast_mw", "ours"), ("persistence_mw", "persistence"), ("tso_mw", "tso")):
+        g = f[f[col].notna()]
+        if len(g) < 24:
+            continue
+        err = g[col] - g["actual_mw"]
+        out[name] = {"mae_mw": round(float(err.abs().mean()), 1), "nmae_pct_of_capacity": round(100 * float(err.abs().mean()) / cap, 2),
+                     "bias_mw": round(float(err.mean()), 1), "rmse_mw": round(float(np.sqrt((err ** 2).mean())), 1), "hours": int(len(g))}
+    both = f[f["tso_mw"].notna()]
+    if len(both) >= 24:
+        out["ours_on_tso_hours_mae_mw"] = round(float((both["forecast_mw"] - both["actual_mw"]).abs().mean()), 1)
+    if "ours" in out and "persistence" in out:
+        out["skill_vs_persistence_pct"] = round(100 * (1 - out["ours"]["mae_mw"] / out["persistence"]["mae_mw"]), 1)
+    if "tso" in out and "ours_on_tso_hours_mae_mw" in out:
+        out["skill_vs_tso_pct"] = round(100 * (1 - out["ours_on_tso_hours_mae_mw"] / out["tso"]["mae_mw"]), 1)
+    return out
+
+
+def _totals(result: dict, out: Path, code: str, techs: list[str]) -> None:
+    """Wind (onshore + offshore) and wind + solar totals: what moves the price."""
+    frames = {}
+    for t in techs:
+        p = out / "backtest" / f"{code}_{t}.parquet"
+        if p.exists():
+            frames[t] = pd.read_parquet(p).set_index(["run", "time"])
+    for name, parts in (("wind_total", [t for t in techs if t.startswith("wind")]), ("wind_solar_total", list(frames))):
+        parts = [p for p in parts if p in frames]
+        if len(parts) < 1 or (name == "wind_total" and len(parts) < 2) or (name == "wind_solar_total" and len(parts) < 2):
+            continue
+        idx = frames[parts[0]].index
+        for p in parts[1:]:
+            idx = idx.intersection(frames[p].index)
+        f = sum(frames[p].loc[idx, ["actual_mw", "forecast_mw", "persistence_mw", "tso_mw", "installed_mw"]] for p in parts)
+        f = f.reset_index()
+        result["metrics"][name] = _metrics(f[f["forecast_mw"].notna() & f["actual_mw"].notna()])
+
+
+def write_samples(raw: Path, out: Path) -> None:
+    """Copy one small raw file of each kind for parser tests."""
+    s = out / "samples"
+    s.mkdir(parents=True, exist_ok=True)
+    for pat in ("public_power_de_*.json", "installed_de.json", "tso_de_wind_onshore_*.json"):
+        files = sorted((raw / "DE").glob(pat))
+        if files:
+            shutil.copy(files[-1], s / files[-1].name)
+            meta = files[-1].with_name(files[-1].stem + ".meta.json")
+            if meta.exists():
+                shutil.copy(meta, s / meta.name)
+
+
+def report(summary: dict) -> str:
+    lines = ["# Zone wind and solar backtest", "", f"Model {summary['model_version']}, ECMWF IFS 00Z open data, "
+             f"{summary['start']} to {summary['end']} ({summary['days_used']} runs). Walk-forward by month, scored on the "
+             "next local day. nMAE is mean absolute error as % of installed capacity; skill is the MAE cut vs the baseline.", "",
+             "| Zone | Series | Hours | ours nMAE % | persistence nMAE % | TSO nMAE % | skill vs persistence % | skill vs TSO % |",
+             "|---|---|---|---|---|---|---|---|"]
+    for code, r in summary["zones"].items():
+        if "error" in r:
+            lines.append(f"| {code} | failed: {r['error'][:80]} | | | | | | |")
+            continue
+        for series, m in r["metrics"].items():
+            if not m:
+                continue
+            g = {k: m.get(k, {}).get("nmae_pct_of_capacity", "") for k in ("ours", "persistence", "tso")}
+            lines.append(f"| {code} | {series} | {m['hours']} | {g['ours']} | {g['persistence']} | {g['tso']} | "
+                         f"{m.get('skill_vs_persistence_pct', '')} | {m.get('skill_vs_tso_pct', '')} |")
+    return "\n".join(lines) + "\n"
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="out")
+    ap.add_argument("--start", default=os.environ.get("ZB_START", "2025-01-01"))
+    ap.add_argument("--end", default=os.environ.get("ZB_END") or str((datetime.now(UTC) - pd.Timedelta(days=3)).date()))
+    ap.add_argument("--zones", default=os.environ.get("ZB_ZONES", ",".join(ZONES)))
+    ap.add_argument("--archive", default=os.environ.get("ZB_ARCHIVE", "archive/ifs"))
+    ap.add_argument("--raw", default=os.environ.get("ZB_RAW", "archive/raw"))
+    ap.add_argument("--workers", type=int, default=int(os.environ.get("ZB_WORKERS", "6")))
+    a = ap.parse_args(argv)
+    out, archive, raw = Path(a.out), Path(a.archive), Path(a.raw)
+    out.mkdir(parents=True, exist_ok=True)
+    days = [str(d.date()) for d in pd.date_range(a.start, a.end, freq="D")]
+    status = build_archive(days, archive, a.workers)
+    bad = {d: s for d, s in status.items() if not s.startswith(("cached", "fetched"))}
+    print(f"archive: {len(days) - len(bad)} of {len(days)} runs; {len(bad)} missing/failed", flush=True)
+    arc = load_archive(days, archive)
+    summary = {"model_version": "zone-ws-1.0", "start": a.start, "end": a.end, "days_used": len(arc["days"]),
+               "archive_missing": bad, "generated_at": datetime.now(UTC).isoformat(), "zones": {}}
+    for code in a.zones.split(","):
+        try:
+            summary["zones"][code] = run_zone(ZONES[code], arc, a.start, a.end, raw, out)
+            print(f"{code}: {json.dumps(summary['zones'][code]['metrics'])[:600]}", flush=True)
+        except Exception as exc:  # noqa: BLE001 - one zone failing never stops the others
+            traceback.print_exc()
+            summary["zones"][code] = {"error": repr(exc)}
+        (out / "summary.json").write_text(json.dumps(summary, indent=1, default=str))
+    write_samples(raw, out)
+    (out / "report.md").write_text(report(summary))
+    print(report(summary))
+    return 0 if any("error" not in r for r in summary["zones"].values()) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -26,6 +26,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - name: Restore weather archive (past ECMWF runs, cropped; zone_backtest)
+        uses: actions/cache/restore@v4
+        with:
+          path: archive
+          key: zone-archive-v1-${{ github.run_id }}
+          restore-keys: zone-archive-v1-
       - name: Run job
         env:
           JOB: ${{ inputs.job || (startsWith(github.ref_name, 'spike/basis') && 'services.jobs.basis_check.run') || (startsWith(github.ref_name, 'spike/probe') && 'services.jobs.probe.run') || (startsWith(github.ref_name, 'm3-') && 'services.jobs.nowcast_replay.run') || (startsWith(github.ref_name, 'm5-') && 'services.jobs.demand_backtest.run') || 'services.jobs.blend_backtest.run' }}
@@ -33,6 +39,12 @@ jobs:
           mkdir -p out
           set -o pipefail
           python -m "$JOB" --out out 2>&1 | tee out/run.log
+      - name: Save weather archive
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: archive
+          key: zone-archive-v1-${{ github.run_id }}
       - name: Publish output to spike-results branch
         if: always()
         env:
