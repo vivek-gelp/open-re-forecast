@@ -20,6 +20,7 @@ import argparse
 import json
 import os
 import shutil
+import time
 import traceback
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from datetime import UTC, datetime
@@ -39,11 +40,15 @@ MIN_TRAIN_MONTHS = 3
 # ---------- 1. archive ----------
 def _one_day(day: str, archive: str, model: str = "ifs") -> tuple[str, str]:
     path = Path(archive) / f"{day}.npz"
+    marker = path.with_suffix(".missing")
     if path.exists():
         return day, "cached"
+    if marker.exists():  # the bucket answered 403/404 before: do not ask again
+        return day, f"missing: {marker.read_text().strip()}"
     try:
         d = gfs_archive.fetch_day(day) if model == "gfs" else ecmwf_archive.fetch_day(day, model)
     except (ecmwf_archive.MissingRun, gfs_archive.MissingRun) as exc:
+        marker.write_text(str(exc))
         return day, f"missing: {exc}"
     except Exception as exc:  # noqa: BLE001
         return day, f"failed: {exc!r}"
@@ -54,18 +59,31 @@ def _one_day(day: str, archive: str, model: str = "ifs") -> tuple[str, str]:
     return day, "fetched"
 
 
-def build_archive(days: list[str], archive: Path, workers: int, model: str = "ifs") -> dict:
+def build_archive(days: list[str], archive: Path, workers: int, model: str = "ifs", budget_min: float = 0) -> dict:
+    """Fetch the days not yet on disk. With budget_min > 0, stop asking for new days after that many minutes:
+    the archive is cached between runs, so the next run carries on where this one stopped."""
     archive.mkdir(parents=True, exist_ok=True)
+    deadline = time.monotonic() + budget_min * 60 if budget_min > 0 else None
     status = {}
     with ProcessPoolExecutor(workers) as ex:
-        futs = [ex.submit(_one_day, d, str(archive), model) for d in days]
+        futs = {ex.submit(_one_day, d, str(archive), model): d for d in days}
         for n, f in enumerate(as_completed(futs), 1):
+            if f.cancelled():
+                continue
             day, st = f.result()
             status[day] = st
             if n % 50 == 0:
                 print(f"archive {model} {n}/{len(days)}", flush=True)
+            if deadline and time.monotonic() > deadline:
+                stopped = sum(g.cancel() for g in futs)
+                if stopped:
+                    print(f"archive {model}: time budget used, {stopped} days left for the next run", flush=True)
+                deadline = None
+    for f, d in futs.items():
+        if f.cancelled():
+            status[d] = "skipped: time budget"
     retry = [d for d, st in status.items() if st.startswith("failed")]
-    if retry:  # usually S3 throttling: one slower second pass
+    if retry and not any(st.startswith("skipped") for st in status.values()):  # usually S3 throttling: one slower pass
         print(f"archive {model}: retrying {len(retry)} failed days", flush=True)
         with ProcessPoolExecutor(max(1, workers // 4)) as ex:
             for day, st in ex.map(_one_day, retry, [str(archive)] * len(retry), [model] * len(retry)):
@@ -311,13 +329,15 @@ def main(argv=None) -> int:
     ap.add_argument("--models", default=os.environ.get("ZB_MODELS", "ifs,aifs,gfs"))
     ap.add_argument("--raw", default=os.environ.get("ZB_RAW", "archive/raw"))
     ap.add_argument("--workers", type=int, default=int(os.environ.get("ZB_WORKERS", "8")))
+    ap.add_argument("--budget-min", type=float, default=float(os.environ.get("ZB_BUDGET_MIN", "0")),
+                    help="minutes per model for fetching new archive days (0 = no limit)")
     a = ap.parse_args(argv)
     out, archive, raw = Path(a.out), Path(a.archive), Path(a.raw)
     out.mkdir(parents=True, exist_ok=True)
     days = [str(d.date()) for d in pd.date_range(a.start, a.end, freq="D")]
     arcs, bad = {}, {}
     for model in a.models.split(","):
-        status = build_archive(days, archive / model, a.workers, model)
+        status = build_archive(days, archive / model, a.workers, model, a.budget_min)
         bad[model] = {d: s for d, s in status.items() if not s.startswith(("cached", "fetched"))}
         print(f"archive {model}: {len(days) - len(bad[model])} of {len(days)} runs; {len(bad[model])} missing/failed", flush=True)
         arc = load_archive(days, archive / model)

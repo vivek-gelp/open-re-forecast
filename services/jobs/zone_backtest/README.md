@@ -16,7 +16,7 @@ On GitHub Actions: dispatch the `spike` workflow with `job=services.jobs.zone_ba
 data/sources/ecmwf_archive, data/sources/energy_charts, layers/zones, features/zone_wind_solar.
 
 ## How it fails
-A day missing on the bucket is skipped and listed (`archive_missing`). A zone whose actuals cannot be fetched is listed with its error; the others go on. Each month is forecast only by a model fitted on earlier months with last month's installed capacity, so there is no look-ahead; the first three months are training only.
+A day missing on the bucket is skipped and listed (`archive_missing`), and a `<day>.missing` marker stops later runs asking again. S3 throttles heavy reads (503 SlowDown), so a full archive takes several runs: `--budget-min` (spike.yml sets 60) caps the minutes each model spends fetching new days, the archive is cached between runs, and each run trains on what it has (`days_used` in `summary.json`). A zone whose actuals cannot be fetched is listed with its error; the others go on. Each month is forecast only by a model fitted on earlier months with last month's installed capacity, so there is no look-ahead; the first three months are training only.
 
 ## Data freshness
 Run by hand (monthly refit is the aim). Training window in `summary.json`.

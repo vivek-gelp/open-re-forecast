@@ -35,6 +35,7 @@ jobs:
       - name: Run job
         env:
           JOB: ${{ inputs.job || (startsWith(github.ref_name, 'spike/basis') && 'services.research.basis_check.run') || (startsWith(github.ref_name, 'spike/probe') && 'services.research.probe.run') || (startsWith(github.ref_name, 'm3-') && 'services.research.nowcast_replay.run') || (startsWith(github.ref_name, 'm5-') && 'services.research.demand_backtest.run') || 'services.research.blend_backtest.run' }}
+          ZB_BUDGET_MIN: "60"  # zone_backtest: minutes per weather model for new archive days; later runs continue
         run: |
           mkdir -p out
           set -o pipefail

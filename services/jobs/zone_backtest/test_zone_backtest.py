@@ -83,7 +83,14 @@ def test_one_day_reports_missing_and_failed_runs(tmp_path, monkeypatch):
 
     monkeypatch.setattr(zb.ecmwf_archive, "fetch_day", missing)
     monkeypatch.setattr(zb.gfs_archive, "fetch_day", gfs_missing)
-    assert zb._one_day("2026-01-01", str(tmp_path), "ifs")[1].startswith("missing")
-    assert zb._one_day("2026-01-01", str(tmp_path), "gfs")[1].startswith("missing")
+    for m in ("ifs", "gfs", "aifs"):
+        (tmp_path / m).mkdir()
+    assert zb._one_day("2026-01-01", str(tmp_path / "ifs"), "ifs")[1].startswith("missing")
+    assert zb._one_day("2026-01-01", str(tmp_path / "gfs"), "gfs")[1].startswith("missing")
     monkeypatch.setattr(zb.ecmwf_archive, "fetch_day", boom)
-    assert zb._one_day("2026-01-01", str(tmp_path), "aifs")[1].startswith("failed")
+    assert zb._one_day("2026-01-01", str(tmp_path / "aifs"), "aifs")[1].startswith("failed")
+    # a missing run leaves a marker, so the next run does not ask the bucket again (even if it would now fail)
+    assert (tmp_path / "ifs" / "2026-01-01.missing").exists()
+    assert zb._one_day("2026-01-01", str(tmp_path / "ifs"), "ifs")[1].startswith("missing")
+    # a failed fetch leaves no marker: it is tried again next time
+    assert not (tmp_path / "aifs" / "2026-01-01.missing").exists()
