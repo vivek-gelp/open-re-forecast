@@ -1,7 +1,7 @@
 # Spec: open renewables forecast, version 1
 
 Source of truth for scope. Scope changes edit this file first, in their own pull request.
-Validation dossier: `ideas/forecasting-vs-demand/`. Scorecard: https://claude.ai/artifact/Mkh3BJF5R4UTnkykQJXviv
+Validation dossier: `docs/dossier/ideas/forecasting-vs-demand/`. Scorecard: https://claude.ai/artifact/Mkh3BJF5R4UTnkykQJXviv
 
 ## Why
 Storage developers, traders, analysts and journalists cannot see ahead how much of each Indian state's demand solar and wind will cover. Grid-India publishes state actuals once a day; state RE forecasts stay inside SLDCs and REMCs. India curtailed ~2.1 TWh in FY25-26 while evenings ran 2.5-4.2 GW short. Nobody publishes a state RE forecast against demand, or scores one in public.

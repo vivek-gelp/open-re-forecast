@@ -10,7 +10,7 @@ CEA's Daily Renewable Generation Report prints two state totals:
 They differ a lot. On 9 Dec 2026, Rajasthan solar was 159.4 MU on one basis and 34.76 MU on the other. The live forecast was calibrated on RE-FUSED, so its scores must use whichever basis matches RE-FUSED.
 
 ## Check
-`services/jobs/basis_check` covers 1 Oct to 15 Nov 2025, the last weeks before RE-FUSED ends. It compares both CEA bases with RE-FUSED (`re_all_solar_gwh`, `re_all_wind_gwh`) for RJ, GJ and TN. GitHub Actions run 48640956921; output in `spike-results:runs/48640956921/basis_check.json`.
+`services/research/basis_check` covers 1 Oct to 15 Nov 2025, the last weeks before RE-FUSED ends. It compares both CEA bases with RE-FUSED (`re_all_solar_gwh`, `re_all_wind_gwh`) for RJ, GJ and TN. GitHub Actions run 48640956921; output in `spike-results:runs/48640956921/basis_check.json`.
 
 Each cell is the mean of CEA divided by RE-FUSED, then the mean absolute percentage error, over 39 days.
 

@@ -52,6 +52,7 @@ def send(h, status: int, body: dict, cache: int = 0):
     h.send_response(status)
     h.send_header("Content-Type", "application/json")
     h.send_header("Access-Control-Allow-Origin", "*")
-    h.send_header("Cache-Control", f"public, max-age={cache}" if cache else "no-store")
+    # errors are never cached: a 503 before the first publish must not hide the data once it lands
+    h.send_header("Cache-Control", f"public, max-age={cache}" if cache and 200 <= status < 300 else "no-store")
     h.end_headers()
     h.wfile.write(data)

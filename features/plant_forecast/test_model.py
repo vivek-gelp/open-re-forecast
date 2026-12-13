@@ -7,7 +7,7 @@ from features.plant_forecast import plant_forecast
 def _grid(k=0.8):
     t = pd.date_range("2026-12-11 00:00", "2026-12-14 00:00", freq="3h", tz="UTC")
     lat, lon = np.array([27.5, 27.75], "float32"), np.array([71.75, 72.0], "float32")
-    from layers.weather_points.blocks import _clearsky
+    from layers.weather_points import _clearsky
 
     cs = _clearsky(27.6, 71.9, pd.date_range(t[0], t[-1], freq="15min"))
     ghi = np.array([np.nan] + [k * cs[(cs.index > a) & (cs.index <= b)].mean() for a, b in zip(t[:-1], t[1:], strict=True)])

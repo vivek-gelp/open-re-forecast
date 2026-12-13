@@ -29,6 +29,9 @@ jobs:
           git worktree add /tmp/live-data origin/live-data
       - name: Ingest truth and score
         run: python -m services.jobs.truth_ingest.run --data /tmp/live-data --days 10
+      - name: Score European zone forecasts (Energy-Charts actuals)
+        continue-on-error: true  # never blocks the India scores from being committed
+        run: python -m services.jobs.zone_scoring.run --data /tmp/live-data --days 10
       - name: Commit to live-data
         run: |
           set -e

@@ -12,6 +12,7 @@ Each milestone is a vertical slice from data source to screen, 1 to 3 days, endi
 | M6 | GJ and TN through the same adapters | 2 | Adding a state was config + points only, no code change in features | Preview link |
 | M7 | Live nowcast + ramp alerts, 3 states | 3 | Nowcast layer refreshes every 15 min; a test alert reaches email/Telegram | Preview + alert screenshot |
 | M8 | APIs for the other products + MCP: `plant-forecast/v1` (Plant Ledger), `weather/v1` (globe) | 2 | Plant Ledger's client checks pass against our preview URL; globe reads weather from it | Contract tests green |
+| M10 | European zone wind and solar (decision 0017): DE first, 11 zones by config, from ECMWF 00Z before the 12:00 CET gate | 2 | `/v1/zone-forecast` on production shows tomorrow's hourly MW per zone by 09:00 UTC, with a walk-forward backtest vs persistence and TSO in the PR | Production link + report |
 | M9 | Launch hardening: licences, as-of dates, error tracking, analytics, uptime check, report-wrong-data, budget alert | 1 | Release checklist in docs/release.md all ticked | Production link |
 
 Weather sources, nowcast inputs and scoring follow docs/decisions/0005.

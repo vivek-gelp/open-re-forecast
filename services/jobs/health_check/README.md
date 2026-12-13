@@ -21,5 +21,8 @@ A network error from the runner raises and fails the run, which also alerts; che
 ## Limits
 Alerts only through GitHub's failed-run email to the owner. GitHub switches scheduled workflows off after 60 days without repository activity; re-enable `health` (and `live`) in the Actions tab if that happens.
 
+## Data freshness
+Every 6 h (GitHub cron, which can be late); alerts if scores are over 30 h old.
+
 ## Owner and status
 Claude. Active (M9).

@@ -6,12 +6,24 @@ name: live
 # site code rebuilds production at once; fix/** and m*-* branches go to site-preview.
 on:
   schedule:
+    # ECMWF 00Z lands about 07:35 UTC and the European day-ahead gate closes at 11:00 UTC (10:00 in summer).
+    # GitHub fires crons late or not at all, so there are several; the guard step skips a run with no new work.
+    # A Vercel cron (apps/web/api/cron-dispatch.py) dispatches this workflow too, once a token is set.
+    - cron: "47 7 * * *"
+    - cron: "17 8 * * *"
     - cron: "40 8 * * *"
+    - cron: "17 9 * * *"
     - cron: "40 20 * * *"
+    - cron: "17 21 * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Run even if the latest ECMWF run was already used"
+        type: boolean
+        default: true
   push:
     branches: ["main", "m*-*", "fix/**"]
-    paths: ["services/jobs/live_forecast/**", "features/live_state/**", "data/sources/ecmwf_open/**", "data/sources/gfs/**", "features/demand/**", "features/plant_forecast/**",
+    paths: ["services/jobs/live_forecast/**", "features/live_state/**", "data/sources/ecmwf_open/**", "data/sources/gfs/**", "features/demand/**", "features/plant_forecast/**", "features/zone_wind_solar/**",
             "layers/**", "apps/web/**", "vercel.json", ".github/workflows/live.yml"]
 permissions:
   contents: write
@@ -27,8 +39,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Guard (scheduled and unforced runs only)
+        id: guard
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.force }}" = "true" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          pip install -q requests pandas
+          git fetch -q origin live-data 2>/dev/null && git show origin/live-data:forecast/latest.json > /tmp/latest.json 2>/dev/null || true
+          python -m services.jobs.live_forecast.guard --latest /tmp/latest.json
       - run: pip install -r requirements.txt
+        if: steps.guard.outputs.go == 'true'
       - name: Forecast
+        if: steps.guard.outputs.go == 'true'
         run: |
           set -o pipefail
           mkdir -p site-data
@@ -36,7 +57,7 @@ jobs:
           cp -r site-data /tmp/site-data  # survives the branch switches below
       - name: Keep history on live-data
         # main only: live-data is the scoring/refit archive, so forecasts from unreviewed branch code stay out of it
-        if: github.ref_name == 'main'
+        if: github.ref_name == 'main' && steps.guard.outputs.go == 'true'
         run: |
           set -e
           git config user.name "forecast-bot"; git config user.email "forecast-bot@users.noreply.github.com"
@@ -45,9 +66,11 @@ jobs:
           mkdir -p forecast/history
           cp /tmp/site-data/forecast/latest.json forecast/latest.json
           cp /tmp/site-data/forecast/history/*.json forecast/history/
+          if [ -d /tmp/site-data/forecast/zones ]; then mkdir -p forecast/zones/history && cp -r /tmp/site-data/forecast/zones/. forecast/zones/; fi
           git add forecast && git commit -qm "forecast $(date -u +%Y-%m-%dT%H:%MZ) from ${SRC_SHA::7} on ${GITHUB_REF_NAME}" && git push origin live-data
       - name: Rebuild site branch
         # main's site plus newest data; on m2-* branches, publish to site-preview instead
+        if: steps.guard.outputs.go == 'true'
         run: |
           set -e
           git config user.name "forecast-bot"; git config user.email "forecast-bot@users.noreply.github.com"
@@ -59,15 +82,33 @@ jobs:
           for d in layers/__init__.py layers/weather_grid layers/weather_points features/__init__.py features/plant_forecast; do
             [ -e "$d" ] && cp -r "$d" "/tmp/site/$d"
           done
-          find /tmp/site -name '__pycache__' -prune -exec rm -rf {} + ; find /tmp/site -name 'test_*.py' -delete
+          find /tmp/site -name '__pycache__' -prune -exec rm -rf {} + ; find /tmp/site -name 'test_*.py' -delete; rm -rf /tmp/site/samples
           # one folder per weather region (data/grids/<region>/<model>.npz)
           if [ -d /tmp/site-data/grids ]; then mkdir -p /tmp/site/data/grids && cp -r /tmp/site-data/grids/. /tmp/site/data/grids/; fi
           git checkout --orphan "tmp-$TARGET" && git rm -rfq . && git clean -fdxq
           cp -r /tmp/site/. . && python3 -c "import json; d=json.load(open('vercel.json')); d['outputDirectory']='.'; d['functions']={'api/*.py': {'includeFiles': '{api,layers,features,data}/**', 'maxDuration': 30}}; json.dump(d, open('vercel.json','w'), indent=2)"
           mkdir -p data/forecast && cp /tmp/site-data/forecast/latest.json data/forecast/latest.json
+          # European zones: this run's 00Z forecast, else the last one kept on live-data (12Z runs make none)
+          if [ -f /tmp/site-data/forecast/zones/latest.json ]; then cp /tmp/site-data/forecast/zones/latest.json data/forecast/zones.json
+          elif git fetch -q origin live-data 2>/dev/null && git cat-file -e origin/live-data:forecast/zones/latest.json 2>/dev/null; then
+            git show origin/live-data:forecast/zones/latest.json > data/forecast/zones.json
+          fi
+          # past zone forecasts as issued (last 90 00Z runs) for /v1/zone-forecast?run=
+          if git cat-file -e origin/live-data:forecast/zones/history 2>/dev/null; then
+            mkdir -p data/forecast/zones/history
+            for f in $(git ls-tree --name-only origin/live-data forecast/zones/history/ | grep 'T00Z.json$' | sort | tail -90); do
+              git show "origin/live-data:$f" > "data/forecast/zones/history/$(basename "$f")"
+            done
+          fi
+          if [ -d /tmp/site-data/forecast/zones/history ]; then
+            mkdir -p data/forecast/zones/history && cp /tmp/site-data/forecast/zones/history/*T00Z.json data/forecast/zones/history/ 2>/dev/null || true
+          fi
           # public view of the scores only: no numbers until a basis is published (scores/latest.json stays private)
           if git fetch -q origin live-data 2>/dev/null && git cat-file -e origin/live-data:scores/public.json 2>/dev/null; then
             mkdir -p data/scores && git show origin/live-data:scores/public.json > data/scores/latest.json
+          fi
+          if git cat-file -e origin/live-data:scores/zones.json 2>/dev/null; then
+            mkdir -p data/scores && git show origin/live-data:scores/zones.json > data/scores/zones.json
           fi
           git add -A && git commit -qm "site: ${GITHUB_SHA::7} + forecast $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -f origin "HEAD:refs/heads/$TARGET"

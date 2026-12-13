@@ -1,7 +1,8 @@
 """CI check: every unit folder has a README.md with the required headings.
 
-Unit folders: data/sources/*, data/schema, layers/*, features/*, services/api,
-services/jobs/*, apps/*, shared/*, infra. Sources also need 'Data freshness'.
+Unit folders: data/sources/*, data/schema, layers/*, features/*, services/jobs/*,
+services/research/*, apps/*, apps/web/api, shared/*, infra. Every one needs all eight
+headings (Data freshness may say n/a or name the upstream).
 """
 from __future__ import annotations
 
@@ -9,8 +10,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REQUIRED = ["Purpose", "Inputs", "Outputs", "How to run and test", "Depends on", "How it fails", "Owner and status"]
-GLOBS = ["data/sources/*", "data/schema", "layers/*", "features/*", "services/api", "services/jobs/*", "apps/*", "shared/*", "infra"]
+REQUIRED = ["Purpose", "Inputs", "Outputs", "How to run and test", "Depends on", "How it fails", "Data freshness", "Owner and status"]
+GLOBS = ["data/sources/*", "data/schema", "layers/*", "features/*", "services/jobs/*", "services/research/*", "apps/*", "apps/web/api",
+         "shared/*", "infra"]
 
 
 def unit_folders():
@@ -26,8 +28,7 @@ def check(folder: Path) -> list[str]:
     if not readme.exists():
         return [f"{rel}: no README.md"]
     heads = {line.lstrip("#").strip().lower() for line in readme.read_text().splitlines() if line.startswith("## ")}
-    need = REQUIRED + (["Data freshness"] if "data/sources" in str(rel) else [])
-    return [f"{rel}: missing heading '{h}'" for h in need if h.lower() not in heads]
+    return [f"{rel}: missing heading '{h}'" for h in REQUIRED if h.lower() not in heads]
 
 
 def main() -> int:

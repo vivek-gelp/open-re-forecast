@@ -18,5 +18,8 @@ pandas, numpy.
 ## How it fails
 Calibration needs at least 7 past days with actuals; earlier days return NaN by design (no look-ahead).
 
+## Data freshness
+n/a: research code for the M1 backtest; uses the data its caller fetched.
+
 ## Owner and status
 Claude. Active (M1).

@@ -10,13 +10,16 @@ Satellite GHI at cluster points (Open-Meteo satellite radiation for research rep
 `clear_sky_index`, `persistence_nowcast`, `blend_weight`, `ramp_events`.
 
 ## How to run and test
-`python -m pytest features/nowcast`; replay: `services/jobs/nowcast_replay`.
+`python -m pytest features/nowcast`; replay: `services/research/nowcast_replay`.
 
 ## Depends on
 pandas, numpy; layers/weather_points for clear-sky.
 
 ## How it fails
 At dawn and dusk the clear-sky index is undefined (clear-sky < 50 W/m2) and is left empty; the nowcast falls back to NWP there.
+
+## Data freshness
+n/a until a licensed live satellite feed exists (decision 0010).
 
 ## Owner and status
 Claude. Active (M3).

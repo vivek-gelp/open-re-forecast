@@ -18,5 +18,8 @@ None.
 ## How it fails
 Wrong or missing cluster skews a state's forecast; check the state's per-tech skill in the accuracy table.
 
+## Data freshness
+Static cluster points, changed only when capacity moves to new areas (by hand, reviewed).
+
 ## Owner and status
 Claude. Stopgap for M1.

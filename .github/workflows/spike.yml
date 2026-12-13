@@ -5,12 +5,12 @@ name: spike
 on:
   push:
     branches: ["m1-*", "m3-*", "m5-*", "spike/**"]
-    paths: ["services/jobs/**", "data/sources/**", "features/**", "layers/**", ".github/workflows/spike.yml"]
+    paths: ["services/jobs/**", "services/research/**", "data/sources/**", "features/**", "layers/**", ".github/workflows/spike.yml"]
   workflow_dispatch:
     inputs:
       job:
         description: "Module to run"
-        default: "services.jobs.blend_backtest.run"
+        default: "services.research.blend_backtest.run"
 permissions:
   contents: write
 concurrency:
@@ -19,24 +19,37 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - name: Restore weather archive (past ECMWF runs, cropped; zone_backtest)
+        uses: actions/cache/restore@v4
+        with:
+          path: archive
+          key: zone-archive-v1-${{ github.run_id }}
+          restore-keys: zone-archive-v1-
       - name: Run job
         env:
-          JOB: ${{ inputs.job || (startsWith(github.ref_name, 'spike/basis') && 'services.jobs.basis_check.run') || (startsWith(github.ref_name, 'spike/probe') && 'services.jobs.probe.run') || (startsWith(github.ref_name, 'm3-') && 'services.jobs.nowcast_replay.run') || (startsWith(github.ref_name, 'm5-') && 'services.jobs.demand_backtest.run') || 'services.jobs.blend_backtest.run' }}
+          JOB: ${{ inputs.job || (startsWith(github.ref_name, 'spike/basis') && 'services.research.basis_check.run') || (startsWith(github.ref_name, 'spike/probe') && 'services.research.probe.run') || (startsWith(github.ref_name, 'm3-') && 'services.research.nowcast_replay.run') || (startsWith(github.ref_name, 'm5-') && 'services.research.demand_backtest.run') || 'services.research.blend_backtest.run' }}
+          ZB_BUDGET_MIN: "60"  # zone_backtest: minutes per weather model for new archive days; later runs continue
         run: |
           mkdir -p out
           set -o pipefail
           python -m "$JOB" --out out 2>&1 | tee out/run.log
+      - name: Save weather archive
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: archive
+          key: zone-archive-v1-${{ github.run_id }}
       - name: Publish output to spike-results branch
         if: always()
         env:
-          JOB: ${{ inputs.job || (startsWith(github.ref_name, 'spike/basis') && 'services.jobs.basis_check.run') || (startsWith(github.ref_name, 'spike/probe') && 'services.jobs.probe.run') || (startsWith(github.ref_name, 'm3-') && 'services.jobs.nowcast_replay.run') || (startsWith(github.ref_name, 'm5-') && 'services.jobs.demand_backtest.run') || 'services.jobs.blend_backtest.run' }}
+          JOB: ${{ inputs.job || (startsWith(github.ref_name, 'spike/basis') && 'services.research.basis_check.run') || (startsWith(github.ref_name, 'spike/probe') && 'services.research.probe.run') || (startsWith(github.ref_name, 'm3-') && 'services.research.nowcast_replay.run') || (startsWith(github.ref_name, 'm5-') && 'services.research.demand_backtest.run') || 'services.research.blend_backtest.run' }}
         run: |
           set -e
           RUN_DIR="runs/${GITHUB_RUN_ID}"

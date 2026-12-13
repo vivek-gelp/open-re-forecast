@@ -18,5 +18,8 @@ The folders above; network to data.ecmwf.int and nomads.ncep.noaa.gov.
 ## How it fails
 A failed model is listed in `models_failed` and left out; the job fails only if all fail. Check the workflow log first; raw GRIB files are kept per run with a manifest.
 
+## Data freshness
+After each ECMWF run: 00Z about 07:35 UTC, 12Z about 19:35 UTC. Several GitHub crons plus a Vercel cron start it; a guard skips runs already made.
+
 ## Owner and status
 Claude. Active (M2).

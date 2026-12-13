@@ -18,5 +18,8 @@ pandas.
 ## How it fails
 Non-positive or duplicate rows raise ValueError at load. A stale as-of date under-forecasts fast-growing states; the site shows the as-of date.
 
+## Data freshness
+MNRE state-wise capacity, updated by hand monthly; `as_of` in capacity.csv says how old it is.
+
 ## Owner and status
 Claude. Active (M2). Current data: MNRE, as on 31 Oct 2026.

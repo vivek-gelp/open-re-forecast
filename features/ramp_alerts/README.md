@@ -18,5 +18,8 @@ features/nowcast.
 ## How it fails
 Alert storms: one alert per state per ramp, with a cool-down.
 
+## Data freshness
+n/a: planned, no code yet.
+
 ## Owner and status
-Claude. Planned (M7).
+Planned, no code yet. Claude. Planned (M7).

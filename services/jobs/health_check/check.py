@@ -13,6 +13,7 @@ import requests
 
 MAX_AGE_H = 14  # live job runs every 12 h
 MAX_SCORES_AGE_H = 30  # truth job runs daily; a missed cron run is caught the next day
+MAX_ZONE_RUN_AGE_H = 33  # zone forecast comes from the 00Z run, published about 08:00 UTC each day
 
 
 def evaluate(latest: dict, now: datetime) -> list[str]:
@@ -42,6 +43,18 @@ def evaluate_scores(doc: dict, now: datetime) -> list[str]:
     return [f"scores are {age_h:.1f} h old (limit {MAX_SCORES_AGE_H} h): did the truth job run?"] if age_h > MAX_SCORES_AGE_H else []
 
 
+def evaluate_zones(doc: dict, now: datetime) -> list[str]:
+    try:
+        run = datetime.fromisoformat(doc["run"])
+    except (KeyError, ValueError):
+        return ["zone forecast has no valid run"]
+    age_h = (now - run).total_seconds() / 3600
+    problems = [f"zone forecast is from a run {age_h:.1f} h old (limit {MAX_ZONE_RUN_AGE_H} h)"] if age_h > MAX_ZONE_RUN_AGE_H else []
+    if "DE" not in doc.get("zones", {}):
+        problems.append("zone DE missing from the zone forecast")
+    return problems
+
+
 MCP_INIT = {"jsonrpc": "2.0", "id": 1, "method": "initialize",
             "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "health-check", "version": "1"}}}
 
@@ -55,6 +68,8 @@ def check(base: str, now: datetime | None = None, get=requests.get, post=request
     problems += evaluate(r.json(), now)
     sc = get(f"{base}/v1/scores", timeout=30)
     problems += evaluate_scores(sc.json(), now) if sc.status_code == 200 else [f"/v1/scores HTTP {sc.status_code}"]
+    z = get(f"{base}/v1/zone-forecast?zone=DE", timeout=30)
+    problems += evaluate_zones(z.json(), now) if z.status_code == 200 else [f"/v1/zone-forecast HTTP {z.status_code}"]
     for path in ("/v1/weather/point?lat=27.5&lon=71.9", "/v1/weather/point?lat=52.5&lon=13.4", "/v1/forecast?state=IN-RJ"):
         w = get(f"{base}{path}", timeout=60)
         if w.status_code != 200:

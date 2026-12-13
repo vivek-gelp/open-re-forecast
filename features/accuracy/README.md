@@ -18,5 +18,8 @@ pandas, numpy.
 ## How it fails
 All-NaN pairs return NaN, never zero error. A forecast issued earlier than its horizon's issue day is never used for that horizon. A day without truth is left out, not counted as zero.
 
+## Data freshness
+Daily, after the `truth` run ingests the CEA report (usually the morning after the day, sometimes later).
+
 ## Owner and status
 Claude. Active (M1).

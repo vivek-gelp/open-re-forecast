@@ -18,5 +18,8 @@ Supabase Postgres + PostGIS.
 ## How it fails
 Migration fails in CI before merge; never edited in place after merge.
 
+## Data freshness
+n/a: no database yet (decision 0001); this folder holds the planned table shapes only.
+
 ## Owner and status
 Claude. Planned (M2).

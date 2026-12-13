@@ -1,10 +1,12 @@
 """GET /v1/forecast[?state=IN-RJ][&date=YYYY-MM-DD][&blocks=1]  (contract state-forecast/v1; open, no token).
+GET /v1/forecast?zone=DE[...] is the European zone forecast (same as /v1/zone-forecast).
 
 Reads the newest batch forecast the live job wrote (data/forecast/latest.json); it never computes one.
 Without state, every state is returned. Daily totals always; 15-minute blocks only with blocks=1.
 """
 from __future__ import annotations
 
+import importlib.util
 import sys
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
@@ -17,7 +19,16 @@ HEAD = ("contract", "model_version", "issue_time", "issue_time_ist", "models", "
         "attribution", "licence")
 
 
+def _zones(q: dict) -> tuple[int, dict]:
+    spec = importlib.util.spec_from_file_location("rest_zone_forecast", Path(__file__).resolve().parent / "zone-forecast.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.handle(q)
+
+
 def handle(q: dict) -> tuple[int, dict]:
+    if q.get("zone"):
+        return _zones(q)
     doc = load_json("forecast/latest.json")
     if not doc:
         return 503, {"error": "no forecast published yet"}
