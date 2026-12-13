@@ -123,10 +123,12 @@ def zone_features(arc: dict, box) -> dict:
 # ---------- 3. backtest ----------
 def _walk_forward(X: np.ndarray, y_cf: np.ndarray, runs: list) -> tuple[np.ndarray, np.ndarray]:
     """Each month predicted by a fit on earlier months only; plus the final fit on everything."""
-    months = pd.DatetimeIndex(runs).tz_convert(None).to_period("M")
+    run_ts = pd.DatetimeIndex(runs).tz_convert(None)
+    months = run_ts.to_period("M")
     preds = np.full(len(y_cf), np.nan)
     for m in sorted(set(months))[MIN_TRAIN_MONTHS:]:
-        tr, te = months < m, months == m
+        # a run's targets reach 47 h ahead, so the last two runs before the month would train on its first hours
+        tr, te = run_ts <= m.start_time - pd.Timedelta(days=2), months == m
         try:
             w = fit(X[tr], y_cf[tr])
         except ValueError:
@@ -166,7 +168,8 @@ def run_zone(z, arcs: dict, start: str, end: str, raw: Path, out: Path) -> dict:
         for other in per_model[1:]:
             frame = frame.merge(other.drop(columns="installed_mw"), on=["run", "time"], how="outer")
         frame = frame.sort_values(["run", "time"]).reset_index(drop=True)
-        frame["installed_mw"] = _installed_hourly(inst.get(tech), pd.DatetimeIndex(frame["time"]), float(np.nanmax(act[tech])), 1)
+        ft = pd.DatetimeIndex(frame["time"])
+        frame["installed_mw"] = _installed_hourly(inst.get(tech), ft, _running_max(act[tech], ft), 1)
         t = pd.DatetimeIndex(frame["time"])
         for m in feats:
             if f"cf_{m}" in frame:
@@ -215,12 +218,23 @@ def _next_local_day(frame: pd.DataFrame, tz: str) -> np.ndarray:
     return np.asarray((t.normalize() - run.normalize()) == pd.Timedelta(days=1))
 
 
-def _installed_hourly(inst: pd.Series | None, times: pd.DatetimeIndex, fallback: float, lag_months: int) -> np.ndarray:
+def _installed_hourly(inst: pd.Series | None, times: pd.DatetimeIndex, fallback, lag_months: int) -> np.ndarray:
+    """Installed MW at each time, as known then (lag_months later). Before the first capacity figure, or with none,
+    `fallback` (a number, or a Series over `times` such as the running maximum of actuals) is used; never a later figure."""
+    fb = fallback.reindex(times).values if isinstance(fallback, pd.Series) else np.full(len(times), float(fallback))
     if inst is None or inst.dropna().empty:
-        return np.full(len(times), fallback)
+        return fb
     s = inst.dropna()
     s.index = s.index + pd.DateOffset(months=lag_months)
-    return s.reindex(s.index.union(times.unique())).ffill().bfill().reindex(times).values
+    vals = s.reindex(s.index.union(times.unique())).ffill().reindex(times).values
+    return np.where(np.isnan(vals), fb, vals)
+
+
+def _running_max(actual: pd.Series, times: pd.DatetimeIndex) -> pd.Series:
+    """The largest output seen up to each time: a capacity stand-in that uses no later data."""
+    a = actual.sort_index()
+    a = a[~a.index.duplicated()]
+    return a.cummax().reindex(a.index.union(times.unique())).ffill().reindex(times).bfill()
 
 
 def _stack(feats, actual: pd.Series, inst: pd.Series | None, tz: str, tech: str):
@@ -235,7 +249,7 @@ def _stack(feats, actual: pd.Series, inst: pd.Series | None, tz: str, tech: str)
     X = np.vstack(Xs)
     times = pd.DatetimeIndex(ts)
     y = actual.reindex(times).values
-    cap_fallback = float(np.nanmax(actual.values))
+    cap_fallback = _running_max(actual, times)
     inst_now = _installed_hourly(inst, times, cap_fallback, 0)
     inst_lag = _installed_hourly(inst, times, cap_fallback, 1)
     with np.errstate(divide="ignore", invalid="ignore"):

@@ -17,8 +17,8 @@ from urllib.parse import parse_qs, urlparse
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # Vercel does not put api/ on sys.path
 from _common import DATA_DIR, load_json, send  # noqa: E402, I001
 
-HEAD = ("contract", "model_version", "issue_time", "run", "models", "models_left_out", "source", "licence", "attribution", "method",
-        "zones_failed")
+HEAD = ("contract", "model_version", "issue_time", "run", "models", "models_left_out", "models_trained", "partial_blend",
+        "source", "licence", "attribution", "method", "zones_failed")
 ALIASES = {"DE-LU": "DE", "DK1": "DK", "DK2": "DK"}
 
 

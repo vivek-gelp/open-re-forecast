@@ -96,6 +96,7 @@ def forecast_all(grids: dict, issued: pd.Timestamp, models: dict | None = None) 
         raise ValueError("no Europe grid")
     runs = {name: _grid_steps(g)[0] for name, g in grids.items()}
     run = _latest_00z(runs)
+    trained = {name for m in models.values() for name in m.get("models", {})}
     zones, failed = {}, {}
     for code, m in models.items():
         try:
@@ -109,6 +110,9 @@ def forecast_all(grids: dict, issued: pd.Timestamp, models: dict | None = None) 
         "run": run.isoformat(), "hours_after_run": [HOURS.start, HOURS.stop],
         "models": sorted(k for k, r in runs.items() if r == run),
         "models_left_out": {k: f"{r:%Y-%m-%d %H}Z run" for k, r in runs.items() if r != run},
+        # the backtest figures are for the full blend; an early issue made before every model's run is out is flagged
+        "models_trained": sorted(trained),
+        "partial_blend": not trained <= {k for k, r in runs.items() if r == run},
         "source": "ECMWF IFS and AIFS open data 0.25 deg, NOAA GFS 0.25 deg; 00Z run", "licence": "CC BY 4.0",
         "attribution": "Weather: ECMWF open data (CC BY 4.0), NOAA GFS (US public domain). Training and scoring actuals, "
                        "installed capacity: "

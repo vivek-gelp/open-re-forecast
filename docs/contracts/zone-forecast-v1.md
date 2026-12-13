@@ -4,7 +4,7 @@ Hourly wind (onshore, offshore) and solar generation forecasts, in MW, for Europ
 
 `GET https://open-re-forecast.vercel.app/v1/zone-forecast[?zone=DE,FR][&all_hours=1][&run=YYYY-MM-DD]` (also `/v1/forecast?zone=...`; MCP tool `get_zone_forecast`). Open, no token, cached 5 minutes.
 
-Zones: DE (Germany, the German part of DE-LU; `DE-LU` is accepted), FR, NL, BE, AT, CH, CZ, PL, HU, SI, DK. A zone missing from a response had no trained model or failed that day (`zones_failed`).
+Zones: DE (Germany, the German part of DE-LU; `DE-LU` is accepted), FR, NL, BE, AT, CH, CZ, PL, HU, DK. SI (Slovenia) is configured but not served: its solar model did not beat persistence (decision 0017). A zone missing from a response had no trained model or failed that day (`zones_failed`).
 
 ```
 {
@@ -34,6 +34,7 @@ Zones: DE (Germany, the German part of DE-LU; `DE-LU` is accepted), FR, NL, BE, 
 ```
 
 - MW is the mean over the hour starting at `time`. By default only the delivery day's hours are returned; `all_hours=1` returns every hour the run covers (21 to 47 h after it) plus an `in_delivery_day` list.
+- `models` lists the weather models in this issue, `models_trained` those the zone models were trained on. `partial_blend: true` marks an early issue made before every model's 00Z run was out (GFS lands about 05:00 UTC, AIFS 05:50, IFS 07:35); the backtest figures in the response are for the full blend. Each zone's `models_used` says the same per technology. A later issue for the same run replaces it, before the gate.
 - `run=YYYY-MM-DD` returns the 00Z forecast of that date exactly as it was issued (the last 90 runs are kept; 404 names the first and last kept run). `?runs=1` lists them. Past forecasts are never recomputed, so a user can score them, or backtest a strategy on them, without look-ahead.
 - Technologies a zone does not have (no offshore wind in AT, for example) are absent.
 - After a 12Z run no new zone forecast is made; the morning's stays until the next 00Z run.

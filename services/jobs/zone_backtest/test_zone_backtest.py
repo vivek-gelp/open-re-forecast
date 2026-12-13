@@ -111,3 +111,37 @@ def test_metrics_skip_tso_with_few_hours():
     assert m["skill_vs_persistence_pct"] == 90.0
     f["tso_mw"] = 505.0
     assert zb._metrics(f)["skill_vs_tso_pct"] == -100.0
+
+
+def test_no_later_capacity_before_the_first_figure():
+    import pandas as pd
+
+    from services.jobs.zone_backtest import run as zb
+
+    inst = pd.Series([2000.0], index=pd.DatetimeIndex(["2025-06-01"], tz="UTC"))
+    t = pd.DatetimeIndex(["2025-03-10", "2025-07-10"], tz="UTC")
+    actual = pd.Series([800.0, 900.0, 1500.0], index=pd.DatetimeIndex(["2025-03-01", "2025-03-10", "2025-07-01"], tz="UTC"))
+    fb = zb._running_max(actual, t)
+    assert list(fb) == [900.0, 1500.0]  # the most seen so far, never a later peak
+    assert list(zb._installed_hourly(inst, t, fb, 0)) == [900.0, 2000.0]  # no back-fill from June's figure
+
+
+def test_walk_forward_drops_runs_whose_targets_reach_the_test_month(monkeypatch):
+    import numpy as np
+    import pandas as pd
+
+    from services.jobs.zone_backtest import run as zb
+
+    runs = list(pd.date_range("2025-01-01", "2025-05-31", freq="D", tz="UTC"))
+    X = np.arange(len(runs), dtype=float)[:, None]
+    trained_until = []
+
+    def fit(Xtr, y):
+        trained_until.append(runs[int(Xtr[:, 0].max())])
+        return np.ones(1)
+
+    monkeypatch.setattr(zb, "fit", fit)
+    monkeypatch.setattr(zb, "predict", lambda X, w: X @ w)
+    zb._walk_forward(X, np.zeros(len(runs)), runs)
+    # first test month is April (three training months); its fit stops at 30 March, not 31 March
+    assert trained_until[0] == pd.Timestamp("2025-03-30", tz="UTC")

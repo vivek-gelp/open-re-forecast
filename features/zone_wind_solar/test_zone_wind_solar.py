@@ -132,6 +132,9 @@ def test_committed_models_forecast_every_zone():
     grids = {"ifs": europe("2026-12-13T00:00Z", 3), "aifs": europe("2026-12-13T00:00Z", 6), "gfs": europe("2026-12-13T00:00Z", 1)}
     doc = forecast_all(grids, pd.Timestamp("2026-12-13T08:05Z"), models)
     assert not doc.get("zones_failed"), doc.get("zones_failed")
+    assert doc["partial_blend"] is False and doc["models_trained"] == ["aifs", "gfs", "ifs"]
+    early = forecast_all({"gfs": grids["gfs"]}, pd.Timestamp("2026-12-13T05:05Z"), models)
+    assert early["partial_blend"] is True and early["models"] == ["gfs"]
     assert set(doc["zones"]) == set(models)
     for code, z in doc["zones"].items():
         for key, vals in z["hourly"].items():

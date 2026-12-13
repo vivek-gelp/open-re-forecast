@@ -27,7 +27,7 @@ Date: 12-13 Dec 2026. Status: built by the forecast thread under Vivek's standin
    - A Vercel cron (08:00-08:59 UTC) dispatches the workflow once Vivek sets `CRON_SECRET` and `GH_DISPATCH_TOKEN` in Vercel.
 6. **Serving.** `/v1/zone-forecast` (also `/v1/forecast?zone=`) and the MCP tool `get_zone_forecast`. The contract is `docs/contracts/zone-forecast-v1.md`.
 
-7. **What is served.** A series whose walk-forward blend does not beat persistence is listed under `not_served` in the zone's model file and is not published. On the first training run that is Slovenia's solar, so Slovenia is left out. The past forecasts are served as issued with `run=` (last 90 runs).
+7. **What is served.** A series whose walk-forward blend does not beat persistence is listed under `not_served` in the zone's model file and is not published. On the first training run that is Slovenia's solar, so Slovenia is left out. The choice uses the same walk-forward backtest that the response reports, so the served series' figures are slightly flattering (a selection effect); with one series dropped out of 32 the effect is small, and the live daily scores are the independent check. The past forecasts are served as issued with `run=` (last 90 runs).
 
 ## Backtest result (spike run 49065608669, 13 Dec 2026)
 Data: 00Z runs from 1 Jan 2025 to 10 Dec 2026, 708 for IFS, 652 for AIFS and 709 for GFS. Scored from April 2025, after three training months, on about 14,700 delivery-day hours per zone. nMAE is the mean absolute error as % of installed capacity. The full table is in `report.md` on `spike-results` (`runs/49065608669/`).
@@ -51,6 +51,11 @@ What it means:
 - The blend beats each single model in most series, as decision 0008 found for India.
 - The TSOs' forecasts are better in most zones, Germany above all (wind 1.8% vs 2.9%). But they are published about 18:00 D-1, after the gate, and they use later weather runs and plant data. We beat them on wind plus solar in NL, DK and CH, and match them on onshore wind in AT and HU.
 - Our wind forecasts run low: by under 1.5% of capacity in the large zones, but 4-6% in AT, CH and CZ. The next model version should correct the bias and add more inputs (100 m wind direction, temperature for solar, the 06Z run for intraday).
+
+## Follow-ups from review (13 Dec, m11 batch)
+- Training for a test month now stops two runs before it, because a run's targets reach 47 h ahead.
+- The capacity stand-in is the running maximum of actuals up to each hour, and a later capacity figure is never back-filled to earlier dates.
+- Early issues made before all three models are in carry `partial_blend: true`.
 
 ## Not yet
 - Bidding zones inside countries (DK1/DK2, IT-North, SE4, NO2), which need their own actuals.

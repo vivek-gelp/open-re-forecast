@@ -42,7 +42,7 @@ TOOLS = [
      "rest": "forecast"},
     {"name": "get_zone_forecast",
      "description": "Hourly wind (onshore, offshore) and solar generation forecast in MW for European zones (DE, FR, NL, BE, AT, "
-                    "CH, CZ, PL, HU, SI, DK) for the next local day: a blend of ECMWF IFS, ECMWF AIFS and NOAA GFS 00Z runs, "
+                    "CH, CZ, PL, HU, DK) for the next local day: a blend of ECMWF IFS, ECMWF AIFS and NOAA GFS 00Z runs, "
                     "issued around 08:00 UTC, before the day-ahead gate. Includes installed capacity and the backtest error. "
                     "With run, a past forecast exactly as it was issued.",
      "inputSchema": {"type": "object", "properties": {
