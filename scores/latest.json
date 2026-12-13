@@ -1,6 +1,6 @@
 {
  "contract": "scores/v1",
- "generated_at": "2026-12-12T22:36:36+00:00",
+ "generated_at": "2026-12-13T04:46:27+00:00",
  "published": true,
  "basis": "geographic",
  "truth": {
@@ -9,11 +9,12 @@
   "attribution": "Actuals: Central Electricity Authority (CEA), derived figures",
   "last_day": "2026-12-10",
   "missing_recent_days": [
+   "2026-12-12",
    "2026-12-11"
   ],
   "unverified_days": []
  },
- "forecasts_scored": 13,
+ "forecasts_scored": 14,
  "forecasts_excluded": [
   "20261210T1456Z.json",
   "20261210T1520Z.json",
