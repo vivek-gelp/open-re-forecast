@@ -34,6 +34,10 @@
       "destination": "/api/forecast"
     },
     {
+      "source": "/v1/zone-forecast/history",
+      "destination": "/api/zone-history"
+    },
+    {
       "source": "/v1/zone-forecast",
       "destination": "/api/zone-forecast"
     },

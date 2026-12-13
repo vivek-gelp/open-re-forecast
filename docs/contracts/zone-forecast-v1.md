@@ -43,3 +43,19 @@ Zones: DE (Germany, the German part of DE-LU; `DE-LU` is accepted), FR, NL, BE, 
 Licence: our forecasts are CC BY 4.0. Inputs: ECMWF open data (CC BY 4.0) and NOAA GFS (US public domain) for weather; Energy-Charts (Fraunhofer ISE, CC BY 4.0) for the actuals and capacity the models are trained on. Commercial and trading use is allowed with attribution. No Open-Meteo data is used anywhere in this chain.
 
 Status: v1, 13 Dec 2026 (decision 0017).
+
+## History: `GET /v1/zone-forecast/history?zone=DE[&from=YYYY-MM-DD][&to=YYYY-MM-DD]`
+
+Our past day-ahead forecasts for one zone, hour by hour, for training and honest backtests. Open, cached 15 minutes, at most 400 days per call (default: the last 400 days).
+
+```json
+{"contract": "zone-forecast/v1", "view": "history", "zone": "DE", "hindcast_model_version": "zone-ws-1.0",
+ "hindcast_method": "walk-forward: ...", "hindcast_from": "2025-03-31T22:00Z", "first_issued": "2026-12-13T23:00Z",
+ "hourly": {"time": ["2025-03-31T22:00Z", "..."], "kind": ["hindcast", "...", "issued"],
+            "wind_onshore_mw": [12345, "..."], "wind_offshore_mw": [...], "solar_mw": [...]}}
+```
+
+- `kind: "hindcast"` hours come from the walk-forward backtest: for each delivery day, what the model said from that day's archived 00Z weather runs, fitted only on earlier months, with installed capacity as known a month earlier. Delivery-day hours only.
+- `kind: "issued"` hours are the forecasts actually published (the latest issue of each 00Z run, which is before the gate). They replace hindcast hours where both exist.
+- A technology that did not exist yet (e.g. Poland's offshore wind before 2026) is `null`; count it as zero in totals.
+- No actuals are served (they are Energy-Charts' to publish).

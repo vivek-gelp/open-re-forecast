@@ -145,3 +145,33 @@ def test_walk_forward_drops_runs_whose_targets_reach_the_test_month(monkeypatch)
     zb._walk_forward(X, np.zeros(len(runs)), runs)
     # first test month is April (three training months); its fit stops at 30 March, not 31 March
     assert trained_until[0] == pd.Timestamp("2025-03-30", tz="UTC")
+
+
+def _frame(times, val, run="2025-04-01"):
+    import pandas as pd
+
+    t = pd.DatetimeIndex(times, tz="UTC")
+    return pd.DataFrame({"run": pd.Timestamp(run, tz="UTC"), "time": t, "actual_mw": val, "forecast_mw": val + 1,
+                         "persistence_mw": val, "tso_mw": val, "installed_mw": 10 * val})
+
+
+def test_totals_count_a_later_part_as_zero_before_it_starts():
+    from services.jobs.zone_backtest import run as zb
+
+    on = _frame(["2025-04-02 00:00", "2025-04-02 01:00", "2026-04-02 00:00"], 100.0).set_index(["run", "time"])
+    off = _frame(["2026-04-02 00:00"], 50.0).set_index(["run", "time"])
+    s = zb._sum_parts({"wind_onshore": on, "wind_offshore": off}, ["wind_onshore", "wind_offshore"])
+    assert list(s["actual_mw"]) == [100.0, 100.0, 150.0]  # the 2025 hours stay, offshore counted as zero then
+
+
+def test_hindcast_file_has_forecasts_only(tmp_path):
+    import json
+
+    from services.jobs.zone_backtest import run as zb
+
+    (tmp_path / "backtest").mkdir()
+    _frame(["2025-04-02 00:00", "2025-04-02 01:00"], 100.0).to_parquet(tmp_path / "backtest" / "DE_solar.parquet")
+    zb.write_hindcast(tmp_path, "DE", ["solar", "wind_onshore"], "zone-ws-1.0")
+    doc = json.loads((tmp_path / "hindcast" / "DE.json").read_text())
+    assert doc["kind"] == "hindcast" and doc["hourly"]["time"] == ["2025-04-02T00:00Z", "2025-04-02T01:00Z"]
+    assert doc["hourly"]["solar_mw"] == [101, 101] and "actual_mw" not in json.dumps(doc)

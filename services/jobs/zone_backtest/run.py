@@ -196,6 +196,7 @@ def run_zone(z, arcs: dict, start: str, end: str, raw: Path, out: Path) -> dict:
         for t in result["not_served"]:
             m["techs"].pop(t, None)
     _totals(result, out, z.code, techs)
+    write_hindcast(out, z.code, [t for t in techs if t not in result["not_served"]], "zone-ws-1.0")
     (out / "models").mkdir(parents=True, exist_ok=True)
     (out / "models" / f"{z.code}.json").write_text(json.dumps({
         "zone": z.code, "name": z.name, "tz": z.tz, "note": z.note, "blend": "mean of model capacity factors",
@@ -289,6 +290,25 @@ def _metrics(f: pd.DataFrame) -> dict:
     return out
 
 
+COLS = ["actual_mw", "forecast_mw", "persistence_mw", "tso_mw", "installed_mw"]
+
+
+def _sum_parts(frames: dict, parts: list[str]) -> pd.DataFrame:
+    """Sum series over (run, time). A part that started later (e.g. Poland's first offshore farm in 2026) counts as
+    zero before its first hour instead of cutting the total to its lifetime; hours missing inside a part's life drop out."""
+    idx = frames[parts[0]].index
+    for p in parts[1:]:
+        idx = idx.union(frames[p].index)
+    total = None
+    for p in parts:
+        f = frames[p][COLS].reindex(idx)
+        first = frames[p].index.get_level_values("time").min()
+        before = idx.get_level_values("time") < first
+        f.loc[before, :] = 0.0
+        total = f if total is None else total + f
+    return total
+
+
 def _totals(result: dict, out: Path, code: str, techs: list[str]) -> None:
     """Wind (onshore + offshore) and wind + solar totals: what moves the price."""
     frames = {}
@@ -298,14 +318,33 @@ def _totals(result: dict, out: Path, code: str, techs: list[str]) -> None:
             frames[t] = pd.read_parquet(p).set_index(["run", "time"])
     for name, parts in (("wind_total", [t for t in techs if t.startswith("wind")]), ("wind_solar_total", list(frames))):
         parts = [p for p in parts if p in frames]
-        if len(parts) < 1 or (name == "wind_total" and len(parts) < 2) or (name == "wind_solar_total" and len(parts) < 2):
+        if len(parts) < 2:
             continue
-        idx = frames[parts[0]].index
-        for p in parts[1:]:
-            idx = idx.intersection(frames[p].index)
-        f = sum(frames[p].loc[idx, ["actual_mw", "forecast_mw", "persistence_mw", "tso_mw", "installed_mw"]] for p in parts)
-        f = f.reset_index()
+        f = _sum_parts(frames, parts).reset_index()
         result["metrics"][name] = _metrics(f[f["forecast_mw"].notna() & f["actual_mw"].notna()])
+
+
+def write_hindcast(out: Path, code: str, techs: list[str], model_version: str) -> None:
+    """Our walk-forward forecasts for each delivery-day hour (no actuals: those are Energy-Charts' to publish)."""
+    frames = {}
+    for t in techs:
+        p = out / "backtest" / f"{code}_{t}.parquet"
+        if p.exists():
+            f = pd.read_parquet(p)
+            frames[t] = f.set_index(pd.DatetimeIndex(f["time"]))["forecast_mw"]
+    if not frames:
+        return
+    df = pd.DataFrame(frames).sort_index()
+    df = df[~df.index.duplicated()].dropna(how="all")
+    hourly = {"time": [t.strftime("%Y-%m-%dT%H:%MZ") for t in df.index.tz_convert("UTC")]}
+    for t in df.columns:
+        hourly[f"{t}_mw"] = [None if pd.isna(v) else round(float(v)) for v in df[t]]
+    (out / "hindcast").mkdir(parents=True, exist_ok=True)
+    (out / "hindcast" / f"{code}.json").write_text(json.dumps({
+        "zone": code, "kind": "hindcast", "model_version": model_version,
+        "method": "walk-forward: each month forecast by a model fitted on earlier months only, from that day's archived "
+                  "00Z weather runs, with installed capacity as known a month earlier; delivery-day hours only",
+        "from": hourly["time"][0], "to": hourly["time"][-1], "hourly": hourly}, separators=(",", ":")))
 
 
 def write_samples(raw: Path, out: Path) -> None:

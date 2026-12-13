@@ -85,6 +85,10 @@ jobs:
           find /tmp/site -name '__pycache__' -prune -exec rm -rf {} + ; find /tmp/site -name 'test_*.py' -delete; rm -rf /tmp/site/samples
           # one folder per weather region (data/grids/<region>/<model>.npz)
           if [ -d /tmp/site-data/grids ]; then mkdir -p /tmp/site/data/grids && cp -r /tmp/site-data/grids/. /tmp/site/data/grids/; fi
+          # walk-forward hindcasts (training output, next to the models) for /v1/zone-forecast/history
+          if [ -d features/zone_wind_solar/hindcast ]; then
+            mkdir -p /tmp/site/data/forecast/zones/hindcast && cp features/zone_wind_solar/hindcast/*.json /tmp/site/data/forecast/zones/hindcast/
+          fi
           git checkout --orphan "tmp-$TARGET" && git rm -rfq . && git clean -fdxq
           cp -r /tmp/site/. . && python3 -c "import json; d=json.load(open('vercel.json')); d['outputDirectory']='.'; d['functions']={'api/*.py': {'includeFiles': '{api,layers,features,data}/**', 'maxDuration': 30}}; json.dump(d, open('vercel.json','w'), indent=2)"
           mkdir -p data/forecast && cp /tmp/site-data/forecast/latest.json data/forecast/latest.json

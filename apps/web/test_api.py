@@ -75,7 +75,8 @@ def test_routes_match_contracts():
     import json
     rw = {r["source"]: r["destination"] for r in json.loads((Path(__file__).parents[2] / "vercel.json").read_text())["rewrites"]}
     assert rw == {"/v1/plant-forecast": "/api/plant-forecast", "/v1/weather/point": "/api/weather", "/v1/weather/grid": "/api/weather-grid",
-                  "/v1/forecast": "/api/forecast", "/v1/zone-forecast": "/api/zone-forecast", "/v1/scores": "/api/scores",
+                  "/v1/forecast": "/api/forecast", "/v1/zone-forecast/history": "/api/zone-history",
+                  "/v1/zone-forecast": "/api/zone-forecast", "/v1/scores": "/api/scores",
                   "/mcp": "/api/mcp"}
     for dest in rw.values():
         assert (API / f"{dest.split('/')[-1]}.py").exists()
@@ -85,7 +86,8 @@ def test_functions_import_like_vercel(tmp_path):
     """Vercel loads api/<name>.py by file path with only the task root on sys.path, not api/ itself."""
     import subprocess
 
-    for name in ("weather", "weather-grid", "plant-forecast", "forecast", "zone-forecast", "scores", "mcp", "cron-dispatch"):
+    for name in ("weather", "weather-grid", "plant-forecast", "forecast", "zone-forecast", "zone-history", "scores", "mcp",
+                 "cron-dispatch"):
         code = (
             "import importlib.util, sys\n"
             f"spec = importlib.util.spec_from_file_location('m', {str(API / (name + '.py'))!r})\n"
@@ -355,3 +357,32 @@ def test_errors_are_not_cached():
     common.send(ok, 200, {}, cache=300)
     common.send(err, 503, {"error": "x"}, cache=300)
     assert ok.headers["Cache-Control"] == "public, max-age=300" and err.headers["Cache-Control"] == "no-store"
+
+
+def test_zone_history_merges_hindcast_and_issued(tmp_path, monkeypatch):
+    import json
+
+    _site_data(tmp_path, monkeypatch)
+    h = _load("zone-history")
+    assert h.handle({"zone": "DE"})[0] == 404
+    assert h.handle({})[0] == 400 and h.handle({"zone": "../x"})[0] == 400
+    _zones_file(tmp_path)
+    issued = json.loads((tmp_path / "forecast" / "zones.json").read_text())
+    hist = tmp_path / "forecast" / "zones" / "history"
+    hist.mkdir(parents=True)
+    (hist / "20261213T00Z.json").write_text(json.dumps(issued))
+    de = issued["zones"]["DE"]
+    first_issued = [t for t, k in zip(de["hourly"]["time"], de["in_delivery_day"], strict=True) if k][0]
+    hc = tmp_path / "forecast" / "zones" / "hindcast"
+    hc.mkdir()
+    t0 = "2026-12-13T05:00Z"
+    t1 = __import__("pandas").Timestamp(first_issued).strftime("%Y-%m-%dT%H:%MZ")
+    (hc / "DE.json").write_text(json.dumps({"zone": "DE", "kind": "hindcast", "model_version": "zone-ws-1.0", "method": "m",
+                                            "from": t0, "to": t1, "hourly": {"time": [t0, t1], "solar_mw": [1, 2]}}))
+    st, body = h.handle({"zone": "DE-LU", "from": "2026-12-13", "to": "2026-12-14"})
+    assert st == 200 and body["hourly"]["time"][0] == t0 and body["hourly"]["kind"][0] == "hindcast"
+    i = body["hourly"]["time"].index(t1)
+    assert body["hourly"]["kind"][i] == "issued"  # issued replaces the hindcast for the same hour
+    assert body["hourly"]["kind"].count("issued") == 24
+    assert h.handle({"zone": "DE", "from": "2024-01-01", "to": "2026-01-01"})[0] == 400
+    assert h.handle({"zone": "DE", "from": "13-12-2026"})[0] == 400

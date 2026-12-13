@@ -11,7 +11,7 @@ Hourly wind (onshore, offshore) and solar generation forecast, in MW, for Europe
 `forecast_all(grid, issued)` -> the zone-forecast/v1 document (`docs/contracts/zone-forecast-v1.md`): per zone hourly MW per technology plus wind total and wind+solar total, delivery day, installed capacity and the model's backtest error.
 
 ## How to run and test
-`python -m pytest -q features/zone_wind_solar`. Training: `services/jobs/zone_backtest`; its `out/models/*.json` are reviewed and copied into `models/`.
+`python -m pytest -q features/zone_wind_solar`. Training: `services/jobs/zone_backtest`; its `out/models/*.json` and `out/hindcast/*.json` (walk-forward forecasts served by `/v1/zone-forecast/history`) are reviewed and copied into `models/` and `hindcast/`.
 
 ## Depends on
 numpy, pandas, scipy (non-negative least squares).
