@@ -94,3 +94,20 @@ def test_one_day_reports_missing_and_failed_runs(tmp_path, monkeypatch):
     assert zb._one_day("2026-01-01", str(tmp_path / "ifs"), "ifs")[1].startswith("missing")
     # a failed fetch leaves no marker: it is tried again next time
     assert not (tmp_path / "aifs" / "2026-01-01.missing").exists()
+
+
+def test_metrics_skip_tso_with_few_hours():
+    import numpy as np
+    import pandas as pd
+
+    from services.jobs.zone_backtest import run as zb
+
+    n = 100
+    f = pd.DataFrame({"time": pd.date_range("2026-01-01", periods=n, freq="h", tz="UTC"), "installed_mw": 1000.0,
+                      "actual_mw": 500.0, "forecast_mw": 510.0, "persistence_mw": 600.0, "tso_mw": np.nan})
+    f.loc[:29, "tso_mw"] = 505.0  # TSO on 30 of 100 hours: too few to compare
+    m = zb._metrics(f)
+    assert "tso" not in m and "skill_vs_tso_pct" not in m and "30 of 100" in m["tso_note"]
+    assert m["skill_vs_persistence_pct"] == 90.0
+    f["tso_mw"] = 505.0
+    assert zb._metrics(f)["skill_vs_tso_pct"] == -100.0

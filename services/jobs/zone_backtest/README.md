@@ -7,7 +7,7 @@ Train the European zone wind and solar models and measure them honestly: a walk-
 `data/sources/ecmwf_archive` and `data/sources/gfs_archive` (cached under `archive/<model>/`), `data/sources/energy_charts` (raw cached under `archive/raw/`), `layers/zones`.
 
 ## Outputs
-`out/summary.json`, `out/report.md`, `out/models/<zone>.json` (fitted on all months), `out/backtest/<zone>_<tech>.parquet` (hourly honest past forecasts with actual, persistence and TSO), `out/samples/` (small raw files for parser tests). Published to the `spike-results` branch by the `spike` workflow.
+`out/summary.json`, `out/report.md`, `out/models/<zone>.json` (fitted on all months; a series that does not beat persistence in the walk-forward is listed under `not_served` and left out), `out/backtest/<zone>_<tech>.parquet` (hourly honest past forecasts with actual, persistence and TSO), `out/samples/` (small raw files for parser tests). Published to the `spike-results` branch by the `spike` workflow.
 
 ## How to run and test
 On GitHub Actions: dispatch the `spike` workflow with `job=services.jobs.zone_backtest.run` (the archive is cached between runs). Locally: `python -m services.jobs.zone_backtest.run --out out --start 2026-11-01 --zones DE` (needs Energy-Charts, which this cloud session cannot reach). Tests: `python -m pytest -q services/jobs/zone_backtest`.

@@ -25,7 +25,9 @@ import requests
 BASE = "https://api.energy-charts.info"
 UA = {"User-Agent": "open-re-forecast/1.0 (wind and solar forecast scoring)"}
 # our tech -> names Energy-Charts uses in public_power and installed_power
-TECHS = {"wind_onshore": ("Wind onshore",), "wind_offshore": ("Wind offshore",), "solar": ("Solar",)}
+# Names in order of preference. Germany's installed_power splits solar into "Solar AC" (inverter rating) and
+# "Solar DC" (module rating); generation is AC, so AC capacity is the right divisor.
+TECHS = {"wind_onshore": ("Wind onshore",), "wind_offshore": ("Wind offshore",), "solar": ("Solar", "Solar AC", "Solar DC")}
 TSO_TYPES = {"wind_onshore": "wind_onshore", "wind_offshore": "wind_offshore", "solar": "solar"}
 
 
@@ -86,16 +88,27 @@ def parse_actuals(js: dict) -> pd.DataFrame:
     return pd.DataFrame(cols)
 
 
+def _month_start(t) -> pd.Timestamp:
+    """installed_power time labels: "MM.YYYY" (monthly, e.g. Germany), "YYYY" (yearly) or an ISO date."""
+    t = str(t).strip()
+    if len(t) == 7 and t[2] == "." and t.replace(".", "").isdigit():
+        return pd.Timestamp(year=int(t[3:]), month=int(t[:2]), day=1, tz="UTC")
+    if len(t) == 4 and t.isdigit():
+        return pd.Timestamp(year=int(t), month=1, day=1, tz="UTC")
+    return pd.Timestamp(t, tz="UTC") if pd.Timestamp(t).tzinfo is None else pd.Timestamp(t).tz_convert("UTC")
+
+
 def parse_installed(js: dict) -> pd.DataFrame:
-    """installed_power JSON -> monthly installed MW per tech, indexed by month start (UTC)."""
+    """installed_power JSON -> installed MW per tech, indexed by period start (UTC)."""
     if not js or "time" not in js:
         raise FetchError("installed_power: no time axis")
-    idx = pd.to_datetime([str(t) for t in js["time"]], format="mixed", dayfirst=False, utc=True)
+    idx = pd.DatetimeIndex([_month_start(t) for t in js["time"]])
+    by_name = {pt.get("name"): pt["data"] for pt in js.get("production_types", [])}
     cols = {}
-    for pt in js.get("production_types", []):
-        for tech, names in TECHS.items():
-            if pt.get("name") in names:
-                cols[tech] = pd.Series([np.nan if v is None else 1000.0 * v for v in pt["data"]], index=idx)
+    for tech, names in TECHS.items():
+        name = next((n for n in names if n in by_name), None)
+        if name:
+            cols[tech] = pd.Series([np.nan if v is None else 1000.0 * v for v in by_name[name]], index=idx)
     return pd.DataFrame(cols).sort_index()
 
 

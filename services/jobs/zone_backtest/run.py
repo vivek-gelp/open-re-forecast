@@ -35,6 +35,7 @@ from layers.zones import ZONES
 
 FEATURE = {"wind_onshore": "wind", "wind_offshore": "wind", "solar": "solar"}
 MIN_TRAIN_MONTHS = 3
+TSO_MIN_SHARE = 0.5  # compare with the TSO only where it published at least half the hours
 
 
 # ---------- 1. archive ----------
@@ -185,10 +186,17 @@ def run_zone(z, arcs: dict, start: str, end: str, raw: Path, out: Path) -> dict:
                 mm = _metrics(frame.assign(forecast_mw=frame[col])[frame[col].notna()])
                 result["metrics"][tech][f"ours_{m}"] = mm.get("ours", {})
                 models[m]["techs"][tech]["backtest"] = mm
+    # a series that does not beat persistence in the walk-forward is reported but not served
+    result["not_served"] = {t: m.get("skill_vs_persistence_pct") for t, m in result["metrics"].items()
+                            if m.get("skill_vs_persistence_pct") is None or m["skill_vs_persistence_pct"] <= 0}
+    for m in models.values():
+        for t in result["not_served"]:
+            m["techs"].pop(t, None)
     _totals(result, out, z.code, techs)
     (out / "models").mkdir(parents=True, exist_ok=True)
     (out / "models" / f"{z.code}.json").write_text(json.dumps({
         "zone": z.code, "name": z.name, "tz": z.tz, "note": z.note, "blend": "mean of model capacity factors",
+        "not_served": result["not_served"],
         "backtest": result["metrics"], "models": {m: v for m, v in models.items() if v["techs"]}}, indent=1))
     return result
 
@@ -258,6 +266,10 @@ def _metrics(f: pd.DataFrame) -> dict:
         out["ours_on_tso_hours_mae_mw"] = round(float((both["forecast_mw"] - both["actual_mw"]).abs().mean()), 1)
     if "ours" in out and "persistence" in out:
         out["skill_vs_persistence_pct"] = round(100 * (1 - out["ours"]["mae_mw"] / out["persistence"]["mae_mw"]), 1)
+    if "tso" in out and out["tso"]["hours"] < TSO_MIN_SHARE * out["hours"]:
+        out["tso_note"] = f"TSO forecast on only {out['tso']['hours']} of {out['hours']} hours: not compared"
+        out.pop("tso")
+        out.pop("ours_on_tso_hours_mae_mw", None)
     if "tso" in out and "ours_on_tso_hours_mae_mw" in out:
         out["skill_vs_tso_pct"] = round(100 * (1 - out["ours_on_tso_hours_mae_mw"] / out["tso"]["mae_mw"]), 1)
     return out
@@ -287,7 +299,7 @@ def write_samples(raw: Path, out: Path) -> None:
     s = out / "samples"
     s.mkdir(parents=True, exist_ok=True)
     for pat in ("public_power_de_*.json", "installed_de.json", "tso_de_wind_onshore_*.json"):
-        files = sorted((raw / "DE").glob(pat))
+        files = sorted(f for f in (raw / "DE").glob(pat) if not f.name.endswith(".meta.json"))
         if files:
             shutil.copy(files[-1], s / files[-1].name)
             meta = files[-1].with_name(files[-1].stem + ".meta.json")
@@ -299,7 +311,8 @@ def report(summary: dict) -> str:
     lines = ["# Zone wind and solar backtest", "", f"Model {summary['model_version']}, ECMWF IFS, ECMWF AIFS and NOAA GFS 00Z runs, "
              f"{summary['start']} to {summary['end']} (runs per model: {summary['days_used']}). Walk-forward by month, scored "
              "on the next local day. 'ours' is the blend (mean of the models' capacity factors). nMAE is mean absolute error "
-             "as % of installed capacity; skill is the MAE cut vs the baseline.", "",
+             "as % of installed capacity; skill is the MAE cut vs the baseline. A series that does not beat persistence is "
+             "not served. The TSO column needs the TSO to have published at least half the hours.", "",
              "| Zone | Series | Hours | ours nMAE % | IFS alone | AIFS alone | GFS alone | persistence nMAE % | TSO nMAE % "
              "| skill vs persistence % | skill vs TSO % |",
              "|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -312,7 +325,8 @@ def report(summary: dict) -> str:
                 continue
             keys = ("ours", "ours_ifs", "ours_aifs", "ours_gfs", "persistence", "tso")
             g = {k: m.get(k, {}).get("nmae_pct_of_capacity", "") for k in keys}
-            lines.append(f"| {code} | {series} | {m['hours']} | {g['ours']} | {g['ours_ifs']} | {g['ours_aifs']} | {g['ours_gfs']} | "
+            label = f"{series} (not served)" if series in r.get("not_served", {}) else series
+            lines.append(f"| {code} | {label} | {m['hours']} | {g['ours']} | {g['ours_ifs']} | {g['ours_aifs']} | {g['ours_gfs']} | "
                          f"{g['persistence']} | "
                          f"{g['tso']} | "
                          f"{m.get('skill_vs_persistence_pct', '')} | {m.get('skill_vs_tso_pct', '')} |")
