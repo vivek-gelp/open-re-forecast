@@ -266,6 +266,22 @@ def test_zone_forecast_api_and_mcp(tmp_path, monkeypatch):
     assert r["result"]["isError"] is False and r["result"]["structuredContent"]["zones"]["DE"]["delivery_day_hours"] == 24
 
 
+def test_zone_forecast_past_runs(tmp_path, monkeypatch):
+    _site_data(tmp_path, monkeypatch)
+    z = _load("zone-forecast")
+    _zones_file(tmp_path)
+    hist = tmp_path / "forecast" / "zones" / "history"
+    hist.mkdir(parents=True)
+    (hist / "20261213T00Z.json").write_text((tmp_path / "forecast" / "zones.json").read_text())
+    assert z.handle({"runs": "1"}) == (200, {"contract": "zone-forecast/v1", "runs": ["2026-12-13"]})
+    st, body = z.handle({"run": "2026-12-13", "zone": "DE"})
+    assert st == 200 and body["zones"]["DE"]["delivery_day"] == "2026-12-14"
+    st, body = z.handle({"run": "2026-12-01"})
+    assert st == 404 and body["first_run"] == "2026-12-13"
+    assert z.handle({"run": "13-12-2026"})[0] == 400
+    assert z.handle({"run": "../../x"})[0] == 400
+
+
 def test_cron_dispatch_needs_secret_and_token():
     c = _load("cron-dispatch")
     assert c.handle("Bearer x", env={})[0] == 503

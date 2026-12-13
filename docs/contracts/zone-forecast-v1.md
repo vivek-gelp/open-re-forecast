@@ -2,7 +2,7 @@
 
 Hourly wind (onshore, offshore) and solar generation forecasts, in MW, for European zones for the next local day: the delivery day of the day-ahead auction that closes at 12:00 CET. Issued once a day from the 00Z runs of ECMWF IFS, ECMWF AIFS and NOAA GFS (blended), normally by about 08:15 UTC. `models` lists the weather models used that day and `models_left_out` any whose newest run was not that 00Z run.
 
-`GET https://open-re-forecast.vercel.app/v1/zone-forecast[?zone=DE,FR][&all_hours=1]` (also `/v1/forecast?zone=...`; MCP tool `get_zone_forecast`). Open, no token, cached 5 minutes.
+`GET https://open-re-forecast.vercel.app/v1/zone-forecast[?zone=DE,FR][&all_hours=1][&run=YYYY-MM-DD]` (also `/v1/forecast?zone=...`; MCP tool `get_zone_forecast`). Open, no token, cached 5 minutes.
 
 Zones: DE (Germany, the German part of DE-LU; `DE-LU` is accepted), FR, NL, BE, AT, CH, CZ, PL, HU, SI, DK. A zone missing from a response had no trained model or failed that day (`zones_failed`).
 
@@ -34,6 +34,7 @@ Zones: DE (Germany, the German part of DE-LU; `DE-LU` is accepted), FR, NL, BE, 
 ```
 
 - MW is the mean over the hour starting at `time`. By default only the delivery day's hours are returned; `all_hours=1` returns every hour the run covers (21 to 47 h after it) plus an `in_delivery_day` list.
+- `run=YYYY-MM-DD` returns the 00Z forecast of that date exactly as it was issued (the last 90 runs are kept; 404 names the first and last kept run). `?runs=1` lists them. Past forecasts are never recomputed, so a user can score them, or backtest a strategy on them, without look-ahead.
 - Technologies a zone does not have (no offshore wind in AT, for example) are absent.
 - After a 12Z run no new zone forecast is made; the morning's stays until the next 00Z run.
 - Honest past forecasts for backtests (walk-forward, each month forecast by a model fitted only on earlier months): `out/backtest/<zone>_<tech>.parquet` from the training job on the `spike-results` branch; to be served at `/v1/zone-forecast/history` once the format settles.

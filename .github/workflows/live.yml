@@ -93,6 +93,16 @@ jobs:
           elif git fetch -q origin live-data 2>/dev/null && git cat-file -e origin/live-data:forecast/zones/latest.json 2>/dev/null; then
             git show origin/live-data:forecast/zones/latest.json > data/forecast/zones.json
           fi
+          # past zone forecasts as issued (last 90 00Z runs) for /v1/zone-forecast?run=
+          if git cat-file -e origin/live-data:forecast/zones/history 2>/dev/null; then
+            mkdir -p data/forecast/zones/history
+            for f in $(git ls-tree --name-only origin/live-data forecast/zones/history/ | grep 'T00Z.json$' | sort | tail -90); do
+              git show "origin/live-data:$f" > "data/forecast/zones/history/$(basename "$f")"
+            done
+          fi
+          if [ -d /tmp/site-data/forecast/zones/history ]; then
+            mkdir -p data/forecast/zones/history && cp /tmp/site-data/forecast/zones/history/*T00Z.json data/forecast/zones/history/ 2>/dev/null || true
+          fi
           # public view of the scores only: no numbers until a basis is published (scores/latest.json stays private)
           if git fetch -q origin live-data 2>/dev/null && git cat-file -e origin/live-data:scores/public.json 2>/dev/null; then
             mkdir -p data/scores && git show origin/live-data:scores/public.json > data/scores/latest.json

@@ -9,7 +9,7 @@ The public and partner HTTP API and MCP server (decision 0016). These are small 
 | `/v1/weather/point?lat&lon[&start&end]` | weather/v1 point (`docs/contracts/weather-v1.md`) | open, cached 5 min |
 | `/v1/weather/grid?valid_time&bbox[&vars&model]` | weather/v1 grid | open, cached 5 min |
 | `/v1/forecast[?state=IN-RJ][&date][&blocks=1]` | state-forecast/v1 (daily totals; 15-min blocks on request) | open, cached 5 min |
-| `/v1/zone-forecast[?zone=DE][&all_hours=1]` (also `/v1/forecast?zone=`) | zone-forecast/v1 (`docs/contracts/zone-forecast-v1.md`): hourly wind and solar MW per European zone for the next local day | open, cached 5 min |
+| `/v1/zone-forecast[?zone=DE][&all_hours=1][&run=YYYY-MM-DD]`, `?runs=1` (also `/v1/forecast?zone=`) | zone-forecast/v1 (`docs/contracts/zone-forecast-v1.md`): hourly wind and solar MW per European zone for the next local day; `run=` a past forecast as issued (last 90 runs) | open, cached 5 min |
 | `/v1/scores[?state]` | scores/v1 public view (derived numbers only) | open, cached 5 min |
 | `/mcp` | MCP, Streamable HTTP, stateless, JSON responses. Tools: `get_state_forecast`, `get_zone_forecast`, `get_accuracy`, `get_weather_point`, `get_weather_grid`, each calling the REST handler above | open |
 | `/v1/plant-forecast?lat&lon&capacity_ac_kw&capacity_dc_kwp&tilt&azimuth&tracking&start&end` | plant-forecast/v1 (`docs/contracts/plant-forecast-v1.md`) | `Authorization: Bearer <token>`; tokens in the `PLANT_API_TOKENS` environment setting (comma separated) |

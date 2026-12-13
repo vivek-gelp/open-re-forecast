@@ -1,25 +1,50 @@
-"""GET /v1/zone-forecast[?zone=DE][&all_hours=1]  (also /v1/forecast?zone=...; contract zone-forecast/v1; open, no token).
+"""GET /v1/zone-forecast[?zone=DE][&all_hours=1][&run=YYYY-MM-DD]  (also /v1/forecast?zone=...; zone-forecast/v1; open).
 
 Hourly wind (onshore, offshore) and solar MW for European zones for the next local day (the day-ahead auction
 day), issued from the ECMWF 00Z run about 08:00 UTC. Reads data/forecast/zones.json written by the live job.
 By default only the delivery day's hours are returned; all_hours=1 returns every hour the run covers.
+run=YYYY-MM-DD returns that day's 00Z forecast exactly as it was issued (the last 90 runs are kept);
+runs=1 lists the run dates available. Past forecasts are never recomputed, so they can be scored honestly.
 """
 from __future__ import annotations
 
+import re
 import sys
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # Vercel does not put api/ on sys.path
-from _common import load_json, send  # noqa: E402, I001
+from _common import DATA_DIR, load_json, send  # noqa: E402, I001
 
 HEAD = ("contract", "model_version", "issue_time", "run", "source", "licence", "attribution", "method", "zones_failed")
 ALIASES = {"DE-LU": "DE", "DK1": "DK", "DK2": "DK"}
 
 
+HISTORY = "forecast/zones/history"
+RUN_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _runs() -> list[str]:
+    folder = DATA_DIR / HISTORY
+    names = sorted(p.stem for p in folder.glob("*T00Z.json")) if folder.is_dir() else []
+    return [f"{n[:4]}-{n[4:6]}-{n[6:8]}" for n in names]
+
+
 def handle(q: dict) -> tuple[int, dict]:
-    doc = load_json("forecast/zones.json")
+    if q.get("runs", "0").lower() in ("1", "true", "yes"):
+        return 200, {"contract": "zone-forecast/v1", "runs": _runs()}
+    run = q.get("run", "").strip()
+    if run:
+        if not RUN_DATE.match(run):
+            return 400, {"error": "run must be YYYY-MM-DD (the date of the 00Z run)"}
+        doc = load_json(f"{HISTORY}/{run.replace('-', '')}T00Z.json")
+        if not doc:
+            have = _runs()
+            return 404, {"error": f"no kept forecast for run {run}", "first_run": have[0] if have else None,
+                         "last_run": have[-1] if have else None}
+    else:
+        doc = load_json("forecast/zones.json")
     if not doc:
         return 503, {"error": "no zone forecast published yet"}
     zones = doc.get("zones", {})

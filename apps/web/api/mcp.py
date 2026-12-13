@@ -42,11 +42,13 @@ TOOLS = [
      "rest": "forecast"},
     {"name": "get_zone_forecast",
      "description": "Hourly wind (onshore, offshore) and solar generation forecast in MW for European zones (DE, FR, NL, BE, AT, "
-                    "CH, CZ, PL, HU, SI, DK) for the next local day, issued from the ECMWF 00Z run around 08:00 UTC, before "
-                    "the day-ahead gate. Includes installed capacity and the model's backtest error.",
+                    "CH, CZ, PL, HU, SI, DK) for the next local day: a blend of ECMWF IFS, ECMWF AIFS and NOAA GFS 00Z runs, "
+                    "issued around 08:00 UTC, before the day-ahead gate. Includes installed capacity and the backtest error. "
+                    "With run, a past forecast exactly as it was issued.",
      "inputSchema": {"type": "object", "properties": {
          "zone": {"type": "string", "description": "zone code, e.g. DE (DE-LU accepted); comma-separated; omit for all"},
-         "all_hours": {"type": "boolean", "description": "every hour the run covers, not only the delivery day"}}},
+         "all_hours": {"type": "boolean", "description": "every hour the run covers, not only the delivery day"},
+         "run": {"type": "string", "description": "YYYY-MM-DD of a past 00Z run (last 90 kept); omit for the latest"}}},
      "rest": "zone-forecast"},
     {"name": "get_accuracy",
      "description": "Public daily accuracy of the live forecast against official actuals: normalised mean absolute "
