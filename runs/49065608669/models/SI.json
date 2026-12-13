@@ -1,0 +1,64 @@
+{
+ "zone": "SI",
+ "name": "Slovenia",
+ "tz": "Europe/Ljubljana",
+ "note": "",
+ "blend": "mean of model capacity factors",
+ "not_served": {
+  "solar": -18.8
+ },
+ "backtest": {
+  "solar": {
+   "hours": 14759,
+   "from": "2025-04-01",
+   "to": "2026-12-10",
+   "installed_mw_mean": 1122.0,
+   "ours": {
+    "mae_mw": 65.0,
+    "nmae_pct_of_capacity": 5.8,
+    "bias_mw": -55.6,
+    "rmse_mw": 133.8,
+    "hours": 14759
+   },
+   "persistence": {
+    "mae_mw": 54.7,
+    "nmae_pct_of_capacity": 4.88,
+    "bias_mw": -0.1,
+    "rmse_mw": 121.9,
+    "hours": 14757
+   },
+   "tso": {
+    "mae_mw": 35.7,
+    "nmae_pct_of_capacity": 3.18,
+    "bias_mw": -6.2,
+    "rmse_mw": 78.5,
+    "hours": 14017
+   },
+   "ours_on_tso_hours_mae_mw": 66.5,
+   "skill_vs_persistence_pct": -18.8,
+   "skill_vs_tso_pct": -86.3,
+   "ours_ifs": {
+    "mae_mw": 64.7,
+    "nmae_pct_of_capacity": 5.76,
+    "bias_mw": -55.1,
+    "rmse_mw": 133.1,
+    "hours": 14759
+   },
+   "ours_aifs": {
+    "mae_mw": 66.8,
+    "nmae_pct_of_capacity": 5.95,
+    "bias_mw": -54.9,
+    "rmse_mw": 135.5,
+    "hours": 14039
+   },
+   "ours_gfs": {
+    "mae_mw": 67.6,
+    "nmae_pct_of_capacity": 6.03,
+    "bias_mw": -59.2,
+    "rmse_mw": 137.5,
+    "hours": 14759
+   }
+  }
+ },
+ "models": {}
+}

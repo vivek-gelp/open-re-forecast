@@ -1,0 +1,1 @@
+services.jobs.zone_backtest.run @ cf98cca22df3e22de2c5b2a4efd73915ccd5c6bb on m10-europe-wind-solar

@@ -1,0 +1,108 @@
+archive ifs 50/709
+archive ifs 100/709
+archive ifs 150/709
+archive ifs 200/709
+archive ifs 250/709
+archive ifs 300/709
+archive ifs 350/709
+archive ifs 400/709
+archive ifs 450/709
+archive ifs 500/709
+archive ifs 550/709
+archive ifs 600/709
+archive ifs 650/709
+archive ifs 700/709
+archive ifs: retrying 1 failed days
+archive ifs: 708 of 709 runs; 1 missing/failed
+archive aifs 50/709
+archive aifs 100/709
+archive aifs 150/709
+archive aifs 200/709
+archive aifs 250/709
+archive aifs 300/709
+archive aifs 350/709
+archive aifs 400/709
+archive aifs 450/709
+archive aifs 500/709
+archive aifs 550/709
+archive aifs 600/709
+archive aifs 650/709
+archive aifs 700/709
+archive aifs: retrying 1 failed days
+archive aifs: 652 of 709 runs; 57 missing/failed
+archive gfs 50/709
+archive gfs 100/709
+archive gfs 150/709
+archive gfs 200/709
+archive gfs 250/709
+archive gfs 300/709
+archive gfs 350/709
+archive gfs 400/709
+archive gfs 450/709
+archive gfs 500/709
+archive gfs 550/709
+archive gfs 600/709
+archive gfs 650/709
+archive gfs 700/709
+archive gfs: 709 of 709 runs; 0 missing/failed
+DE: {"wind_onshore": {"hours": 14761, "from": "2025-04-01", "to": "2026-12-10", "installed_mw_mean": 68091.0, "ours": {"mae_mw": 2003.5, "nmae_pct_of_capacity": 2.94, "bias_mw": -230.2, "rmse_mw": 2841.9, "hours": 14761}, "persistence": {"mae_mw": 8109.0, "nmae_pct_of_capacity": 11.91, "bias_mw": -47.4, "rmse_mw": 10648.8, "hours": 14761}, "tso": {"mae_mw": 1205.6, "nmae_pct_of_capacity": 1.77, "bias_mw": 108.3, "rmse_mw": 1726.7, "hours": 14761}, "ours_on_tso_hours_mae_mw": 2003.5, "skill_vs_persistence_pct": 75.3, "skill_vs_tso_pct": -66.2, "ours_ifs": {"mae_mw": 2000.7, "nmae_pct_of_capacity": 
+FR: {"wind_onshore": {"hours": 14731, "from": "2025-04-01", "to": "2026-12-10", "installed_mw_mean": 18101.0, "ours": {"mae_mw": 815.7, "nmae_pct_of_capacity": 4.51, "bias_mw": -101.5, "rmse_mw": 1159.6, "hours": 14731}, "persistence": {"mae_mw": 2953.5, "nmae_pct_of_capacity": 16.32, "bias_mw": -11.0, "rmse_mw": 4004.2, "hours": 14702}, "tso": {"mae_mw": 631.4, "nmae_pct_of_capacity": 3.49, "bias_mw": 242.8, "rmse_mw": 949.9, "hours": 14707}, "ours_on_tso_hours_mae_mw": 813.4, "skill_vs_persistence_pct": 72.4, "skill_vs_tso_pct": -28.8, "ours_ifs": {"mae_mw": 826.2, "nmae_pct_of_capacity": 4.56, 
+NL: {"wind_onshore": {"hours": 14761, "from": "2025-04-01", "to": "2026-12-10", "installed_mw_mean": 6354.0, "ours": {"mae_mw": 356.9, "nmae_pct_of_capacity": 5.62, "bias_mw": -37.0, "rmse_mw": 491.7, "hours": 14761}, "persistence": {"mae_mw": 1273.9, "nmae_pct_of_capacity": 20.05, "bias_mw": -6.5, "rmse_mw": 1703.1, "hours": 14761}, "tso": {"mae_mw": 364.4, "nmae_pct_of_capacity": 5.73, "bias_mw": -5.0, "rmse_mw": 535.5, "hours": 14761}, "ours_on_tso_hours_mae_mw": 356.9, "skill_vs_persistence_pct": 72.0, "skill_vs_tso_pct": 2.1, "ours_ifs": {"mae_mw": 361.1, "nmae_pct_of_capacity": 5.68, "bias_m
+BE: {"wind_onshore": {"hours": 14761, "from": "2025-04-01", "to": "2026-12-10", "installed_mw_mean": 2890.0, "ours": {"mae_mw": 154.1, "nmae_pct_of_capacity": 5.33, "bias_mw": -68.1, "rmse_mw": 214.9, "hours": 14761}, "persistence": {"mae_mw": 526.0, "nmae_pct_of_capacity": 18.2, "bias_mw": -2.6, "rmse_mw": 713.6, "hours": 14761}, "tso": {"mae_mw": 125.5, "nmae_pct_of_capacity": 4.34, "bias_mw": -8.8, "rmse_mw": 185.9, "hours": 14761}, "ours_on_tso_hours_mae_mw": 154.1, "skill_vs_persistence_pct": 70.7, "skill_vs_tso_pct": -22.8, "ours_ifs": {"mae_mw": 159.8, "nmae_pct_of_capacity": 5.53, "bias_mw
+AT: {"wind_onshore": {"hours": 14761, "from": "2025-04-01", "to": "2026-12-10", "installed_mw_mean": 3882.0, "ours": {"mae_mw": 277.1, "nmae_pct_of_capacity": 7.14, "bias_mw": -141.1, "rmse_mw": 397.1, "hours": 14761}, "persistence": {"mae_mw": 924.9, "nmae_pct_of_capacity": 23.83, "bias_mw": 1.8, "rmse_mw": 1221.9, "hours": 14761}, "tso": {"mae_mw": 272.4, "nmae_pct_of_capacity": 7.02, "bias_mw": -11.7, "rmse_mw": 386.7, "hours": 14761}, "ours_on_tso_hours_mae_mw": 277.1, "skill_vs_persistence_pct": 70.0, "skill_vs_tso_pct": -1.7, "ours_ifs": {"mae_mw": 292.0, "nmae_pct_of_capacity": 7.52, "bias_
+CH: {"wind_onshore": {"hours": 14761, "from": "2025-04-01", "to": "2026-12-10", "installed_mw_mean": 89.0, "ours": {"mae_mw": 7.6, "nmae_pct_of_capacity": 8.49, "bias_mw": -4.2, "rmse_mw": 10.7, "hours": 14761}, "persistence": {"mae_mw": 13.3, "nmae_pct_of_capacity": 14.88, "bias_mw": 0.1, "rmse_mw": 18.6, "hours": 14761}, "tso": {"mae_mw": 7.8, "nmae_pct_of_capacity": 8.73, "bias_mw": -5.1, "rmse_mw": 12.1, "hours": 14759}, "ours_on_tso_hours_mae_mw": 7.6, "skill_vs_persistence_pct": 42.9, "skill_vs_tso_pct": 2.6, "ours_ifs": {"mae_mw": 7.4, "nmae_pct_of_capacity": 8.28, "bias_mw": -4.1, "rmse_mw
+CZ: {"wind_onshore": {"hours": 14761, "from": "2025-04-01", "to": "2026-12-10", "installed_mw_mean": 298.0, "ours": {"mae_mw": 23.9, "nmae_pct_of_capacity": 8.01, "bias_mw": -17.8, "rmse_mw": 31.2, "hours": 14761}, "persistence": {"mae_mw": 49.0, "nmae_pct_of_capacity": 16.41, "bias_mw": -0.1, "rmse_mw": 64.3, "hours": 14761}, "skill_vs_persistence_pct": 51.2, "tso_note": "TSO forecast on only 144 of 14761 hours: not compared", "ours_ifs": {"mae_mw": 23.4, "nmae_pct_of_capacity": 7.85, "bias_mw": -17.7, "rmse_mw": 30.8, "hours": 14761}, "ours_aifs": {"mae_mw": 25.8, "nmae_pct_of_capacity": 8.64, "
+PL: {"wind_onshore": {"hours": 14761, "from": "2025-04-01", "to": "2026-12-10", "installed_mw_mean": 8897.0, "ours": {"mae_mw": 548.3, "nmae_pct_of_capacity": 6.16, "bias_mw": -73.2, "rmse_mw": 784.8, "hours": 14761}, "persistence": {"mae_mw": 1644.2, "nmae_pct_of_capacity": 18.48, "bias_mw": -2.2, "rmse_mw": 2143.9, "hours": 14761}, "tso": {"mae_mw": 373.7, "nmae_pct_of_capacity": 4.2, "bias_mw": 197.0, "rmse_mw": 622.9, "hours": 14761}, "ours_on_tso_hours_mae_mw": 548.3, "skill_vs_persistence_pct": 66.7, "skill_vs_tso_pct": -46.7, "ours_ifs": {"mae_mw": 532.6, "nmae_pct_of_capacity": 5.99, "bias
+HU: {"wind_onshore": {"hours": 14761, "from": "2025-04-01", "to": "2026-12-10", "installed_mw_mean": 284.0, "ours": {"mae_mw": 19.1, "nmae_pct_of_capacity": 6.73, "bias_mw": -4.8, "rmse_mw": 28.6, "hours": 14761}, "persistence": {"mae_mw": 60.8, "nmae_pct_of_capacity": 21.4, "bias_mw": 0.3, "rmse_mw": 82.4, "hours": 14761}, "tso": {"mae_mw": 19.5, "nmae_pct_of_capacity": 6.88, "bias_mw": 2.1, "rmse_mw": 28.5, "hours": 14753}, "ours_on_tso_hours_mae_mw": 19.1, "skill_vs_persistence_pct": 68.6, "skill_vs_tso_pct": 2.1, "ours_ifs": {"mae_mw": 20.2, "nmae_pct_of_capacity": 7.09, "bias_mw": -3.4, "rmse
+SI: {"solar": {"hours": 14759, "from": "2025-04-01", "to": "2026-12-10", "installed_mw_mean": 1122.0, "ours": {"mae_mw": 65.0, "nmae_pct_of_capacity": 5.8, "bias_mw": -55.6, "rmse_mw": 133.8, "hours": 14759}, "persistence": {"mae_mw": 54.7, "nmae_pct_of_capacity": 4.88, "bias_mw": -0.1, "rmse_mw": 121.9, "hours": 14757}, "tso": {"mae_mw": 35.7, "nmae_pct_of_capacity": 3.18, "bias_mw": -6.2, "rmse_mw": 78.5, "hours": 14017}, "ours_on_tso_hours_mae_mw": 66.5, "skill_vs_persistence_pct": -18.8, "skill_vs_tso_pct": -86.3, "ours_ifs": {"mae_mw": 64.7, "nmae_pct_of_capacity": 5.76, "bias_mw": -55.1, "rm
+DK: {"wind_onshore": {"hours": 13876, "from": "2025-04-01", "to": "2026-11-04", "installed_mw_mean": 4106.0, "ours": {"mae_mw": 210.6, "nmae_pct_of_capacity": 5.13, "bias_mw": -22.5, "rmse_mw": 294.9, "hours": 13876}, "persistence": {"mae_mw": 910.3, "nmae_pct_of_capacity": 22.17, "bias_mw": 1.0, "rmse_mw": 1196.9, "hours": 13870}, "tso": {"mae_mw": 246.6, "nmae_pct_of_capacity": 6.01, "bias_mw": -189.3, "rmse_mw": 357.7, "hours": 13756}, "ours_on_tso_hours_mae_mw": 211.0, "skill_vs_persistence_pct": 76.9, "skill_vs_tso_pct": 14.4, "ours_ifs": {"mae_mw": 220.4, "nmae_pct_of_capacity": 5.37, "bias_
+# Zone wind and solar backtest
+
+Model zone-ws-1.0, ECMWF IFS, ECMWF AIFS and NOAA GFS 00Z runs, 2025-01-01 to 2026-12-10 (runs per model: {'ifs': 708, 'aifs': 652, 'gfs': 709}). Walk-forward by month, scored on the next local day. 'ours' is the blend (mean of the models' capacity factors). nMAE is mean absolute error as % of installed capacity; skill is the MAE cut vs the baseline. A series that does not beat persistence is not served. The TSO column needs the TSO to have published at least half the hours.
+
+| Zone | Series | Hours | ours nMAE % | IFS alone | AIFS alone | GFS alone | persistence nMAE % | TSO nMAE % | skill vs persistence % | skill vs TSO % |
+|---|---|---|---|---|---|---|---|---|---|---|
+| DE | wind_onshore | 14761 | 2.94 | 2.94 | 3.58 | 3.42 | 11.91 | 1.77 | 75.3 | -66.2 |
+| DE | wind_offshore | 14761 | 7.24 | 7.39 | 7.64 | 8.11 | 20.9 | 5.45 | 65.4 | -32.9 |
+| DE | solar | 14761 | 1.19 | 1.25 | 1.29 | 1.29 | 2.25 | 0.72 | 47.0 | -64.6 |
+| DE | wind_total | 14761 | 2.89 |  |  |  | 12.25 | 1.79 | 76.4 | -61.0 |
+| DE | wind_solar_total | 14761 | 1.52 |  |  |  | 5.12 | 0.98 | 70.3 | -54.9 |
+| FR | wind_onshore | 14731 | 4.51 | 4.56 | 5.38 | 5.09 | 16.32 | 3.49 | 72.4 | -28.8 |
+| FR | wind_offshore | 14731 | 7.25 | 7.47 | 7.59 | 8.04 | 23.04 | 7.91 | 68.5 | 8.3 |
+| FR | solar | 14731 | 3.66 | 3.65 | 3.56 | 3.91 | 4.18 | 2.43 | 12.5 | -50.9 |
+| FR | wind_total | 14731 | 4.32 |  |  |  | 16.59 | 3.08 | 74.0 | -39.8 |
+| FR | wind_solar_total | 14731 | 3.5 |  |  |  | 8.36 | 2.27 | 58.1 | -54.4 |
+| NL | wind_onshore | 14761 | 5.62 | 5.68 | 6.18 | 6.7 | 20.05 | 5.73 | 72.0 | 2.1 |
+| NL | wind_offshore | 14761 | 7.39 | 7.72 | 7.88 | 8.84 | 28.72 | 10.11 | 74.3 | 26.9 |
+| NL | solar | 14761 | 3.67 | 3.76 | 3.84 | 3.8 | 5.78 | 3.87 | 36.5 | 5.2 |
+| NL | wind_total | 14761 | 5.3 |  |  |  | 23.03 | 6.56 | 77.0 | 19.2 |
+| NL | wind_solar_total | 14761 | 3.46 |  |  |  | 9.77 | 4.08 | 64.6 | 15.2 |
+| BE | wind_onshore | 14761 | 5.33 | 5.53 | 5.99 | 5.98 | 18.2 | 4.34 | 70.7 | -22.8 |
+| BE | wind_offshore | 14761 | 8.68 | 8.88 | 8.63 | 10.4 | 31.64 | 6.99 | 72.6 | -24.2 |
+| BE | solar | 14761 | 3.41 | 3.45 | 3.55 | 3.8 | 5.83 | 2.1 | 41.5 | -62.3 |
+| BE | wind_total | 14761 | 5.11 |  |  |  | 22.84 | 4.43 | 77.6 | -15.4 |
+| BE | wind_solar_total | 14761 | 3.38 |  |  |  | 9.49 | 2.42 | 64.4 | -40.0 |
+| AT | wind_onshore | 14761 | 7.14 | 7.52 | 8.21 | 8.88 | 23.83 | 7.02 | 70.0 | -1.7 |
+| AT | solar | 14761 | 2.83 | 2.95 | 3.05 | 2.86 | 4.7 | 1.95 | 39.8 | -45.2 |
+| AT | wind_solar_total | 14761 | 3.73 |  |  |  | 10.65 | 3.47 | 65.0 | -7.5 |
+| CH | wind_onshore | 14761 | 8.49 | 8.28 | 10.02 | 8.73 | 14.88 | 8.73 | 42.9 | 2.6 |
+| CH | solar | 14761 | 2.89 | 2.94 | 3.14 | 3.1 | 5.23 | 6.52 | 44.6 | 55.6 |
+| CH | wind_solar_total | 14761 | 2.9 |  |  |  | 5.24 | 6.52 | 44.7 | 55.5 |
+| CZ | wind_onshore | 14761 | 8.01 | 7.85 | 8.64 | 9.4 | 16.41 |  | 51.2 |  |
+| CZ | solar | 14761 | 3.25 | 3.39 | 3.27 | 3.62 | 5.6 | 1.62 | 42.0 | -99.8 |
+| CZ | wind_solar_total | 14761 | 3.32 |  |  |  | 5.77 |  | 42.5 |  |
+| PL | wind_onshore | 14761 | 6.16 | 5.99 | 6.83 | 7.25 | 18.48 | 4.2 | 66.7 | -46.7 |
+| PL | wind_offshore | 3121 | 14.54 | 14.51 | 14.31 | 14.99 | 18.63 | 10.5 | 22.0 | -38.4 |
+| PL | solar | 14761 | 3.21 | 3.27 | 3.08 | 3.66 | 5.02 | 2.29 | 36.0 | -40.0 |
+| PL | wind_total | 3121 | 6.44 |  |  |  | 19.77 | 3.55 | 67.4 | -81.7 |
+| PL | wind_solar_total | 3121 | 4.18 |  |  |  | 8.58 | 2.17 | 51.3 | -92.6 |
+| HU | wind_onshore | 14761 | 6.73 | 7.09 | 7.45 | 8.3 | 21.4 | 6.88 | 68.6 | 2.1 |
+| HU | solar | 14761 | 3.74 | 3.87 | 3.68 | 4.18 | 5.83 | 2.73 | 35.8 | -36.9 |
+| HU | wind_solar_total | 14761 | 3.75 |  |  |  | 6.04 | 2.78 | 38.0 | -34.7 |
+| SI | solar (not served) | 14759 | 5.8 | 5.76 | 5.95 | 6.03 | 4.88 | 3.18 | -18.8 | -86.3 |
+| DK | wind_onshore | 13876 | 5.13 | 5.37 | 5.64 | 6.37 | 22.17 | 6.01 | 76.9 | 14.4 |
+| DK | wind_offshore | 13826 | 9.71 | 9.77 | 10.34 | 10.74 | 28.02 | 13.39 | 65.3 | 27.0 |
+| DK | solar | 13180 | 4.24 | 4.23 | 4.19 | 4.57 | 6.4 | 3.17 | 33.7 | -33.3 |
+| DK | wind_total | 13826 | 6.02 |  |  |  | 23.77 | 8.14 | 74.7 | 25.6 |
+| DK | wind_solar_total | 13133 | 4.77 |  |  |  | 14.74 | 5.48 | 67.7 | 12.9 |
+
