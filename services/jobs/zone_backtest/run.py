@@ -65,6 +65,7 @@ def build_archive(days: list[str], archive: Path, workers: int, model: str = "if
     the archive is cached between runs, so the next run carries on where this one stopped."""
     archive.mkdir(parents=True, exist_ok=True)
     deadline = time.monotonic() + budget_min * 60 if budget_min > 0 else None
+    hard_stop = deadline
     status = {}
     with ProcessPoolExecutor(workers) as ex:
         futs = {ex.submit(_one_day, d, str(archive), model): d for d in days}
@@ -84,11 +85,20 @@ def build_archive(days: list[str], archive: Path, workers: int, model: str = "if
         if f.cancelled():
             status[d] = "skipped: time budget"
     retry = [d for d, st in status.items() if st.startswith("failed")]
-    if retry and not any(st.startswith("skipped") for st in status.values()):  # usually S3 throttling: one slower pass
+    in_time = hard_stop is None or time.monotonic() < hard_stop
+    if retry and in_time and not any(st.startswith("skipped") for st in status.values()):  # S3 throttling: one slower pass
         print(f"archive {model}: retrying {len(retry)} failed days", flush=True)
         with ProcessPoolExecutor(max(1, workers // 4)) as ex:
-            for day, st in ex.map(_one_day, retry, [str(archive)] * len(retry), [model] * len(retry)):
+            futs = {ex.submit(_one_day, d, str(archive), model): d for d in retry}
+            for f in as_completed(futs):
+                if f.cancelled():
+                    continue
+                day, st = f.result()
                 status[day] = st
+                if hard_stop and time.monotonic() > hard_stop:
+                    left = sum(g.cancel() for g in futs)
+                    print(f"archive {model}: time budget used in the retry pass, {left} days left for the next run", flush=True)
+                    hard_stop = None
     return status
 
 
