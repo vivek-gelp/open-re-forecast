@@ -17,7 +17,8 @@ from urllib.parse import parse_qs, urlparse
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # Vercel does not put api/ on sys.path
 from _common import DATA_DIR, load_json, send  # noqa: E402, I001
 
-HEAD = ("contract", "model_version", "issue_time", "run", "source", "licence", "attribution", "method", "zones_failed")
+HEAD = ("contract", "model_version", "issue_time", "run", "models", "models_left_out", "source", "licence", "attribution", "method",
+        "zones_failed")
 ALIASES = {"DE-LU": "DE", "DK1": "DK", "DK2": "DK"}
 
 
@@ -48,7 +49,7 @@ def handle(q: dict) -> tuple[int, dict]:
     if not doc:
         return 503, {"error": "no zone forecast published yet"}
     zones = doc.get("zones", {})
-    asked = [s.strip().upper() for s in q.get("zone", "").split(",") if s.strip()]
+    asked = [s.strip().upper() for s in q.get("zone", "").split(",") if s.strip() and s.strip().lower() != "all"]
     want = [ALIASES.get(z, z) for z in asked] or sorted(zones)
     unknown = [z for z in want if z not in zones]
     if unknown:

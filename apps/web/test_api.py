@@ -257,6 +257,7 @@ def test_zone_forecast_api_and_mcp(tmp_path, monkeypatch):
     st, body = z.handle({"zone": "DE", "all_hours": "1"})
     assert len(body["zones"]["DE"]["hourly"]["time"]) == 27
     assert z.handle({"zone": "XX"})[0] == 404
+    assert z.handle({"zone": "all"})[0] == 200
     f = _load("forecast")
     st, body = f.handle({"zone": "DE"})
     assert st == 200 and "DE" in body["zones"]
@@ -330,3 +331,27 @@ def test_zone_scores_api(tmp_path, monkeypatch):
     st, body = s.handle({"zone": "DE-LU"})
     assert st == 200 and [r["zone"] for r in body["summary"]] == ["DE"]
     assert len(s.handle({"zone": "all"})[1]["summary"]) == 2
+
+
+def test_errors_are_not_cached():
+    import io
+
+    common = _load("_common")
+
+    class H:
+        def __init__(self):
+            self.headers, self.wfile = {}, io.BytesIO()
+
+        def send_response(self, status):
+            self.status = status
+
+        def send_header(self, k, v):
+            self.headers[k] = v
+
+        def end_headers(self):
+            pass
+
+    ok, err = H(), H()
+    common.send(ok, 200, {}, cache=300)
+    common.send(err, 503, {"error": "x"}, cache=300)
+    assert ok.headers["Cache-Control"] == "public, max-age=300" and err.headers["Cache-Control"] == "no-store"
