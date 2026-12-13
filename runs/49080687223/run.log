@@ -1,0 +1,53 @@
+archive ifs 50/709
+archive ifs 100/709
+archive ifs 150/709
+archive ifs 200/709
+archive ifs 250/709
+archive ifs 300/709
+archive ifs 350/709
+archive ifs 400/709
+archive ifs 450/709
+archive ifs 500/709
+archive ifs 550/709
+archive ifs 600/709
+archive ifs 650/709
+archive ifs 700/709
+archive ifs: retrying 88 failed days
+archive ifs: 686 of 709 runs; 23 missing/failed
+archive aifs 50/709
+archive aifs 100/709
+archive aifs 150/709
+archive aifs 200/709
+archive aifs 250/709
+archive aifs 300/709
+archive aifs 350/709
+archive aifs 400/709
+archive aifs 450/709
+archive aifs 500/709
+archive aifs 550/709
+archive aifs 600/709
+archive aifs 650/709
+archive aifs 700/709
+archive aifs: 653 of 709 runs; 56 missing/failed
+archive gfs 50/709
+archive gfs 100/709
+archive gfs 150/709
+archive gfs 200/709
+archive gfs 250/709
+archive gfs 300/709
+archive gfs 350/709
+archive gfs 400/709
+archive gfs 450/709
+archive gfs 500/709
+archive gfs 550/709
+archive gfs 600/709
+archive gfs 650/709
+archive gfs 700/709
+archive gfs: 709 of 709 runs; 0 missing/failed
+DE: {"wind_onshore": {"hours": 14761, "from": "2025-04-01", "to": "2026-12-10", "installed_mw_mean": 68091.0, "ours": {"mae_mw": 2010.6, "nmae_pct_of_capacity": 2.95, "bias_mw": -231.5, "rmse_mw": 2850.8, "hours": 14761}, "persistence": {"mae_mw": 8109.0, "nmae_pct_of_capacity": 11.91, "bias_mw": -47.4, "rmse_mw": 10648.8, "hours": 14761}, "tso": {"mae_mw": 1205.6, "nmae_pct_of_capacity": 1.77, "bias_mw": 108.3, "rmse_mw": 1726.7, "hours": 14761}, "ours_on_tso_hours_mae_mw": 2010.6, "skill_vs_persistence_pct": 75.2, "skill_vs_tso_pct": -66.8, "ours_ifs": {"mae_mw": 2011.2, "nmae_pct_of_capacity": 
+FR: {"wind_onshore": {"hours": 14731, "from": "2025-04-01", "to": "2026-12-10", "installed_mw_mean": 18101.0, "ours": {"mae_mw": 819.4, "nmae_pct_of_capacity": 4.53, "bias_mw": -88.3, "rmse_mw": 1166.9, "hours": 14731}, "persistence": {"mae_mw": 2953.5, "nmae_pct_of_capacity": 16.32, "bias_mw": -11.0, "rmse_mw": 4004.2, "hours": 14702}, "tso": {"mae_mw": 631.4, "nmae_pct_of_capacity": 3.49, "bias_mw": 242.8, "rmse_mw": 949.9, "hours": 14707}, "ours_on_tso_hours_mae_mw": 817.1, "skill_vs_persistence_pct": 72.3, "skill_vs_tso_pct": -29.4, "ours_ifs": {"mae_mw": 836.3, "nmae_pct_of_capacity": 4.62, "
+NL: {"wind_onshore": {"hours": 14761, "from": "2025-04-01", "to": "2026-12-10", "installed_mw_mean": 5924.0, "ours": {"mae_mw": 361.4, "nmae_pct_of_capacity": 6.1, "bias_mw": -11.6, "rmse_mw": 498.1, "hours": 14761}, "persistence": {"mae_mw": 1273.9, "nmae_pct_of_capacity": 21.5, "bias_mw": -6.5, "rmse_mw": 1703.1, "hours": 14761}, "tso": {"mae_mw": 364.4, "nmae_pct_of_capacity": 6.15, "bias_mw": -5.0, "rmse_mw": 535.5, "hours": 14761}, "ours_on_tso_hours_mae_mw": 361.4, "skill_vs_persistence_pct": 71.6, "skill_vs_tso_pct": 0.8, "ours_ifs": {"mae_mw": 369.1, "nmae_pct_of_capacity": 6.23, "bias_mw"
+BE: {"wind_onshore": {"hours": 14761, "from": "2025-04-01", "to": "2026-12-10", "installed_mw_mean": 2698.0, "ours": {"mae_mw": 145.6, "nmae_pct_of_capacity": 5.4, "bias_mw": -30.8, "rmse_mw": 202.6, "hours": 14761}, "persistence": {"mae_mw": 526.0, "nmae_pct_of_capacity": 19.49, "bias_mw": -2.6, "rmse_mw": 713.6, "hours": 14761}, "tso": {"mae_mw": 125.5, "nmae_pct_of_capacity": 4.65, "bias_mw": -8.8, "rmse_mw": 185.9, "hours": 14761}, "ours_on_tso_hours_mae_mw": 145.6, "skill_vs_persistence_pct": 72.3, "skill_vs_tso_pct": -16.0, "ours_ifs": {"mae_mw": 151.2, "nmae_pct_of_capacity": 5.62, "bias_mw
+AT: {"wind_onshore": {"hours": 14761, "from": "2025-04-01", "to": "2026-12-10", "installed_mw_mean": 3730.0, "ours": {"mae_mw": 273.8, "nmae_pct_of_capacity": 7.34, "bias_mw": -106.4, "rmse_mw": 391.8, "hours": 14761}, "persistence": {"mae_mw": 924.9, "nmae_pct_of_capacity": 24.8, "bias_mw": 1.8, "rmse_mw": 1221.9, "hours": 14761}, "tso": {"mae_mw": 272.4, "nmae_pct_of_capacity": 7.3, "bias_mw": -11.7, "rmse_mw": 386.7, "hours": 14761}, "ours_on_tso_hours_mae_mw": 273.8, "skill_vs_persistence_pct": 70.4, "skill_vs_tso_pct": -0.5, "ours_ifs": {"mae_mw": 289.6, "nmae_pct_of_capacity": 7.78, "bias_mw
+CH: {"wind_onshore": {"hours": 14761, "from": "2025-04-01", "to": "2026-12-10", "installed_mw_mean": 82.0, "ours": {"mae_mw": 7.6, "nmae_pct_of_capacity": 9.22, "bias_mw": -3.4, "rmse_mw": 10.8, "hours": 14761}, "persistence": {"mae_mw": 13.3, "nmae_pct_of_capacity": 16.13, "bias_mw": 0.1, "rmse_mw": 18.6, "hours": 14761}, "tso": {"mae_mw": 7.8, "nmae_pct_of_capacity": 9.46, "bias_mw": -5.1, "rmse_mw": 12.1, "hours": 14759}, "ours_on_tso_hours_mae_mw": 7.6, "skill_vs_persistence_pct": 42.9, "skill_vs_tso_pct": 2.6, "ours_ifs": {"mae_mw": 7.5, "nmae_pct_of_capacity": 9.11, "bias_mw": -3.3, "rmse_mw
+CZ: {"wind_onshore": {"hours": 14761, "from": "2025-04-01", "to": "2026-12-10", "installed_mw_mean": 272.0, "ours": {"mae_mw": 22.1, "nmae_pct_of_capacity": 8.13, "bias_mw": -10.0, "rmse_mw": 29.5, "hours": 14761}, "persistence": {"mae_mw": 49.0, "nmae_pct_of_capacity": 18.02, "bias_mw": -0.1, "rmse_mw": 64.3, "hours": 14761}, "skill_vs_persistence_pct": 54.9, "tso_note": "TSO forecast on only 144 of 14761 hours: not compared", "ours_ifs": {"mae_mw": 21.2, "nmae_pct_of_capacity": 7.83, "bias_mw": -8.8, "rmse_mw": 29.1, "hours": 14209}, "ours_aifs": {"mae_mw": 24.9, "nmae_pct_of_capacity": 9.08, "b

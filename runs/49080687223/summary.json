@@ -1,0 +1,1452 @@
+{
+ "model_version": "zone-ws-1.0",
+ "start": "2025-01-01",
+ "end": "2026-12-10",
+ "days_used": {
+  "ifs": 686,
+  "aifs": 653,
+  "gfs": 709
+ },
+ "archive_missing": {
+  "ifs": 23,
+  "aifs": 56,
+  "gfs": 0
+ },
+ "archive_missing_days": {
+  "ifs": {
+   "2026-09-14": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20260914/00z/ifs/0p25/oper/20260914000000-21h-oper-fc.grib2')",
+   "2026-09-15": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20260915/00z/ifs/0p25/oper/20260915000000-21h-oper-fc.grib2')",
+   "2026-09-16": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20260916/00z/ifs/0p25/oper/20260916000000-21h-oper-fc.index')",
+   "2026-09-22": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20260922/00z/ifs/0p25/oper/20260922000000-21h-oper-fc.index')",
+   "2026-09-17": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20260917/00z/ifs/0p25/oper/20260917000000-21h-oper-fc.index')",
+   "2026-09-21": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20260921/00z/ifs/0p25/oper/20260921000000-21h-oper-fc.index')",
+   "2026-09-19": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20260919/00z/ifs/0p25/oper/20260919000000-24h-oper-fc.grib2')",
+   "2026-09-18": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20260918/00z/ifs/0p25/oper/20260918000000-21h-oper-fc.index')",
+   "2026-09-20": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20260920/00z/ifs/0p25/oper/20260920000000-21h-oper-fc.index')",
+   "2026-09-25": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20260925/00z/ifs/0p25/oper/20260925000000-21h-oper-fc.grib2')",
+   "2026-09-26": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20260926/00z/ifs/0p25/oper/20260926000000-24h-oper-fc.index')",
+   "2026-09-23": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20260923/00z/ifs/0p25/oper/20260923000000-21h-oper-fc.index')",
+   "2026-09-24": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20260924/00z/ifs/0p25/oper/20260924000000-21h-oper-fc.index')",
+   "2026-09-27": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20260927/00z/ifs/0p25/oper/20260927000000-27h-oper-fc.grib2')",
+   "2026-09-28": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20260928/00z/ifs/0p25/oper/20260928000000-21h-oper-fc.grib2')",
+   "2026-09-29": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20260929/00z/ifs/0p25/oper/20260929000000-21h-oper-fc.grib2')",
+   "2026-09-30": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20260930/00z/ifs/0p25/oper/20260930000000-24h-oper-fc.index')",
+   "2026-10-01": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20261001/00z/ifs/0p25/oper/20261001000000-24h-oper-fc.grib2')",
+   "2026-10-03": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20261003/00z/ifs/0p25/oper/20261003000000-24h-oper-fc.index')",
+   "2026-10-04": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20261004/00z/ifs/0p25/oper/20261004000000-24h-oper-fc.grib2')",
+   "2026-10-08": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20261008/00z/ifs/0p25/oper/20261008000000-42h-oper-fc.grib2')",
+   "2026-10-07": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20261007/00z/ifs/0p25/oper/20261007000000-30h-oper-fc.grib2')",
+   "2026-11-10": "failed: HTTPError('503 Server Error: Service Unavailable for url: https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20261110/00z/ifs/0p25/oper/20261110000000-30h-oper-fc.grib2')"
+  },
+  "aifs": {
+   "2025-01-01": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250101/00z/aifs-single/0p25/oper/20250101000000-18h-oper-fc.index",
+   "2025-01-02": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250102/00z/aifs-single/0p25/oper/20250102000000-18h-oper-fc.index",
+   "2025-01-03": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250103/00z/aifs-single/0p25/oper/20250103000000-18h-oper-fc.index",
+   "2025-01-04": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250104/00z/aifs-single/0p25/oper/20250104000000-18h-oper-fc.index",
+   "2025-01-05": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250105/00z/aifs-single/0p25/oper/20250105000000-18h-oper-fc.index",
+   "2025-01-06": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250106/00z/aifs-single/0p25/oper/20250106000000-18h-oper-fc.index",
+   "2025-01-07": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250107/00z/aifs-single/0p25/oper/20250107000000-18h-oper-fc.index",
+   "2025-01-09": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250109/00z/aifs-single/0p25/oper/20250109000000-18h-oper-fc.index",
+   "2025-01-10": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250110/00z/aifs-single/0p25/oper/20250110000000-18h-oper-fc.index",
+   "2025-01-08": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250108/00z/aifs-single/0p25/oper/20250108000000-18h-oper-fc.index",
+   "2025-01-12": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250112/00z/aifs-single/0p25/oper/20250112000000-18h-oper-fc.index",
+   "2025-01-13": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250113/00z/aifs-single/0p25/oper/20250113000000-18h-oper-fc.index",
+   "2025-01-14": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250114/00z/aifs-single/0p25/oper/20250114000000-18h-oper-fc.index",
+   "2025-01-15": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250115/00z/aifs-single/0p25/oper/20250115000000-18h-oper-fc.index",
+   "2025-01-17": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250117/00z/aifs-single/0p25/oper/20250117000000-18h-oper-fc.index",
+   "2025-01-18": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250118/00z/aifs-single/0p25/oper/20250118000000-18h-oper-fc.index",
+   "2025-01-19": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250119/00z/aifs-single/0p25/oper/20250119000000-18h-oper-fc.index",
+   "2025-01-11": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250111/00z/aifs-single/0p25/oper/20250111000000-18h-oper-fc.index",
+   "2025-01-16": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250116/00z/aifs-single/0p25/oper/20250116000000-18h-oper-fc.index",
+   "2025-01-23": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250123/00z/aifs-single/0p25/oper/20250123000000-18h-oper-fc.index",
+   "2025-01-20": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250120/00z/aifs-single/0p25/oper/20250120000000-18h-oper-fc.index",
+   "2025-01-25": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250125/00z/aifs-single/0p25/oper/20250125000000-18h-oper-fc.index",
+   "2025-01-21": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250121/00z/aifs-single/0p25/oper/20250121000000-18h-oper-fc.index",
+   "2025-01-26": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250126/00z/aifs-single/0p25/oper/20250126000000-18h-oper-fc.index",
+   "2025-01-28": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250128/00z/aifs-single/0p25/oper/20250128000000-18h-oper-fc.index",
+   "2025-01-27": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250127/00z/aifs-single/0p25/oper/20250127000000-18h-oper-fc.index",
+   "2025-01-29": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250129/00z/aifs-single/0p25/oper/20250129000000-18h-oper-fc.index",
+   "2025-01-30": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250130/00z/aifs-single/0p25/oper/20250130000000-18h-oper-fc.index",
+   "2025-01-31": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250131/00z/aifs-single/0p25/oper/20250131000000-18h-oper-fc.index",
+   "2025-02-01": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250201/00z/aifs-single/0p25/oper/20250201000000-18h-oper-fc.index",
+   "2025-02-02": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250202/00z/aifs-single/0p25/oper/20250202000000-18h-oper-fc.index",
+   "2025-02-03": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250203/00z/aifs-single/0p25/oper/20250203000000-18h-oper-fc.index",
+   "2025-02-05": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250205/00z/aifs-single/0p25/oper/20250205000000-18h-oper-fc.index",
+   "2025-02-06": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250206/00z/aifs-single/0p25/oper/20250206000000-18h-oper-fc.index",
+   "2025-02-07": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250207/00z/aifs-single/0p25/oper/20250207000000-18h-oper-fc.index",
+   "2025-02-08": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250208/00z/aifs-single/0p25/oper/20250208000000-18h-oper-fc.index",
+   "2025-02-09": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250209/00z/aifs-single/0p25/oper/20250209000000-18h-oper-fc.index",
+   "2025-02-10": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250210/00z/aifs-single/0p25/oper/20250210000000-18h-oper-fc.index",
+   "2025-02-11": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250211/00z/aifs-single/0p25/oper/20250211000000-18h-oper-fc.index",
+   "2025-02-04": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250204/00z/aifs-single/0p25/oper/20250204000000-18h-oper-fc.index",
+   "2025-01-24": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250124/00z/aifs-single/0p25/oper/20250124000000-18h-oper-fc.index",
+   "2025-01-22": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250122/00z/aifs-single/0p25/oper/20250122000000-18h-oper-fc.index",
+   "2025-02-12": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250212/00z/aifs-single/0p25/oper/20250212000000-18h-oper-fc.index",
+   "2025-02-15": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250215/00z/aifs-single/0p25/oper/20250215000000-18h-oper-fc.index",
+   "2025-02-16": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250216/00z/aifs-single/0p25/oper/20250216000000-18h-oper-fc.index",
+   "2025-02-17": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250217/00z/aifs-single/0p25/oper/20250217000000-18h-oper-fc.index",
+   "2025-02-18": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250218/00z/aifs-single/0p25/oper/20250218000000-18h-oper-fc.index",
+   "2025-02-19": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250219/00z/aifs-single/0p25/oper/20250219000000-18h-oper-fc.index",
+   "2025-02-20": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250220/00z/aifs-single/0p25/oper/20250220000000-18h-oper-fc.index",
+   "2025-02-14": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250214/00z/aifs-single/0p25/oper/20250214000000-18h-oper-fc.index",
+   "2025-02-13": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250213/00z/aifs-single/0p25/oper/20250213000000-18h-oper-fc.index",
+   "2025-02-22": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250222/00z/aifs-single/0p25/oper/20250222000000-18h-oper-fc.index",
+   "2025-02-23": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250223/00z/aifs-single/0p25/oper/20250223000000-18h-oper-fc.index",
+   "2025-02-25": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250225/00z/aifs-single/0p25/oper/20250225000000-18h-oper-fc.index",
+   "2025-02-24": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250224/00z/aifs-single/0p25/oper/20250224000000-18h-oper-fc.index",
+   "2025-02-21": "missing: 404 https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20250221/00z/aifs-single/0p25/oper/20250221000000-18h-oper-fc.index"
+  },
+  "gfs": {}
+ },
+ "generated_at": "2026-12-13T11:36:08.575782+00:00",
+ "zones": {
+  "DE": {
+   "zone": "DE",
+   "name": "Germany",
+   "techs": [
+    "wind_onshore",
+    "wind_offshore",
+    "solar"
+   ],
+   "models": [
+    "ifs",
+    "aifs",
+    "gfs"
+   ],
+   "metrics": {
+    "wind_onshore": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 68091.0,
+     "ours": {
+      "mae_mw": 2010.6,
+      "nmae_pct_of_capacity": 2.95,
+      "bias_mw": -231.5,
+      "rmse_mw": 2850.8,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 8109.0,
+      "nmae_pct_of_capacity": 11.91,
+      "bias_mw": -47.4,
+      "rmse_mw": 10648.8,
+      "hours": 14761
+     },
+     "tso": {
+      "mae_mw": 1205.6,
+      "nmae_pct_of_capacity": 1.77,
+      "bias_mw": 108.3,
+      "rmse_mw": 1726.7,
+      "hours": 14761
+     },
+     "ours_on_tso_hours_mae_mw": 2010.6,
+     "skill_vs_persistence_pct": 75.2,
+     "skill_vs_tso_pct": -66.8,
+     "ours_ifs": {
+      "mae_mw": 2011.2,
+      "nmae_pct_of_capacity": 2.96,
+      "bias_mw": -321.2,
+      "rmse_mw": 2874.9,
+      "hours": 14209
+     },
+     "ours_aifs": {
+      "mae_mw": 2443.2,
+      "nmae_pct_of_capacity": 3.58,
+      "bias_mw": -231.3,
+      "rmse_mw": 3449.6,
+      "hours": 14041
+     },
+     "ours_gfs": {
+      "mae_mw": 2328.6,
+      "nmae_pct_of_capacity": 3.42,
+      "bias_mw": -122.7,
+      "rmse_mw": 3258.9,
+      "hours": 14761
+     }
+    },
+    "wind_offshore": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 10033.0,
+     "ours": {
+      "mae_mw": 727.0,
+      "nmae_pct_of_capacity": 7.25,
+      "bias_mw": -39.9,
+      "rmse_mw": 1039.1,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 2096.7,
+      "nmae_pct_of_capacity": 20.9,
+      "bias_mw": -10.9,
+      "rmse_mw": 2657.4,
+      "hours": 14761
+     },
+     "tso": {
+      "mae_mw": 546.6,
+      "nmae_pct_of_capacity": 5.45,
+      "bias_mw": -125.6,
+      "rmse_mw": 770.5,
+      "hours": 14761
+     },
+     "ours_on_tso_hours_mae_mw": 727.0,
+     "skill_vs_persistence_pct": 65.3,
+     "skill_vs_tso_pct": -33.0,
+     "ours_ifs": {
+      "mae_mw": 724.1,
+      "nmae_pct_of_capacity": 7.26,
+      "bias_mw": -71.4,
+      "rmse_mw": 1021.4,
+      "hours": 14209
+     },
+     "ours_aifs": {
+      "mae_mw": 769.5,
+      "nmae_pct_of_capacity": 7.64,
+      "bias_mw": -105.4,
+      "rmse_mw": 1098.8,
+      "hours": 14041
+     },
+     "ours_gfs": {
+      "mae_mw": 813.5,
+      "nmae_pct_of_capacity": 8.11,
+      "bias_mw": 10.0,
+      "rmse_mw": 1132.9,
+      "hours": 14761
+     }
+    },
+    "solar": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 108462.0,
+     "ours": {
+      "mae_mw": 1298.1,
+      "nmae_pct_of_capacity": 1.2,
+      "bias_mw": 626.6,
+      "rmse_mw": 2308.4,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 2436.9,
+      "nmae_pct_of_capacity": 2.25,
+      "bias_mw": 27.0,
+      "rmse_mw": 4969.8,
+      "hours": 14761
+     },
+     "tso": {
+      "mae_mw": 785.2,
+      "nmae_pct_of_capacity": 0.72,
+      "bias_mw": 511.0,
+      "rmse_mw": 1591.9,
+      "hours": 14761
+     },
+     "ours_on_tso_hours_mae_mw": 1298.1,
+     "skill_vs_persistence_pct": 46.7,
+     "skill_vs_tso_pct": -65.3,
+     "ours_ifs": {
+      "mae_mw": 1356.6,
+      "nmae_pct_of_capacity": 1.26,
+      "bias_mw": 762.1,
+      "rmse_mw": 2438.9,
+      "hours": 14209
+     },
+     "ours_aifs": {
+      "mae_mw": 1411.5,
+      "nmae_pct_of_capacity": 1.29,
+      "bias_mw": 691.3,
+      "rmse_mw": 2464.9,
+      "hours": 14041
+     },
+     "ours_gfs": {
+      "mae_mw": 1408.1,
+      "nmae_pct_of_capacity": 1.3,
+      "bias_mw": 473.9,
+      "rmse_mw": 2566.5,
+      "hours": 14761
+     }
+    },
+    "wind_total": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 78124.0,
+     "ours": {
+      "mae_mw": 2264.3,
+      "nmae_pct_of_capacity": 2.9,
+      "bias_mw": -271.4,
+      "rmse_mw": 3281.9,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 9567.5,
+      "nmae_pct_of_capacity": 12.25,
+      "bias_mw": -58.4,
+      "rmse_mw": 12359.4,
+      "hours": 14761
+     },
+     "tso": {
+      "mae_mw": 1400.8,
+      "nmae_pct_of_capacity": 1.79,
+      "bias_mw": -17.3,
+      "rmse_mw": 2004.7,
+      "hours": 14761
+     },
+     "ours_on_tso_hours_mae_mw": 2264.3,
+     "skill_vs_persistence_pct": 76.3,
+     "skill_vs_tso_pct": -61.6
+    },
+    "wind_solar_total": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 186585.0,
+     "ours": {
+      "mae_mw": 2845.6,
+      "nmae_pct_of_capacity": 1.53,
+      "bias_mw": 355.2,
+      "rmse_mw": 4083.6,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 9557.8,
+      "nmae_pct_of_capacity": 5.12,
+      "bias_mw": -31.3,
+      "rmse_mw": 12281.7,
+      "hours": 14761
+     },
+     "tso": {
+      "mae_mw": 1831.3,
+      "nmae_pct_of_capacity": 0.98,
+      "bias_mw": 493.7,
+      "rmse_mw": 2650.7,
+      "hours": 14761
+     },
+     "ours_on_tso_hours_mae_mw": 2845.6,
+     "skill_vs_persistence_pct": 70.2,
+     "skill_vs_tso_pct": -55.4
+    }
+   },
+   "not_served": {}
+  },
+  "FR": {
+   "zone": "FR",
+   "name": "France",
+   "techs": [
+    "wind_onshore",
+    "wind_offshore",
+    "solar"
+   ],
+   "models": [
+    "ifs",
+    "aifs",
+    "gfs"
+   ],
+   "metrics": {
+    "wind_onshore": {
+     "hours": 14731,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 18101.0,
+     "ours": {
+      "mae_mw": 819.4,
+      "nmae_pct_of_capacity": 4.53,
+      "bias_mw": -88.3,
+      "rmse_mw": 1166.9,
+      "hours": 14731
+     },
+     "persistence": {
+      "mae_mw": 2953.5,
+      "nmae_pct_of_capacity": 16.32,
+      "bias_mw": -11.0,
+      "rmse_mw": 4004.2,
+      "hours": 14702
+     },
+     "tso": {
+      "mae_mw": 631.4,
+      "nmae_pct_of_capacity": 3.49,
+      "bias_mw": 242.8,
+      "rmse_mw": 949.9,
+      "hours": 14707
+     },
+     "ours_on_tso_hours_mae_mw": 817.1,
+     "skill_vs_persistence_pct": 72.3,
+     "skill_vs_tso_pct": -29.4,
+     "ours_ifs": {
+      "mae_mw": 836.3,
+      "nmae_pct_of_capacity": 4.62,
+      "bias_mw": -92.3,
+      "rmse_mw": 1196.8,
+      "hours": 14179
+     },
+     "ours_aifs": {
+      "mae_mw": 977.0,
+      "nmae_pct_of_capacity": 5.4,
+      "bias_mw": -221.6,
+      "rmse_mw": 1345.3,
+      "hours": 14011
+     },
+     "ours_gfs": {
+      "mae_mw": 923.9,
+      "nmae_pct_of_capacity": 5.1,
+      "bias_mw": 29.0,
+      "rmse_mw": 1305.0,
+      "hours": 14731
+     }
+    },
+    "wind_offshore": {
+     "hours": 14731,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 1788.0,
+     "ours": {
+      "mae_mw": 135.4,
+      "nmae_pct_of_capacity": 7.57,
+      "bias_mw": -2.6,
+      "rmse_mw": 197.8,
+      "hours": 14731
+     },
+     "persistence": {
+      "mae_mw": 516.4,
+      "nmae_pct_of_capacity": 28.89,
+      "bias_mw": -4.7,
+      "rmse_mw": 677.6,
+      "hours": 14702
+     },
+     "tso": {
+      "mae_mw": 177.3,
+      "nmae_pct_of_capacity": 9.92,
+      "bias_mw": -64.8,
+      "rmse_mw": 262.4,
+      "hours": 14730
+     },
+     "ours_on_tso_hours_mae_mw": 135.4,
+     "skill_vs_persistence_pct": 73.8,
+     "skill_vs_tso_pct": 23.6,
+     "ours_ifs": {
+      "mae_mw": 138.6,
+      "nmae_pct_of_capacity": 7.78,
+      "bias_mw": -2.8,
+      "rmse_mw": 203.3,
+      "hours": 14179
+     },
+     "ours_aifs": {
+      "mae_mw": 149.7,
+      "nmae_pct_of_capacity": 8.3,
+      "bias_mw": -9.4,
+      "rmse_mw": 218.5,
+      "hours": 14011
+     },
+     "ours_gfs": {
+      "mae_mw": 155.1,
+      "nmae_pct_of_capacity": 8.68,
+      "bias_mw": 6.8,
+      "rmse_mw": 220.9,
+      "hours": 14731
+     }
+    },
+    "solar": {
+     "hours": 14731,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 19911.0,
+     "ours": {
+      "mae_mw": 793.1,
+      "nmae_pct_of_capacity": 3.98,
+      "bias_mw": 140.4,
+      "rmse_mw": 1523.9,
+      "hours": 14731
+     },
+     "persistence": {
+      "mae_mw": 930.0,
+      "nmae_pct_of_capacity": 4.67,
+      "bias_mw": 12.7,
+      "rmse_mw": 1925.7,
+      "hours": 14702
+     },
+     "tso": {
+      "mae_mw": 539.6,
+      "nmae_pct_of_capacity": 2.71,
+      "bias_mw": 108.2,
+      "rmse_mw": 1219.2,
+      "hours": 14707
+     },
+     "ours_on_tso_hours_mae_mw": 793.6,
+     "skill_vs_persistence_pct": 14.7,
+     "skill_vs_tso_pct": -47.1,
+     "ours_ifs": {
+      "mae_mw": 806.9,
+      "nmae_pct_of_capacity": 4.07,
+      "bias_mw": 220.9,
+      "rmse_mw": 1572.4,
+      "hours": 14179
+     },
+     "ours_aifs": {
+      "mae_mw": 729.5,
+      "nmae_pct_of_capacity": 3.64,
+      "bias_mw": 7.9,
+      "rmse_mw": 1327.7,
+      "hours": 14011
+     },
+     "ours_gfs": {
+      "mae_mw": 869.2,
+      "nmae_pct_of_capacity": 4.37,
+      "bias_mw": 129.6,
+      "rmse_mw": 1666.3,
+      "hours": 14731
+     }
+    },
+    "wind_total": {
+     "hours": 14731,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 19889.0,
+     "ours": {
+      "mae_mw": 870.3,
+      "nmae_pct_of_capacity": 4.38,
+      "bias_mw": -90.9,
+      "rmse_mw": 1242.7,
+      "hours": 14731
+     },
+     "persistence": {
+      "mae_mw": 3375.1,
+      "nmae_pct_of_capacity": 16.97,
+      "bias_mw": -15.6,
+      "rmse_mw": 4530.8,
+      "hours": 14702
+     },
+     "tso": {
+      "mae_mw": 626.9,
+      "nmae_pct_of_capacity": 3.15,
+      "bias_mw": 178.4,
+      "rmse_mw": 939.8,
+      "hours": 14707
+     },
+     "ours_on_tso_hours_mae_mw": 867.9,
+     "skill_vs_persistence_pct": 74.2,
+     "skill_vs_tso_pct": -38.4
+    },
+    "wind_solar_total": {
+     "hours": 14731,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 39800.0,
+     "ours": {
+      "mae_mw": 1436.7,
+      "nmae_pct_of_capacity": 3.61,
+      "bias_mw": 49.6,
+      "rmse_mw": 2175.8,
+      "hours": 14731
+     },
+     "persistence": {
+      "mae_mw": 3561.1,
+      "nmae_pct_of_capacity": 8.95,
+      "bias_mw": -2.9,
+      "rmse_mw": 4708.8,
+      "hours": 14702
+     },
+     "tso": {
+      "mae_mw": 964.8,
+      "nmae_pct_of_capacity": 2.42,
+      "bias_mw": 286.5,
+      "rmse_mw": 1621.3,
+      "hours": 14707
+     },
+     "ours_on_tso_hours_mae_mw": 1434.8,
+     "skill_vs_persistence_pct": 59.7,
+     "skill_vs_tso_pct": -48.7
+    }
+   },
+   "not_served": {}
+  },
+  "NL": {
+   "zone": "NL",
+   "name": "Netherlands",
+   "techs": [
+    "wind_onshore",
+    "wind_offshore",
+    "solar"
+   ],
+   "models": [
+    "ifs",
+    "aifs",
+    "gfs"
+   ],
+   "metrics": {
+    "wind_onshore": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 5924.0,
+     "ours": {
+      "mae_mw": 361.4,
+      "nmae_pct_of_capacity": 6.1,
+      "bias_mw": -11.6,
+      "rmse_mw": 498.1,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 1273.9,
+      "nmae_pct_of_capacity": 21.5,
+      "bias_mw": -6.5,
+      "rmse_mw": 1703.1,
+      "hours": 14761
+     },
+     "tso": {
+      "mae_mw": 364.4,
+      "nmae_pct_of_capacity": 6.15,
+      "bias_mw": -5.0,
+      "rmse_mw": 535.5,
+      "hours": 14761
+     },
+     "ours_on_tso_hours_mae_mw": 361.4,
+     "skill_vs_persistence_pct": 71.6,
+     "skill_vs_tso_pct": 0.8,
+     "ours_ifs": {
+      "mae_mw": 369.1,
+      "nmae_pct_of_capacity": 6.23,
+      "bias_mw": -12.1,
+      "rmse_mw": 507.2,
+      "hours": 14209
+     },
+     "ours_aifs": {
+      "mae_mw": 396.4,
+      "nmae_pct_of_capacity": 6.69,
+      "bias_mw": -62.3,
+      "rmse_mw": 545.5,
+      "hours": 14041
+     },
+     "ours_gfs": {
+      "mae_mw": 430.9,
+      "nmae_pct_of_capacity": 7.27,
+      "bias_mw": 33.5,
+      "rmse_mw": 597.8,
+      "hours": 14761
+     }
+    },
+    "wind_offshore": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 4517.0,
+     "ours": {
+      "mae_mw": 331.6,
+      "nmae_pct_of_capacity": 7.34,
+      "bias_mw": 1.0,
+      "rmse_mw": 480.8,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 1313.7,
+      "nmae_pct_of_capacity": 29.08,
+      "bias_mw": -6.8,
+      "rmse_mw": 1715.0,
+      "hours": 14761
+     },
+     "tso": {
+      "mae_mw": 462.6,
+      "nmae_pct_of_capacity": 10.24,
+      "bias_mw": -3.4,
+      "rmse_mw": 642.7,
+      "hours": 14761
+     },
+     "ours_on_tso_hours_mae_mw": 331.6,
+     "skill_vs_persistence_pct": 74.8,
+     "skill_vs_tso_pct": 28.3,
+     "ours_ifs": {
+      "mae_mw": 349.8,
+      "nmae_pct_of_capacity": 7.75,
+      "bias_mw": 18.5,
+      "rmse_mw": 510.4,
+      "hours": 14209
+     },
+     "ours_aifs": {
+      "mae_mw": 355.2,
+      "nmae_pct_of_capacity": 7.85,
+      "bias_mw": -61.2,
+      "rmse_mw": 518.4,
+      "hours": 14041
+     },
+     "ours_gfs": {
+      "mae_mw": 400.2,
+      "nmae_pct_of_capacity": 8.86,
+      "bias_mw": 39.1,
+      "rmse_mw": 572.1,
+      "hours": 14761
+     }
+    },
+    "solar": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 18190.0,
+     "ours": {
+      "mae_mw": 793.6,
+      "nmae_pct_of_capacity": 4.36,
+      "bias_mw": 559.6,
+      "rmse_mw": 1388.5,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 1070.3,
+      "nmae_pct_of_capacity": 5.88,
+      "bias_mw": 13.4,
+      "rmse_mw": 2253.5,
+      "hours": 14761
+     },
+     "tso": {
+      "mae_mw": 716.6,
+      "nmae_pct_of_capacity": 3.94,
+      "bias_mw": -19.4,
+      "rmse_mw": 1330.4,
+      "hours": 14761
+     },
+     "ours_on_tso_hours_mae_mw": 793.6,
+     "skill_vs_persistence_pct": 25.9,
+     "skill_vs_tso_pct": -10.7,
+     "ours_ifs": {
+      "mae_mw": 836.2,
+      "nmae_pct_of_capacity": 4.6,
+      "bias_mw": 620.7,
+      "rmse_mw": 1476.3,
+      "hours": 14209
+     },
+     "ours_aifs": {
+      "mae_mw": 792.2,
+      "nmae_pct_of_capacity": 4.32,
+      "bias_mw": 537.5,
+      "rmse_mw": 1363.7,
+      "hours": 14041
+     },
+     "ours_gfs": {
+      "mae_mw": 814.5,
+      "nmae_pct_of_capacity": 4.48,
+      "bias_mw": 498.8,
+      "rmse_mw": 1484.5,
+      "hours": 14761
+     }
+    },
+    "wind_total": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 10442.0,
+     "ours": {
+      "mae_mw": 577.6,
+      "nmae_pct_of_capacity": 5.53,
+      "bias_mw": -10.6,
+      "rmse_mw": 825.9,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 2516.7,
+      "nmae_pct_of_capacity": 24.1,
+      "bias_mw": -13.3,
+      "rmse_mw": 3297.1,
+      "hours": 14761
+     },
+     "tso": {
+      "mae_mw": 716.9,
+      "nmae_pct_of_capacity": 6.87,
+      "bias_mw": -8.4,
+      "rmse_mw": 1012.6,
+      "hours": 14761
+     },
+     "ours_on_tso_hours_mae_mw": 577.6,
+     "skill_vs_persistence_pct": 77.0,
+     "skill_vs_tso_pct": 19.4
+    },
+    "wind_solar_total": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 28632.0,
+     "ours": {
+      "mae_mw": 1136.6,
+      "nmae_pct_of_capacity": 3.97,
+      "bias_mw": 549.0,
+      "rmse_mw": 1692.2,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 2875.4,
+      "nmae_pct_of_capacity": 10.04,
+      "bias_mw": 0.2,
+      "rmse_mw": 3716.9,
+      "hours": 14761
+     },
+     "tso": {
+      "mae_mw": 1202.3,
+      "nmae_pct_of_capacity": 4.2,
+      "bias_mw": -27.7,
+      "rmse_mw": 1730.1,
+      "hours": 14761
+     },
+     "ours_on_tso_hours_mae_mw": 1136.6,
+     "skill_vs_persistence_pct": 60.5,
+     "skill_vs_tso_pct": 5.5
+    }
+   },
+   "not_served": {}
+  },
+  "BE": {
+   "zone": "BE",
+   "name": "Belgium",
+   "techs": [
+    "wind_onshore",
+    "wind_offshore",
+    "solar"
+   ],
+   "models": [
+    "ifs",
+    "aifs",
+    "gfs"
+   ],
+   "metrics": {
+    "wind_onshore": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 2698.0,
+     "ours": {
+      "mae_mw": 145.6,
+      "nmae_pct_of_capacity": 5.4,
+      "bias_mw": -30.8,
+      "rmse_mw": 202.6,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 526.0,
+      "nmae_pct_of_capacity": 19.49,
+      "bias_mw": -2.6,
+      "rmse_mw": 713.6,
+      "hours": 14761
+     },
+     "tso": {
+      "mae_mw": 125.5,
+      "nmae_pct_of_capacity": 4.65,
+      "bias_mw": -8.8,
+      "rmse_mw": 185.9,
+      "hours": 14761
+     },
+     "ours_on_tso_hours_mae_mw": 145.6,
+     "skill_vs_persistence_pct": 72.3,
+     "skill_vs_tso_pct": -16.0,
+     "ours_ifs": {
+      "mae_mw": 151.2,
+      "nmae_pct_of_capacity": 5.62,
+      "bias_mw": -36.5,
+      "rmse_mw": 211.4,
+      "hours": 14209
+     },
+     "ours_aifs": {
+      "mae_mw": 165.4,
+      "nmae_pct_of_capacity": 6.1,
+      "bias_mw": -39.4,
+      "rmse_mw": 230.5,
+      "hours": 14041
+     },
+     "ours_gfs": {
+      "mae_mw": 169.0,
+      "nmae_pct_of_capacity": 6.26,
+      "bias_mw": -15.6,
+      "rmse_mw": 234.7,
+      "hours": 14761
+     }
+    },
+    "wind_offshore": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 2196.0,
+     "ours": {
+      "mae_mw": 189.9,
+      "nmae_pct_of_capacity": 8.65,
+      "bias_mw": 5.7,
+      "rmse_mw": 265.1,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 697.2,
+      "nmae_pct_of_capacity": 31.75,
+      "bias_mw": -2.6,
+      "rmse_mw": 930.8,
+      "hours": 14761
+     },
+     "tso": {
+      "mae_mw": 153.9,
+      "nmae_pct_of_capacity": 7.01,
+      "bias_mw": 20.0,
+      "rmse_mw": 229.3,
+      "hours": 14761
+     },
+     "ours_on_tso_hours_mae_mw": 189.9,
+     "skill_vs_persistence_pct": 72.8,
+     "skill_vs_tso_pct": -23.4,
+     "ours_ifs": {
+      "mae_mw": 195.4,
+      "nmae_pct_of_capacity": 8.9,
+      "bias_mw": 13.0,
+      "rmse_mw": 278.6,
+      "hours": 14209
+     },
+     "ours_aifs": {
+      "mae_mw": 189.3,
+      "nmae_pct_of_capacity": 8.61,
+      "bias_mw": -19.5,
+      "rmse_mw": 277.0,
+      "hours": 14041
+     },
+     "ours_gfs": {
+      "mae_mw": 228.0,
+      "nmae_pct_of_capacity": 10.38,
+      "bias_mw": 20.0,
+      "rmse_mw": 320.2,
+      "hours": 14761
+     }
+    },
+    "solar": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 7927.0,
+     "ours": {
+      "mae_mw": 317.7,
+      "nmae_pct_of_capacity": 4.01,
+      "bias_mw": 125.2,
+      "rmse_mw": 598.5,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 497.9,
+      "nmae_pct_of_capacity": 6.28,
+      "bias_mw": 5.7,
+      "rmse_mw": 1034.6,
+      "hours": 14761
+     },
+     "tso": {
+      "mae_mw": 179.4,
+      "nmae_pct_of_capacity": 2.26,
+      "bias_mw": 1.8,
+      "rmse_mw": 370.2,
+      "hours": 14761
+     },
+     "ours_on_tso_hours_mae_mw": 317.7,
+     "skill_vs_persistence_pct": 36.2,
+     "skill_vs_tso_pct": -77.1,
+     "ours_ifs": {
+      "mae_mw": 328.3,
+      "nmae_pct_of_capacity": 4.15,
+      "bias_mw": 153.6,
+      "rmse_mw": 622.9,
+      "hours": 14209
+     },
+     "ours_aifs": {
+      "mae_mw": 325.0,
+      "nmae_pct_of_capacity": 4.08,
+      "bias_mw": 120.0,
+      "rmse_mw": 603.3,
+      "hours": 14041
+     },
+     "ours_gfs": {
+      "mae_mw": 343.9,
+      "nmae_pct_of_capacity": 4.34,
+      "bias_mw": 97.5,
+      "rmse_mw": 666.5,
+      "hours": 14761
+     }
+    },
+    "wind_total": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 4894.0,
+     "ours": {
+      "mae_mw": 252.6,
+      "nmae_pct_of_capacity": 5.16,
+      "bias_mw": -25.1,
+      "rmse_mw": 351.7,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 1163.3,
+      "nmae_pct_of_capacity": 23.77,
+      "bias_mw": -5.1,
+      "rmse_mw": 1545.2,
+      "hours": 14761
+     },
+     "tso": {
+      "mae_mw": 225.4,
+      "nmae_pct_of_capacity": 4.61,
+      "bias_mw": 11.2,
+      "rmse_mw": 319.7,
+      "hours": 14761
+     },
+     "ours_on_tso_hours_mae_mw": 252.6,
+     "skill_vs_persistence_pct": 78.3,
+     "skill_vs_tso_pct": -12.1
+    },
+    "wind_solar_total": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 12822.0,
+     "ours": {
+      "mae_mw": 479.6,
+      "nmae_pct_of_capacity": 3.74,
+      "bias_mw": 100.1,
+      "rmse_mw": 690.4,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 1294.2,
+      "nmae_pct_of_capacity": 10.09,
+      "bias_mw": 0.5,
+      "rmse_mw": 1696.0,
+      "hours": 14761
+     },
+     "tso": {
+      "mae_mw": 329.6,
+      "nmae_pct_of_capacity": 2.57,
+      "bias_mw": 13.0,
+      "rmse_mw": 472.0,
+      "hours": 14761
+     },
+     "ours_on_tso_hours_mae_mw": 479.6,
+     "skill_vs_persistence_pct": 62.9,
+     "skill_vs_tso_pct": -45.5
+    }
+   },
+   "not_served": {}
+  },
+  "AT": {
+   "zone": "AT",
+   "name": "Austria",
+   "techs": [
+    "wind_onshore",
+    "solar"
+   ],
+   "models": [
+    "ifs",
+    "aifs",
+    "gfs"
+   ],
+   "metrics": {
+    "wind_onshore": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 3730.0,
+     "ours": {
+      "mae_mw": 273.8,
+      "nmae_pct_of_capacity": 7.34,
+      "bias_mw": -106.4,
+      "rmse_mw": 391.8,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 924.9,
+      "nmae_pct_of_capacity": 24.8,
+      "bias_mw": 1.8,
+      "rmse_mw": 1221.9,
+      "hours": 14761
+     },
+     "tso": {
+      "mae_mw": 272.4,
+      "nmae_pct_of_capacity": 7.3,
+      "bias_mw": -11.7,
+      "rmse_mw": 386.7,
+      "hours": 14761
+     },
+     "ours_on_tso_hours_mae_mw": 273.8,
+     "skill_vs_persistence_pct": 70.4,
+     "skill_vs_tso_pct": -0.5,
+     "ours_ifs": {
+      "mae_mw": 289.6,
+      "nmae_pct_of_capacity": 7.78,
+      "bias_mw": -79.1,
+      "rmse_mw": 415.1,
+      "hours": 14209
+     },
+     "ours_aifs": {
+      "mae_mw": 312.9,
+      "nmae_pct_of_capacity": 8.37,
+      "bias_mw": -138.7,
+      "rmse_mw": 449.4,
+      "hours": 14041
+     },
+     "ours_gfs": {
+      "mae_mw": 342.7,
+      "nmae_pct_of_capacity": 9.19,
+      "bias_mw": -105.0,
+      "rmse_mw": 488.6,
+      "hours": 14761
+     }
+    },
+    "solar": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 4886.0,
+     "ours": {
+      "mae_mw": 181.1,
+      "nmae_pct_of_capacity": 3.71,
+      "bias_mw": 142.3,
+      "rmse_mw": 317.0,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 252.4,
+      "nmae_pct_of_capacity": 5.17,
+      "bias_mw": 1.4,
+      "rmse_mw": 547.7,
+      "hours": 14761
+     },
+     "tso": {
+      "mae_mw": 104.7,
+      "nmae_pct_of_capacity": 2.14,
+      "bias_mw": -36.7,
+      "rmse_mw": 228.6,
+      "hours": 14761
+     },
+     "ours_on_tso_hours_mae_mw": 181.1,
+     "skill_vs_persistence_pct": 28.2,
+     "skill_vs_tso_pct": -73.0,
+     "ours_ifs": {
+      "mae_mw": 202.9,
+      "nmae_pct_of_capacity": 4.17,
+      "bias_mw": 170.0,
+      "rmse_mw": 354.5,
+      "hours": 14209
+     },
+     "ours_aifs": {
+      "mae_mw": 170.3,
+      "nmae_pct_of_capacity": 3.46,
+      "bias_mw": 108.4,
+      "rmse_mw": 287.8,
+      "hours": 14041
+     },
+     "ours_gfs": {
+      "mae_mw": 190.3,
+      "nmae_pct_of_capacity": 3.89,
+      "bias_mw": 140.7,
+      "rmse_mw": 348.8,
+      "hours": 14761
+     }
+    },
+    "wind_solar_total": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 8616.0,
+     "ours": {
+      "mae_mw": 346.9,
+      "nmae_pct_of_capacity": 4.03,
+      "bias_mw": 35.8,
+      "rmse_mw": 474.1,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 985.4,
+      "nmae_pct_of_capacity": 11.44,
+      "bias_mw": 3.2,
+      "rmse_mw": 1282.3,
+      "hours": 14761
+     },
+     "tso": {
+      "mae_mw": 321.1,
+      "nmae_pct_of_capacity": 3.73,
+      "bias_mw": -48.4,
+      "rmse_mw": 444.3,
+      "hours": 14761
+     },
+     "ours_on_tso_hours_mae_mw": 346.9,
+     "skill_vs_persistence_pct": 64.8,
+     "skill_vs_tso_pct": -8.0
+    }
+   },
+   "not_served": {}
+  },
+  "CH": {
+   "zone": "CH",
+   "name": "Switzerland",
+   "techs": [
+    "wind_onshore",
+    "solar"
+   ],
+   "models": [
+    "ifs",
+    "aifs",
+    "gfs"
+   ],
+   "metrics": {
+    "wind_onshore": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 82.0,
+     "ours": {
+      "mae_mw": 7.6,
+      "nmae_pct_of_capacity": 9.22,
+      "bias_mw": -3.4,
+      "rmse_mw": 10.8,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 13.3,
+      "nmae_pct_of_capacity": 16.13,
+      "bias_mw": 0.1,
+      "rmse_mw": 18.6,
+      "hours": 14761
+     },
+     "tso": {
+      "mae_mw": 7.8,
+      "nmae_pct_of_capacity": 9.46,
+      "bias_mw": -5.1,
+      "rmse_mw": 12.1,
+      "hours": 14759
+     },
+     "ours_on_tso_hours_mae_mw": 7.6,
+     "skill_vs_persistence_pct": 42.9,
+     "skill_vs_tso_pct": 2.6,
+     "ours_ifs": {
+      "mae_mw": 7.5,
+      "nmae_pct_of_capacity": 9.11,
+      "bias_mw": -3.3,
+      "rmse_mw": 10.7,
+      "hours": 14209
+     },
+     "ours_aifs": {
+      "mae_mw": 8.9,
+      "nmae_pct_of_capacity": 10.76,
+      "bias_mw": -4.0,
+      "rmse_mw": 12.6,
+      "hours": 14041
+     },
+     "ours_gfs": {
+      "mae_mw": 8.0,
+      "nmae_pct_of_capacity": 9.66,
+      "bias_mw": -2.9,
+      "rmse_mw": 11.3,
+      "hours": 14761
+     }
+    },
+    "solar": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 6064.0,
+     "ours": {
+      "mae_mw": 213.5,
+      "nmae_pct_of_capacity": 3.52,
+      "bias_mw": 137.1,
+      "rmse_mw": 394.3,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 346.6,
+      "nmae_pct_of_capacity": 5.72,
+      "bias_mw": 3.2,
+      "rmse_mw": 751.9,
+      "hours": 14761
+     },
+     "tso": {
+      "mae_mw": 432.3,
+      "nmae_pct_of_capacity": 7.13,
+      "bias_mw": -418.3,
+      "rmse_mw": 827.3,
+      "hours": 14759
+     },
+     "ours_on_tso_hours_mae_mw": 213.5,
+     "skill_vs_persistence_pct": 38.4,
+     "skill_vs_tso_pct": 50.6,
+     "ours_ifs": {
+      "mae_mw": 223.7,
+      "nmae_pct_of_capacity": 3.7,
+      "bias_mw": 160.3,
+      "rmse_mw": 424.6,
+      "hours": 14209
+     },
+     "ours_aifs": {
+      "mae_mw": 218.1,
+      "nmae_pct_of_capacity": 3.57,
+      "bias_mw": 122.3,
+      "rmse_mw": 385.2,
+      "hours": 14041
+     },
+     "ours_gfs": {
+      "mae_mw": 225.4,
+      "nmae_pct_of_capacity": 3.72,
+      "bias_mw": 122.8,
+      "rmse_mw": 429.3,
+      "hours": 14761
+     }
+    },
+    "wind_solar_total": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 6146.0,
+     "ours": {
+      "mae_mw": 215.6,
+      "nmae_pct_of_capacity": 3.51,
+      "bias_mw": 133.7,
+      "rmse_mw": 392.2,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 352.3,
+      "nmae_pct_of_capacity": 5.73,
+      "bias_mw": 3.3,
+      "rmse_mw": 749.2,
+      "hours": 14761
+     },
+     "tso": {
+      "mae_mw": 437.8,
+      "nmae_pct_of_capacity": 7.12,
+      "bias_mw": -423.5,
+      "rmse_mw": 828.2,
+      "hours": 14759
+     },
+     "ours_on_tso_hours_mae_mw": 215.6,
+     "skill_vs_persistence_pct": 38.8,
+     "skill_vs_tso_pct": 50.8
+    }
+   },
+   "not_served": {}
+  },
+  "CZ": {
+   "zone": "CZ",
+   "name": "Czechia",
+   "techs": [
+    "wind_onshore",
+    "solar"
+   ],
+   "models": [
+    "ifs",
+    "aifs",
+    "gfs"
+   ],
+   "metrics": {
+    "wind_onshore": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 272.0,
+     "ours": {
+      "mae_mw": 22.1,
+      "nmae_pct_of_capacity": 8.13,
+      "bias_mw": -10.0,
+      "rmse_mw": 29.5,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 49.0,
+      "nmae_pct_of_capacity": 18.02,
+      "bias_mw": -0.1,
+      "rmse_mw": 64.3,
+      "hours": 14761
+     },
+     "skill_vs_persistence_pct": 54.9,
+     "tso_note": "TSO forecast on only 144 of 14761 hours: not compared",
+     "ours_ifs": {
+      "mae_mw": 21.2,
+      "nmae_pct_of_capacity": 7.83,
+      "bias_mw": -8.8,
+      "rmse_mw": 29.1,
+      "hours": 14209
+     },
+     "ours_aifs": {
+      "mae_mw": 24.9,
+      "nmae_pct_of_capacity": 9.08,
+      "bias_mw": -9.4,
+      "rmse_mw": 33.3,
+      "hours": 14041
+     },
+     "ours_gfs": {
+      "mae_mw": 26.6,
+      "nmae_pct_of_capacity": 9.77,
+      "bias_mw": -11.9,
+      "rmse_mw": 35.3,
+      "hours": 14761
+     }
+    },
+    "solar": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 3327.0,
+     "ours": {
+      "mae_mw": 130.8,
+      "nmae_pct_of_capacity": 3.93,
+      "bias_mw": 47.8,
+      "rmse_mw": 235.6,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 197.4,
+      "nmae_pct_of_capacity": 5.93,
+      "bias_mw": 0.9,
+      "rmse_mw": 411.9,
+      "hours": 14761
+     },
+     "tso": {
+      "mae_mw": 57.3,
+      "nmae_pct_of_capacity": 1.72,
+      "bias_mw": -7.9,
+      "rmse_mw": 112.9,
+      "hours": 14761
+     },
+     "ours_on_tso_hours_mae_mw": 130.8,
+     "skill_vs_persistence_pct": 33.7,
+     "skill_vs_tso_pct": -128.3,
+     "ours_ifs": {
+      "mae_mw": 140.8,
+      "nmae_pct_of_capacity": 4.24,
+      "bias_mw": 68.6,
+      "rmse_mw": 256.3,
+      "hours": 14209
+     },
+     "ours_aifs": {
+      "mae_mw": 120.3,
+      "nmae_pct_of_capacity": 3.61,
+      "bias_mw": 25.0,
+      "rmse_mw": 213.3,
+      "hours": 14041
+     },
+     "ours_gfs": {
+      "mae_mw": 144.3,
+      "nmae_pct_of_capacity": 4.34,
+      "bias_mw": 44.2,
+      "rmse_mw": 264.9,
+      "hours": 14761
+     }
+    },
+    "wind_solar_total": {
+     "hours": 14761,
+     "from": "2025-04-01",
+     "to": "2026-12-10",
+     "installed_mw_mean": 3599.0,
+     "ours": {
+      "mae_mw": 140.9,
+      "nmae_pct_of_capacity": 3.92,
+      "bias_mw": 37.7,
+      "rmse_mw": 235.9,
+      "hours": 14761
+     },
+     "persistence": {
+      "mae_mw": 220.7,
+      "nmae_pct_of_capacity": 6.13,
+      "bias_mw": 0.8,
+      "rmse_mw": 408.8,
+      "hours": 14761
+     },
+     "skill_vs_persistence_pct": 36.2,
+     "tso_note": "TSO forecast on only 144 of 14761 hours: not compared"
+    }
+   },
+   "not_served": {}
+  }
+ }
+}
