@@ -114,3 +114,27 @@ def test_a_non_00z_model_is_left_out_not_fatal():
     doc = forecast_all(grids, pd.Timestamp("2026-12-13T10:05Z"), model)
     assert doc["models"] == ["ifs"] and doc["models_left_out"] == {"gfs": "2026-12-13 06Z run"}
     assert "DE" in doc["zones"]
+
+
+def test_committed_models_forecast_every_zone():
+    """The trained models in models/ load and give a sane forecast for each zone from a Europe-wide grid."""
+    from features.zone_wind_solar import load_models
+
+    models = load_models()
+    assert "DE" in models and len(models) >= 10
+    def europe(run, every):
+        g = synthetic_grid(run, ws=9.0, ghi=300.0, every=every)
+        lat, lon = np.arange(62.0, 40.9, -0.25), np.arange(-6.0, 26.1, 0.25)
+        n = len(g["valid_time"])
+        shape = (n, len(lat), len(lon))
+        return g | {"lat": lat.astype("float32"), "lon": lon.astype("float32"), "ws100": np.full(shape, 9.0, "float16"),
+                    "ghi_wm2": np.full(shape, 300.0, "float16"), "t2m_c": np.zeros(shape, "float16")}
+    grids = {"ifs": europe("2026-12-13T00:00Z", 3), "aifs": europe("2026-12-13T00:00Z", 6), "gfs": europe("2026-12-13T00:00Z", 1)}
+    doc = forecast_all(grids, pd.Timestamp("2026-12-13T08:05Z"), models)
+    assert not doc.get("zones_failed"), doc.get("zones_failed")
+    assert set(doc["zones"]) == set(models)
+    for code, z in doc["zones"].items():
+        for key, vals in z["hourly"].items():
+            if key.endswith("_mw") and key[:-3] in z["installed_mw"]:
+                cap = z["installed_mw"][key[:-3]]["mw"] if isinstance(z["installed_mw"][key[:-3]], dict) else z["installed_mw"][key[:-3]]
+                assert all(0 <= v <= 1.3 * cap for v in vals), (code, key)

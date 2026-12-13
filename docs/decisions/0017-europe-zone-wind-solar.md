@@ -27,11 +27,32 @@ Date: 12-13 Dec 2026. Status: built by the forecast thread under Vivek's standin
    - A Vercel cron (08:00-08:59 UTC) dispatches the workflow once Vivek sets `CRON_SECRET` and `GH_DISPATCH_TOKEN` in Vercel.
 6. **Serving.** `/v1/zone-forecast` (also `/v1/forecast?zone=`) and the MCP tool `get_zone_forecast`. The contract is `docs/contracts/zone-forecast-v1.md`.
 
-## Backtest result
-See the PR and `report.md` on `spike-results` for the run that produced the models in `features/zone_wind_solar/models/`.
+7. **What is served.** A series whose walk-forward blend does not beat persistence is listed under `not_served` in the zone's model file and is not published. On the first training run that is Slovenia's solar, so Slovenia is left out. The past forecasts are served as issued with `run=` (last 90 runs).
+
+## Backtest result (spike run 49065608669, 13 Dec 2026)
+Data: 00Z runs from 1 Jan 2025 to 10 Dec 2026, 708 for IFS, 652 for AIFS and 709 for GFS. Scored from April 2025, after three training months, on about 14,700 delivery-day hours per zone. nMAE is the mean absolute error as % of installed capacity. The full table is in `report.md` on `spike-results` (`runs/49065608669/`).
+
+| Zone | Wind onshore nMAE % (persistence, TSO) | Solar nMAE % (persistence, TSO) | Wind + solar skill vs persistence |
+|---|---|---|---|
+| DE | 2.94 (11.9, 1.77) | 1.19 (2.25, 0.72) | 70% |
+| FR | 4.51 (16.3, 3.49) | 3.66 (4.18, 2.43) | 58% |
+| NL | 5.62 (20.1, 5.73) | 3.67 (5.78, 3.87) | 65%, and 15% better than the TSO |
+| BE | 5.33 (18.2, 4.34) | 3.41 (5.83, 2.10) | 64% |
+| AT | 7.14 (23.8, 7.02) | 2.83 (4.70, 1.95) | 65% |
+| CH | 8.49 (14.9, 8.73) | 2.89 (5.23, 6.52) | 45%, and 56% better than the TSO |
+| CZ | 8.01 (16.4, n/a) | 3.25 (5.60, 1.62) | 43% |
+| PL | 6.16 (18.5, 4.20) | 3.21 (5.02, 2.29) | 51% |
+| HU | 6.73 (21.4, 6.88) | 3.74 (5.83, 2.73) | 38% |
+| DK | 5.13 (22.2, 6.01) | 4.24 (6.40, 3.17) | 68%, and 13% better than the TSO |
+| SI | n/a | 5.80 (4.88, 3.18): not served | n/a |
+
+What it means:
+- The blend beats persistence everywhere it is served, by 40-78% on wind. Persistence is the only other forecast a trader has at the noon gate without buying one.
+- The blend beats each single model in most series, as decision 0008 found for India.
+- The TSOs' forecasts are better in most zones, Germany above all (wind 1.8% vs 2.9%). But they are published about 18:00 D-1, after the gate, and they use later weather runs and plant data. We beat them on wind plus solar in NL, DK and CH, and match them on onshore wind in AT and HU.
+- Our wind forecasts run low: by under 1.5% of capacity in the large zones, but 4-6% in AT, CH and CZ. The next model version should correct the bias and add more inputs (100 m wind direction, temperature for solar, the 06Z run for intraday).
 
 ## Not yet
 - Bidding zones inside countries (DK1/DK2, IT-North, SE4, NO2), which need their own actuals.
 - Probability bands.
-- Serving the honest past forecasts by API.
-- Scoring the live zone forecasts daily.
+- Bias correction and a richer model (see above).
