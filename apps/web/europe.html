@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Europe: tomorrow's wind and solar by zone · Open RE Forecast</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Open RE Forecast</h1>
+  <p class="lede">Tomorrow's wind and solar output for European bidding zones, hour by hour, published each morning before the day-ahead auction closes at noon CET. Free, open, and scored in public.</p>
+  <nav><a href="index.html">India</a><a href="europe.html" class="on">Europe</a><a href="accuracy.html">Accuracy</a><a href="about.html">Method and sources</a></nav>
+</header>
+<main>
+  <div id="tabs" class="tabs" role="tablist" aria-label="Zone"></div>
+  <section id="cards" class="cards" aria-live="polite"><p class="loading">Loading the forecast...</p></section>
+  <section class="panel">
+    <div class="panel-head"><h2 id="chart-title">Forecast</h2></div>
+    <div class="chart-wrap"><canvas id="chart" aria-label="Hourly wind and solar forecast chart"></canvas></div>
+    <p class="note" id="asof"></p>
+  </section>
+  <section class="panel">
+    <h2>How good is it?</h2>
+    <p>Each morning's forecast was replayed for April 2025 to December 2026, using only the weather forecasts available that morning and a model trained on earlier months. The miss is the average hourly error as a share of installed capacity.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table id="skill"><thead><tr><th>Series</th><th>Our miss</th><th>Same hour two days before</th><th>Grid operator's forecast (published after the auction)</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="live-note"></p>
+    <p class="note">Data: <a href="/v1/zone-forecast">/v1/zone-forecast</a> (JSON, open), past forecasts at <a href="/v1/zone-forecast/history?zone=DE">/v1/zone-forecast/history</a>, MCP tool <code>get_zone_forecast</code> at /mcp.</p>
+  </section>
+</main>
+<footer id="footer"></footer>
+<script src="vendor/chart.umd.js"></script>
+<script src="europe.js"></script>
+</body>
+</html>

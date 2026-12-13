@@ -111,9 +111,9 @@ def run(data: Path, days: int, today: date, basis: str | None) -> dict:
                   "unverified_days": unverified},
         "forecasts_scored": len(history), "forecasts_excluded": sorted(skip),
         "live_since": live_since(history),
-        "note": ("Backup truth (decision 0011). Grid-India PSP scoring replaces it when that feed runs. "
-                 "Persistence uses actuals from two days before, which a D+2 forecast could not have seen, "
-                 "so the D+2 comparison is harder on our forecast than it should be."),
+        "note": ("These are the official daily figures from CEA, used until Grid-India's own feed is connected. "
+                 "The simple baseline uses actuals from two days before, which a forecast two days ahead could not "
+                 "have seen, so that comparison is harder on our forecast than it should be."),
         "scores": by_basis[basis] if basis else None,
         "unpublished_by_basis": None if basis else by_basis,
     }

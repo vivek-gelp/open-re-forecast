@@ -2,9 +2,15 @@
 const fmt = (x, d = 0) => (x == null ? "–" : Number(x).toLocaleString("en-IN", { maximumFractionDigits: d, minimumFractionDigits: d }));
 let DOC, STATE, CHART;
 
+const day = (iso) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+
 async function main() {
-  const r = await fetch("data/forecast/latest.json", { cache: "no-store" });
-  if (!r.ok) { document.querySelector("main").innerHTML = '<p class="warn">Forecast data is not available right now.</p>'; return; }
+  let r;
+  try { r = await fetch("data/forecast/latest.json", { cache: "no-store" }); } catch (e) { r = null; }
+  if (!r || !r.ok) {
+    document.getElementById("cards").innerHTML = '<p class="warn">The forecast could not be loaded. Try again in a minute; if it persists, the daily run may have failed.</p>';
+    return;
+  }
   DOC = await r.json();
   const codes = Object.keys(DOC.states);
   const tabs = document.getElementById("tabs");
@@ -35,14 +41,14 @@ function cards() {
     ["Solar tomorrow", `${fmt(tomorrow.solar_gwh, 1)} GWh`, `Peak ${fmt(tomorrow.solar_peak_mw)} MW of ${fmt(cap.solar.mw)} MW installed`],
     ["Wind tomorrow", `${fmt(tomorrow.wind_gwh, 1)} GWh`, `${fmt(cap.wind.mw)} MW installed`],
     ["Share of demand from solar + wind", `${fmt(tomorrow.re_share_pct, 0)}%`, `${fmt(tomorrow.re_gwh, 1)} of ${fmt(tomorrow.demand_gwh, 0)} GWh demand`],
-    ["Evening gap", `${fmt(tomorrow.evening_gap_mw)} MW`, `Day's peak demand ${fmt(tomorrow.peak_demand_mw)} MW minus ${fmt(tomorrow.wind_evening_mw)} MW evening wind (upper bound)`],
+    ["Peak demand minus evening wind", `${fmt(tomorrow.evening_gap_mw)} MW`, `Peak ${fmt(tomorrow.peak_demand_mw)} MW, wind 6-10 pm ${fmt(tomorrow.wind_evening_mw)} MW. Upper bound on what must come from other sources after sunset`],
   ].map(([k, v, sub]) => `<div class="card"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${sub}</div></div>`).join("");
 }
 
 function table() {
   const tb = document.querySelector("#days tbody");
   tb.innerHTML = DOC.states[STATE].days.map((d) =>
-    `<tr><td>${d.date}</td><td>${fmt(d.solar_gwh, 1)}</td><td>${fmt(d.wind_gwh, 1)}</td><td>${fmt(d.demand_gwh, 0)}</td><td>${fmt(d.re_share_pct, 0)}%</td><td>${fmt(d.solar_peak_mw)}</td><td>${fmt(d.peak_demand_mw)}</td><td>${fmt(d.evening_gap_mw)}</td></tr>`).join("");
+    `<tr><td>${day(d.date)}</td><td>${fmt(d.solar_gwh, 1)}</td><td>${fmt(d.wind_gwh, 1)}</td><td>${fmt(d.demand_gwh, 0)}</td><td>${fmt(d.re_share_pct, 0)}%</td><td>${fmt(d.solar_peak_mw)}</td><td>${fmt(d.peak_demand_mw)}</td><td>${fmt(d.evening_gap_mw)}</td></tr>`).join("");
 }
 
 function draw() {
@@ -70,11 +76,12 @@ function draw() {
       scales: { x: { type: "time", time: { unit: "hour", displayFormats: { hour: "d MMM HH:mm" } }, ticks: { maxTicksLimit: 12 } }, y: { title: { display: true, text: "MW" }, beginAtZero: true } },
       plugins: { legend: { labels: { filter: (i) => !/p10|p90/.test(i.text) } }, tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${fmt(c.parsed.y)} MW` } } } },
   });
-  const runs = Object.values(DOC.models).map((m) => m.label).join("; ");
+  const names = { ifs: "ECMWF IFS", aifs: "ECMWF AIFS", gfs: "NOAA GFS" };
+  const used = Object.keys(DOC.models).map((m) => names[m] || m.toUpperCase()).join(", ");
   document.getElementById("asof").textContent =
-    `Issued ${new Date(DOC.issue_time).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST. Weather runs: ${runs}.` +
-    (DOC.models_failed.length ? ` Not available this run: ${DOC.models_failed.join(", ")}.` : "") +
-    ` Shaded band: a provisional range (fixed ±20% solar, ±35% wind, widened where models disagree), not calibrated percentiles. This live forecast is not yet scored against actuals (see Accuracy). Capacity as of ${s.capacity.solar.as_of} (MNRE).`;
+    `Issued ${new Date(DOC.issue_time).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" })} IST from the newest runs of ${used}.` +
+    (DOC.models_failed.length ? ` Missing this time: ${DOC.models_failed.map((m) => names[m] || m).join(", ")}.` : "") +
+    ` The shaded band is a rough range (about ±20% for solar, ±35% for wind, wider where the weather models disagree), not a calibrated probability. Installed capacity as of ${s.capacity.solar.as_of} (MNRE). How this live forecast scores: see Accuracy.`;
 }
 
 function footer() {

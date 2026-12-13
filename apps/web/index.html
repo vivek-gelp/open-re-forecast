@@ -10,11 +10,11 @@
 <header>
   <h1>Open RE Forecast</h1>
   <p class="lede">How much solar and wind each state will produce today and the next two days, in 15-minute blocks. Free, open, and scored in public.</p>
-  <nav><a href="index.html" class="on">Forecast</a><a href="accuracy.html">Accuracy</a><a href="about.html">Method and sources</a></nav>
+  <nav><a href="index.html" class="on">India</a><a href="europe.html">Europe</a><a href="accuracy.html">Accuracy</a><a href="about.html">Method and sources</a></nav>
 </header>
 <main>
   <div id="tabs" class="tabs" role="tablist"></div>
-  <section id="cards" class="cards"></section>
+  <section id="cards" class="cards" aria-live="polite"><p class="loading">Loading the forecast...</p></section>
   <section class="panel">
     <div class="panel-head">
       <h2 id="chart-title">Forecast</h2>
@@ -25,14 +25,14 @@
   </section>
   <section class="panel">
     <h2>Daily totals</h2>
-    <table id="days"><thead><tr><th>Date</th><th>Solar GWh</th><th>Wind GWh</th><th>Demand GWh</th><th>Solar + wind share</th><th>Solar peak MW</th><th>Peak demand MW</th><th>Evening gap MW</th></tr></thead><tbody></tbody></table>
-    <p class="note" id="demand-note">Demand is a temperature and calendar estimate until live actuals are connected. Its error was 4-9% on 2025 data; it now runs two years past its training data with a rising trend, so the error is probably larger. Evening gap: the day's peak demand minus average wind from 6 pm to 10 pm. The daily peak is not always in the evening (Rajasthan often peaks in the daytime), so read it as an upper bound on what other sources must cover after sunset.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table id="days"><thead><tr><th>Date</th><th>Solar GWh</th><th>Wind GWh</th><th>Demand GWh</th><th>Solar + wind share</th><th>Solar peak MW</th><th>Peak demand MW</th><th>Peak demand minus evening wind MW</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="demand-note">Demand is a temperature and calendar estimate until live actuals are connected. Its error was 4-9% on 2025 data; it now runs two years past its training data with a rising trend, so the error is probably larger. Peak demand minus evening wind: the day's peak demand minus average wind from 6 pm to 10 pm. The daily peak is not always in the evening (Rajasthan often peaks in the daytime), so read it as an upper bound on what other sources must cover after sunset.</p>
     <p class="note">Download: <a id="dl-json" href="data/forecast/latest.json">latest.json</a> (CC BY 4.0).</p>
   </section>
 </main>
 <footer id="footer"></footer>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+<script src="vendor/chart.umd.js"></script>
+<script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

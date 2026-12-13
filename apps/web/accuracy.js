@@ -23,11 +23,11 @@
     return;
   }
   const rows = (s.scores.summary || []).filter((r) => r.tech === "re")
-    .map((r) => `<tr><td>${esc(names[r.state_code] || r.state_code)}</td><td>${r.horizon === "day_ahead" ? "Day-ahead" : "D+2"}</td>` +
+    .map((r) => `<tr><td>${esc(names[r.state_code] || r.state_code)}</td><td>${r.horizon === "day_ahead" ? "Tomorrow" : "Day after tomorrow"}</td>` +
       `<td>${pct(r.nmae)}</td><td>${r.n_days >= 7 ? skillText(r.skill_vs_persistence) : "after 7 days"}</td>` +
       `<td>${r.n_days} (${esc(r.first_day)} to ${esc(r.last_day)})</td></tr>`).join("");
   const table = rows
-    ? `<table><thead><tr><th>State</th><th>Horizon</th><th>Error (NMAE)</th><th>vs persistence (D-2)</th><th>Days</th></tr></thead><tbody>${rows}</tbody></table>`
+    ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Live scores table"><table><thead><tr><th>State</th><th>Horizon</th><th>Average miss</th><th>Better than the simple baseline by</th><th>Days</th></tr></thead><tbody>${rows}</tbody></table></div>`
     : `<p class="warn">No forecast day has been scored yet. Live forecasts started on ${esc(s.live_since || "n/a")}; each day is scored the morning after CEA publishes its actuals (actuals so far up to ${esc(t.last_day || "n/a")}).</p>`;
   box.innerHTML = `<h2>Live daily scoring: solar + wind energy</h2>` + table +
     `<p class="note">${esc(t.attribution || "")} (${esc(basisText[s.basis] || s.basis)}), up to ${esc(t.last_day)}. ${esc(s.note || "")} Updated ${esc(s.generated_at || "n/a")}.</p>` +

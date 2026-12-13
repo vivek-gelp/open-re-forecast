@@ -3,7 +3,7 @@
 <title>Method and sources · Open RE Forecast</title><link rel="stylesheet" href="style.css"></head>
 <body>
 <header><h1>Open RE Forecast</h1><p class="lede">How the forecast is made, where the data comes from, and what it can't tell you.</p>
-<nav><a href="index.html">Forecast</a><a href="accuracy.html">Accuracy</a><a href="about.html" class="on">Method and sources</a></nav></header>
+<nav><a href="index.html">India</a><a href="europe.html">Europe</a><a href="accuracy.html">Accuracy</a><a href="about.html" class="on">Method and sources</a></nav></header>
 <main>
 <section class="panel"><h2>Method</h2>
 <ol>
@@ -13,6 +13,15 @@
 <li>The models are averaged into one forecast. The shaded band is a provisional range: a fixed ±20% for solar and ±35% for wind, widened where the models disagree. It is not yet a calibrated 10% to 90% chance; the fields keep the names p10 and p90 so that they can become calibrated without a change of format.</li>
 </ol>
 <p class="note">Version 1 limits: cluster points are hand-picked, not every plant; the scale factor was fitted on Aug to Nov 2025 and will be refitted daily once live actuals are ingested; state actuals are published as daily energy, so 15-minute shape can only be checked against all-India data.</p>
+</section>
+<section class="panel"><h2>Europe: method</h2>
+<ol>
+<li>Each morning we take the 00 UTC runs of ECMWF IFS, ECMWF AIFS and NOAA GFS over Europe, at 0.5 degree cells.</li>
+<li>For each zone and technology a simple model weights the cells: a turbine power curve on 100 m wind for onshore and offshore wind, clear-sky-shaped sunlight for solar. The weights were fitted on two years of these same models' archived forecasts against actual output, so the model learned from the forecasts it will really get.</li>
+<li>The three models' results are averaged and multiplied by the latest installed capacity. A series is published only if its replayed forecasts beat the simple "same hour two days before" guess; Slovenia's solar did not, so Slovenia is not shown.</li>
+<li>GFS arrives about 05:00 UTC, AIFS about 05:50 and IFS about 07:35, so the forecast is updated as each lands and is complete by about 08:00 UTC, well before the noon auction. Early issues are marked.</li>
+</ol>
+<p class="note">Actual output, installed capacity and the grid operators' forecasts for training and scoring: Energy-Charts (Fraunhofer ISE), CC BY 4.0. We publish only our forecasts and error figures.</p>
 </section>
 <section class="panel"><h2>Sources and licences</h2>
 <ul>
