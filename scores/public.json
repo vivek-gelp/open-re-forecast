@@ -1,16 +1,14 @@
 {
  "contract": "scores/v1",
- "generated_at": "2026-12-16T06:02:22+00:00",
+ "generated_at": "2026-12-16T17:28:35+00:00",
  "published": true,
  "basis": "geographic",
  "truth": {
   "source_id": "cea_daily_re",
   "name": "CEA Daily Renewable Generation Report",
   "attribution": "Actuals: Central Electricity Authority (CEA), derived figures",
-  "last_day": "2026-12-14",
-  "missing_recent_days": [
-   "2026-12-15"
-  ],
+  "last_day": "2026-12-15",
+  "missing_recent_days": [],
   "unverified_days": []
  },
  "note": "Backup truth (decision 0011). Grid-India PSP scoring replaces it when that feed runs. Persistence uses actuals from two days before, which a D+2 forecast could not have seen, so the D+2 comparison is harder on our forecast than it should be.",
@@ -21,34 +19,34 @@
     "state_code": "IN-GJ",
     "horizon": "d_plus_2",
     "tech": "solar",
-    "n_days": 3,
-    "nmae": 0.2358,
-    "nmae_persistence": 0.0849,
-    "skill_vs_persistence": -1.776,
+    "n_days": 4,
+    "nmae": 0.238,
+    "nmae_persistence": 0.0641,
+    "skill_vs_persistence": -2.714,
     "first_day": "2026-12-12",
-    "last_day": "2026-12-14"
+    "last_day": "2026-12-15"
    },
    {
     "state_code": "IN-GJ",
     "horizon": "d_plus_2",
     "tech": "wind",
-    "n_days": 3,
-    "nmae": 0.5487,
-    "nmae_persistence": 0.5857,
-    "skill_vs_persistence": 0.063,
+    "n_days": 4,
+    "nmae": 0.5939,
+    "nmae_persistence": 0.5592,
+    "skill_vs_persistence": -0.062,
     "first_day": "2026-12-12",
-    "last_day": "2026-12-14"
+    "last_day": "2026-12-15"
    },
    {
     "state_code": "IN-GJ",
     "horizon": "d_plus_2",
     "tech": "re",
-    "n_days": 3,
-    "nmae": 0.344,
-    "nmae_persistence": 0.2582,
-    "skill_vs_persistence": -0.333,
+    "n_days": 4,
+    "nmae": 0.3557,
+    "nmae_persistence": 0.2267,
+    "skill_vs_persistence": -0.569,
     "first_day": "2026-12-12",
-    "last_day": "2026-12-14"
+    "last_day": "2026-12-15"
    },
    {
     "state_code": "IN-GJ",
@@ -87,34 +85,34 @@
     "state_code": "IN-RJ",
     "horizon": "d_plus_2",
     "tech": "solar",
-    "n_days": 3,
-    "nmae": 0.1576,
-    "nmae_persistence": 0.268,
-    "skill_vs_persistence": 0.412,
+    "n_days": 4,
+    "nmae": 0.1902,
+    "nmae_persistence": 0.2432,
+    "skill_vs_persistence": 0.218,
     "first_day": "2026-12-12",
-    "last_day": "2026-12-14"
+    "last_day": "2026-12-15"
    },
    {
     "state_code": "IN-RJ",
     "horizon": "d_plus_2",
     "tech": "wind",
-    "n_days": 3,
-    "nmae": 0.5599,
-    "nmae_persistence": 0.2334,
-    "skill_vs_persistence": -1.399,
+    "n_days": 4,
+    "nmae": 0.6728,
+    "nmae_persistence": 0.1989,
+    "skill_vs_persistence": -2.382,
     "first_day": "2026-12-12",
-    "last_day": "2026-12-14"
+    "last_day": "2026-12-15"
    },
    {
     "state_code": "IN-RJ",
     "horizon": "d_plus_2",
     "tech": "re",
-    "n_days": 3,
-    "nmae": 0.1633,
-    "nmae_persistence": 0.2461,
-    "skill_vs_persistence": 0.336,
+    "n_days": 4,
+    "nmae": 0.2022,
+    "nmae_persistence": 0.2244,
+    "skill_vs_persistence": 0.099,
     "first_day": "2026-12-12",
-    "last_day": "2026-12-14"
+    "last_day": "2026-12-15"
    },
    {
     "state_code": "IN-RJ",
@@ -153,34 +151,34 @@
     "state_code": "IN-TN",
     "horizon": "d_plus_2",
     "tech": "solar",
-    "n_days": 3,
-    "nmae": 0.1348,
-    "nmae_persistence": 0.3052,
-    "skill_vs_persistence": 0.558,
+    "n_days": 4,
+    "nmae": 0.1063,
+    "nmae_persistence": 0.2794,
+    "skill_vs_persistence": 0.62,
     "first_day": "2026-12-12",
-    "last_day": "2026-12-14"
+    "last_day": "2026-12-15"
    },
    {
     "state_code": "IN-TN",
     "horizon": "d_plus_2",
     "tech": "wind",
-    "n_days": 3,
-    "nmae": 0.8625,
-    "nmae_persistence": 1.3727,
-    "skill_vs_persistence": 0.372,
+    "n_days": 4,
+    "nmae": 0.8675,
+    "nmae_persistence": 1.088,
+    "skill_vs_persistence": 0.203,
     "first_day": "2026-12-12",
-    "last_day": "2026-12-14"
+    "last_day": "2026-12-15"
    },
    {
     "state_code": "IN-TN",
     "horizon": "d_plus_2",
     "tech": "re",
-    "n_days": 3,
-    "nmae": 0.2902,
-    "nmae_persistence": 0.7038,
-    "skill_vs_persistence": 0.588,
+    "n_days": 4,
+    "nmae": 0.2866,
+    "nmae_persistence": 0.5724,
+    "skill_vs_persistence": 0.499,
     "first_day": "2026-12-12",
-    "last_day": "2026-12-14"
+    "last_day": "2026-12-15"
    },
    {
     "state_code": "IN-TN",
