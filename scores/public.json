@@ -1,22 +1,220 @@
 {
  "contract": "scores/v1",
- "generated_at": "2026-12-13T04:46:27+00:00",
+ "generated_at": "2026-12-16T02:32:10+00:00",
  "published": true,
  "basis": "geographic",
  "truth": {
   "source_id": "cea_daily_re",
   "name": "CEA Daily Renewable Generation Report",
   "attribution": "Actuals: Central Electricity Authority (CEA), derived figures",
-  "last_day": "2026-12-10",
+  "last_day": "2026-12-14",
   "missing_recent_days": [
-   "2026-12-12",
-   "2026-12-11"
+   "2026-12-15"
   ],
   "unverified_days": []
  },
  "note": "Backup truth (decision 0011). Grid-India PSP scoring replaces it when that feed runs. Persistence uses actuals from two days before, which a D+2 forecast could not have seen, so the D+2 comparison is harder on our forecast than it should be.",
  "live_since": "2026-12-10",
  "scores": {
-  "summary": []
+  "summary": [
+   {
+    "state_code": "IN-GJ",
+    "horizon": "d_plus_2",
+    "tech": "solar",
+    "n_days": 3,
+    "nmae": 0.2358,
+    "nmae_persistence": 0.0849,
+    "skill_vs_persistence": -1.776,
+    "first_day": "2026-12-12",
+    "last_day": "2026-12-14"
+   },
+   {
+    "state_code": "IN-GJ",
+    "horizon": "d_plus_2",
+    "tech": "wind",
+    "n_days": 3,
+    "nmae": 0.5487,
+    "nmae_persistence": 0.5857,
+    "skill_vs_persistence": 0.063,
+    "first_day": "2026-12-12",
+    "last_day": "2026-12-14"
+   },
+   {
+    "state_code": "IN-GJ",
+    "horizon": "d_plus_2",
+    "tech": "re",
+    "n_days": 3,
+    "nmae": 0.344,
+    "nmae_persistence": 0.2582,
+    "skill_vs_persistence": -0.333,
+    "first_day": "2026-12-12",
+    "last_day": "2026-12-14"
+   },
+   {
+    "state_code": "IN-GJ",
+    "horizon": "day_ahead",
+    "tech": "solar",
+    "n_days": 4,
+    "nmae": 0.2285,
+    "nmae_persistence": 0.0797,
+    "skill_vs_persistence": -1.865,
+    "first_day": "2026-12-11",
+    "last_day": "2026-12-14"
+   },
+   {
+    "state_code": "IN-GJ",
+    "horizon": "day_ahead",
+    "tech": "wind",
+    "n_days": 4,
+    "nmae": 0.542,
+    "nmae_persistence": 0.5376,
+    "skill_vs_persistence": -0.008,
+    "first_day": "2026-12-11",
+    "last_day": "2026-12-14"
+   },
+   {
+    "state_code": "IN-GJ",
+    "horizon": "day_ahead",
+    "tech": "re",
+    "n_days": 4,
+    "nmae": 0.327,
+    "nmae_persistence": 0.2237,
+    "skill_vs_persistence": -0.462,
+    "first_day": "2026-12-11",
+    "last_day": "2026-12-14"
+   },
+   {
+    "state_code": "IN-RJ",
+    "horizon": "d_plus_2",
+    "tech": "solar",
+    "n_days": 3,
+    "nmae": 0.1576,
+    "nmae_persistence": 0.268,
+    "skill_vs_persistence": 0.412,
+    "first_day": "2026-12-12",
+    "last_day": "2026-12-14"
+   },
+   {
+    "state_code": "IN-RJ",
+    "horizon": "d_plus_2",
+    "tech": "wind",
+    "n_days": 3,
+    "nmae": 0.5599,
+    "nmae_persistence": 0.2334,
+    "skill_vs_persistence": -1.399,
+    "first_day": "2026-12-12",
+    "last_day": "2026-12-14"
+   },
+   {
+    "state_code": "IN-RJ",
+    "horizon": "d_plus_2",
+    "tech": "re",
+    "n_days": 3,
+    "nmae": 0.1633,
+    "nmae_persistence": 0.2461,
+    "skill_vs_persistence": 0.336,
+    "first_day": "2026-12-12",
+    "last_day": "2026-12-14"
+   },
+   {
+    "state_code": "IN-RJ",
+    "horizon": "day_ahead",
+    "tech": "solar",
+    "n_days": 4,
+    "nmae": 0.1417,
+    "nmae_persistence": 0.2734,
+    "skill_vs_persistence": 0.482,
+    "first_day": "2026-12-11",
+    "last_day": "2026-12-14"
+   },
+   {
+    "state_code": "IN-RJ",
+    "horizon": "day_ahead",
+    "tech": "wind",
+    "n_days": 4,
+    "nmae": 0.5699,
+    "nmae_persistence": 0.2836,
+    "skill_vs_persistence": -1.01,
+    "first_day": "2026-12-11",
+    "last_day": "2026-12-14"
+   },
+   {
+    "state_code": "IN-RJ",
+    "horizon": "day_ahead",
+    "tech": "re",
+    "n_days": 4,
+    "nmae": 0.1372,
+    "nmae_persistence": 0.2453,
+    "skill_vs_persistence": 0.441,
+    "first_day": "2026-12-11",
+    "last_day": "2026-12-14"
+   },
+   {
+    "state_code": "IN-TN",
+    "horizon": "d_plus_2",
+    "tech": "solar",
+    "n_days": 3,
+    "nmae": 0.1348,
+    "nmae_persistence": 0.3052,
+    "skill_vs_persistence": 0.558,
+    "first_day": "2026-12-12",
+    "last_day": "2026-12-14"
+   },
+   {
+    "state_code": "IN-TN",
+    "horizon": "d_plus_2",
+    "tech": "wind",
+    "n_days": 3,
+    "nmae": 0.8625,
+    "nmae_persistence": 1.3727,
+    "skill_vs_persistence": 0.372,
+    "first_day": "2026-12-12",
+    "last_day": "2026-12-14"
+   },
+   {
+    "state_code": "IN-TN",
+    "horizon": "d_plus_2",
+    "tech": "re",
+    "n_days": 3,
+    "nmae": 0.2902,
+    "nmae_persistence": 0.7038,
+    "skill_vs_persistence": 0.588,
+    "first_day": "2026-12-12",
+    "last_day": "2026-12-14"
+   },
+   {
+    "state_code": "IN-TN",
+    "horizon": "day_ahead",
+    "tech": "solar",
+    "n_days": 4,
+    "nmae": 0.0895,
+    "nmae_persistence": 0.2286,
+    "skill_vs_persistence": 0.609,
+    "first_day": "2026-12-11",
+    "last_day": "2026-12-14"
+   },
+   {
+    "state_code": "IN-TN",
+    "horizon": "day_ahead",
+    "tech": "wind",
+    "n_days": 4,
+    "nmae": 0.8027,
+    "nmae_persistence": 0.7545,
+    "skill_vs_persistence": -0.064,
+    "first_day": "2026-12-11",
+    "last_day": "2026-12-14"
+   },
+   {
+    "state_code": "IN-TN",
+    "horizon": "day_ahead",
+    "tech": "re",
+    "n_days": 4,
+    "nmae": 0.3363,
+    "nmae_persistence": 0.4481,
+    "skill_vs_persistence": 0.25,
+    "first_day": "2026-12-11",
+    "last_day": "2026-12-14"
+   }
+  ]
  }
 }

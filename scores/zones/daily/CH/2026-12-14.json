@@ -1,0 +1,54 @@
+[
+ {
+  "series": "wind_onshore",
+  "hours": 24,
+  "installed_mw": 89.2,
+  "energy_gwh": 0.4,
+  "forecast_gwh": 0.42,
+  "mae_mw": 3.6,
+  "bias_mw": 0.7,
+  "persistence_mae_mw": 7.1,
+  "ours_mae_on_persistence_hours_mw": 3.6,
+  "tso_mae_mw": 3.9,
+  "ours_mae_on_tso_hours_mw": 3.6
+ },
+ {
+  "series": "solar",
+  "hours": 24,
+  "installed_mw": 6630.1,
+  "energy_gwh": 7.3,
+  "forecast_gwh": 5.58,
+  "mae_mw": 71.5,
+  "bias_mw": -71.5,
+  "persistence_mae_mw": 304.2,
+  "ours_mae_on_persistence_hours_mw": 71.5,
+  "tso_mae_mw": 163.4,
+  "ours_mae_on_tso_hours_mw": 71.5
+ },
+ {
+  "series": "wind_total",
+  "hours": 24,
+  "installed_mw": 89.2,
+  "energy_gwh": 0.4,
+  "forecast_gwh": 0.42,
+  "mae_mw": 3.6,
+  "bias_mw": 0.7,
+  "persistence_mae_mw": 7.1,
+  "ours_mae_on_persistence_hours_mw": 3.6,
+  "tso_mae_mw": 3.9,
+  "ours_mae_on_tso_hours_mw": 3.6
+ },
+ {
+  "series": "wind_solar_total",
+  "hours": 24,
+  "installed_mw": 6719.3,
+  "energy_gwh": 7.7,
+  "forecast_gwh": 6.0,
+  "mae_mw": 74.5,
+  "bias_mw": -70.7,
+  "persistence_mae_mw": 311.3,
+  "ours_mae_on_persistence_hours_mw": 74.5,
+  "tso_mae_mw": 167.3,
+  "ours_mae_on_tso_hours_mw": 74.5
+ }
+]
