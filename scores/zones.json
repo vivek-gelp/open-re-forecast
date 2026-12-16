@@ -1,6 +1,6 @@
 {
  "contract": "zone-scores/v1",
- "generated_at": "2026-12-16T17:28:36.269249+00:00",
+ "generated_at": "2026-12-16T21:17:30.627529+00:00",
  "truth": {
   "source_id": "energy_charts",
   "name": "Energy-Charts (Fraunhofer ISE)",
@@ -667,7 +667,7 @@
    "nmae_pct_of_capacity": 1.08,
    "bias_mw": -116.6,
    "skill_vs_persistence_pct": 80.9,
-   "skill_vs_tso_pct": 8.9
+   "skill_vs_tso_pct": 8.8
   },
   {
    "zone": "NL",
@@ -677,7 +677,7 @@
    "nmae_pct_of_capacity": 2.38,
    "bias_mw": -209.2,
    "skill_vs_persistence_pct": 85.9,
-   "skill_vs_tso_pct": 25.2
+   "skill_vs_tso_pct": 25.1
   },
   {
    "zone": "NL",
@@ -717,7 +717,7 @@
    "nmae_pct_of_capacity": 1.08,
    "bias_mw": -116.6,
    "skill_vs_persistence_pct": 80.9,
-   "skill_vs_tso_pct": 8.9
+   "skill_vs_tso_pct": 8.8
   },
   {
    "zone": "NL",
@@ -727,7 +727,7 @@
    "nmae_pct_of_capacity": 2.38,
    "bias_mw": -209.2,
    "skill_vs_persistence_pct": 85.9,
-   "skill_vs_tso_pct": 25.2
+   "skill_vs_tso_pct": 25.1
   },
   {
    "zone": "PL",
