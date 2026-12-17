@@ -1,6 +1,6 @@
 {
  "contract": "scores/v1",
- "generated_at": "2026-12-17T13:38:39+00:00",
+ "generated_at": "2026-12-17T17:59:24+00:00",
  "published": true,
  "basis": "geographic",
  "truth": {
@@ -11,7 +11,7 @@
   "missing_recent_days": [],
   "unverified_days": []
  },
- "forecasts_scored": 21,
+ "forecasts_scored": 22,
  "forecasts_excluded": [
   "20261210T1456Z.json",
   "20261210T1520Z.json",
