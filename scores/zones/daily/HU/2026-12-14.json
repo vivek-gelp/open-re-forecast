@@ -19,7 +19,7 @@
   "energy_gwh": 2.32,
   "forecast_gwh": 2.48,
   "mae_mw": 13.8,
-  "bias_mw": 6.8,
+  "bias_mw": 6.9,
   "persistence_mae_mw": 346.5,
   "ours_mae_on_persistence_hours_mw": 13.8,
   "tso_mae_mw": 20.4,
@@ -46,7 +46,7 @@
   "forecast_gwh": 5.73,
   "mae_mw": 24.4,
   "bias_mw": 19.4,
-  "persistence_mae_mw": 376.3,
+  "persistence_mae_mw": 376.4,
   "ours_mae_on_persistence_hours_mw": 24.4,
   "tso_mae_mw": 32.7,
   "ours_mae_on_tso_hours_mw": 24.4
