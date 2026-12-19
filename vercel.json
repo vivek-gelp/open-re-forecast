@@ -1,0 +1,65 @@
+{
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "headers": [
+    {
+      "source": "/data/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/v1/plant-forecast",
+      "destination": "/api/plant-forecast"
+    },
+    {
+      "source": "/v1/weather/point",
+      "destination": "/api/weather"
+    },
+    {
+      "source": "/v1/weather/grid",
+      "destination": "/api/weather-grid"
+    },
+    {
+      "source": "/v1/forecast",
+      "destination": "/api/forecast"
+    },
+    {
+      "source": "/v1/zone-forecast",
+      "destination": "/api/zone-forecast"
+    },
+    {
+      "source": "/v1/scores",
+      "destination": "/api/scores"
+    },
+    {
+      "source": "/mcp",
+      "destination": "/api/mcp"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron-dispatch",
+      "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/cron-dispatch",
+      "schedule": "0 20 * * *"
+    }
+  ],
+  "functions": {
+    "api/*.py": {
+      "includeFiles": "{api,layers,features,data}/**",
+      "maxDuration": 30
+    }
+  }
+}
