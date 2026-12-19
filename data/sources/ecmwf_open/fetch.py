@@ -7,7 +7,7 @@ kept untouched under raw/ecmwf_open/<model>/<run>/ with a manifest.
 from __future__ import annotations
 
 import json
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -51,13 +51,24 @@ def to_series(per_step: dict[int, dict], run: datetime, points) -> dict:
     return out
 
 
+def main_cycle(run: datetime) -> datetime:
+    """The 00Z or 12Z run that a 06Z or 18Z run follows.
+
+    The forecast and the European zone models are built on the 00Z and 12Z runs. GitHub often starts the
+    morning cron hours late, after the shorter 06Z run is out, and `latest()` would then return 06Z: the zone
+    forecast is skipped and the guard sees the day as done, so the zones go stale. The 00Z/12Z run is always
+    published before the 06Z/18Z run that follows it.
+    """
+    return run - timedelta(hours=run.hour % 12, minutes=run.minute, seconds=run.second, microseconds=run.microsecond)
+
+
 def fetch_point_series(key: str, points, raw_dir: Path, grid: dict | None = None) -> tuple[dict, datetime, str]:
     from ecmwf.opendata import Client
 
     cfg = MODELS[key]
     client = Client(source="ecmwf", model=cfg["model"], resol="0p25")
     run = client.latest(type="fc", step=cfg["steps"][-1], param=PARAMS)
-    run = run.replace(tzinfo=UTC) if run.tzinfo is None else run
+    run = main_cycle(run.replace(tzinfo=UTC) if run.tzinfo is None else run)
     dest = Path(raw_dir) / "ecmwf_open" / key / run.strftime("%Y%m%dT%H")
     dest.mkdir(parents=True, exist_ok=True)
     per_step, manifest = {}, []
