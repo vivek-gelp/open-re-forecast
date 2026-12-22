@@ -18,12 +18,12 @@
   "installed_mw": 4448.125,
   "energy_gwh": 1.9,
   "forecast_gwh": 2.23,
-  "mae_mw": 15.8,
+  "mae_mw": 15.7,
   "bias_mw": 13.6,
   "persistence_mae_mw": 61.6,
-  "ours_mae_on_persistence_hours_mw": 15.8,
+  "ours_mae_on_persistence_hours_mw": 15.7,
   "tso_mae_mw": 6.2,
-  "ours_mae_on_tso_hours_mw": 15.8
+  "ours_mae_on_tso_hours_mw": 15.7
  },
  {
   "series": "wind_total",
