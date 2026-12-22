@@ -1,6 +1,6 @@
 {
  "contract": "zone-scores/v1",
- "generated_at": "2026-12-21T21:13:17.745946+00:00",
+ "generated_at": "2026-12-22T14:28:55.225010+00:00",
  "truth": {
   "source_id": "energy_charts",
   "name": "Energy-Charts (Fraunhofer ISE)",
@@ -14,340 +14,340 @@
    "series": "solar",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 1.32,
-   "bias_mw": 69.4,
-   "skill_vs_persistence_pct": 4.2,
-   "skill_vs_tso_pct": -223.0
+   "nmae_pct_of_capacity": 1.5,
+   "bias_mw": 79.1,
+   "skill_vs_persistence_pct": -28.8,
+   "skill_vs_tso_pct": -242.7
   },
   {
    "zone": "AT",
    "series": "wind_onshore",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 6.29,
-   "bias_mw": 117.4,
-   "skill_vs_persistence_pct": 74.2,
-   "skill_vs_tso_pct": 33.6
+   "nmae_pct_of_capacity": 5.66,
+   "bias_mw": 90.2,
+   "skill_vs_persistence_pct": 83.9,
+   "skill_vs_tso_pct": 31.4
   },
   {
    "zone": "AT",
    "series": "wind_solar_total",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 3.09,
-   "bias_mw": 186.8,
-   "skill_vs_persistence_pct": 69.6,
-   "skill_vs_tso_pct": 23.4
+   "nmae_pct_of_capacity": 2.65,
+   "bias_mw": 169.3,
+   "skill_vs_persistence_pct": 82.1,
+   "skill_vs_tso_pct": 23.9
   },
   {
    "zone": "AT",
    "series": "wind_total",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 6.29,
-   "bias_mw": 117.4,
-   "skill_vs_persistence_pct": 74.2,
-   "skill_vs_tso_pct": 33.6
+   "nmae_pct_of_capacity": 5.66,
+   "bias_mw": 90.2,
+   "skill_vs_persistence_pct": 83.9,
+   "skill_vs_tso_pct": 31.4
   },
   {
    "zone": "AT",
    "series": "solar",
    "window_days": 30,
-   "n_days": 3,
+   "n_days": 4,
    "nmae_pct_of_capacity": 1.32,
-   "bias_mw": 69.4,
-   "skill_vs_persistence_pct": 4.2,
-   "skill_vs_tso_pct": -223.0
+   "bias_mw": 69.7,
+   "skill_vs_persistence_pct": 9.6,
+   "skill_vs_tso_pct": -280.7
   },
   {
    "zone": "AT",
    "series": "wind_onshore",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 6.29,
-   "bias_mw": 117.4,
-   "skill_vs_persistence_pct": 74.2,
-   "skill_vs_tso_pct": 33.6
+   "n_days": 4,
+   "nmae_pct_of_capacity": 5.88,
+   "bias_mw": 60.7,
+   "skill_vs_persistence_pct": 83.3,
+   "skill_vs_tso_pct": 45.0
   },
   {
    "zone": "AT",
    "series": "wind_solar_total",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 3.09,
-   "bias_mw": 186.8,
-   "skill_vs_persistence_pct": 69.6,
-   "skill_vs_tso_pct": 23.4
+   "n_days": 4,
+   "nmae_pct_of_capacity": 2.62,
+   "bias_mw": 130.4,
+   "skill_vs_persistence_pct": 82.5,
+   "skill_vs_tso_pct": 41.9
   },
   {
    "zone": "AT",
    "series": "wind_total",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 6.29,
-   "bias_mw": 117.4,
-   "skill_vs_persistence_pct": 74.2,
-   "skill_vs_tso_pct": 33.6
+   "n_days": 4,
+   "nmae_pct_of_capacity": 5.88,
+   "bias_mw": 60.7,
+   "skill_vs_persistence_pct": 83.3,
+   "skill_vs_tso_pct": 45.0
   },
   {
    "zone": "BE",
    "series": "solar",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 1.03,
-   "bias_mw": -64.3,
-   "skill_vs_persistence_pct": 49.3,
-   "skill_vs_tso_pct": -3.0
+   "nmae_pct_of_capacity": 1.05,
+   "bias_mw": -59.2,
+   "skill_vs_persistence_pct": -16.4,
+   "skill_vs_tso_pct": -3.5
   },
   {
    "zone": "BE",
    "series": "wind_offshore",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 10.8,
-   "bias_mw": 66.3,
-   "skill_vs_persistence_pct": 78.4,
-   "skill_vs_tso_pct": -18.5
+   "nmae_pct_of_capacity": 11.18,
+   "bias_mw": 61.0,
+   "skill_vs_persistence_pct": 80.3,
+   "skill_vs_tso_pct": -33.5
   },
   {
    "zone": "BE",
    "series": "wind_onshore",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 10.52,
-   "bias_mw": -217.3,
-   "skill_vs_persistence_pct": 54.0,
-   "skill_vs_tso_pct": -41.9
+   "nmae_pct_of_capacity": 7.5,
+   "bias_mw": -103.6,
+   "skill_vs_persistence_pct": 80.3,
+   "skill_vs_tso_pct": -7.2
   },
   {
    "zone": "BE",
    "series": "wind_solar_total",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 3.01,
-   "bias_mw": -215.4,
-   "skill_vs_persistence_pct": 74.0,
-   "skill_vs_tso_pct": -17.6
+   "nmae_pct_of_capacity": 2.67,
+   "bias_mw": -101.8,
+   "skill_vs_persistence_pct": 83.9,
+   "skill_vs_tso_pct": -12.1
   },
   {
    "zone": "BE",
    "series": "wind_total",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 6.78,
-   "bias_mw": -151.0,
-   "skill_vs_persistence_pct": 78.9,
-   "skill_vs_tso_pct": -10.6
+   "nmae_pct_of_capacity": 5.68,
+   "bias_mw": -42.6,
+   "skill_vs_persistence_pct": 86.9,
+   "skill_vs_tso_pct": 1.1
   },
   {
    "zone": "BE",
    "series": "solar",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 1.03,
-   "bias_mw": -64.3,
-   "skill_vs_persistence_pct": 49.3,
-   "skill_vs_tso_pct": -3.0
+   "n_days": 4,
+   "nmae_pct_of_capacity": 0.84,
+   "bias_mw": -42.4,
+   "skill_vs_persistence_pct": 54.7,
+   "skill_vs_tso_pct": 1.9
   },
   {
    "zone": "BE",
    "series": "wind_offshore",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 10.8,
-   "bias_mw": 66.3,
-   "skill_vs_persistence_pct": 78.4,
-   "skill_vs_tso_pct": -18.5
+   "n_days": 4,
+   "nmae_pct_of_capacity": 10.16,
+   "bias_mw": 38.5,
+   "skill_vs_persistence_pct": 80.1,
+   "skill_vs_tso_pct": -18.3
   },
   {
    "zone": "BE",
    "series": "wind_onshore",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 10.52,
-   "bias_mw": -217.3,
-   "skill_vs_persistence_pct": 54.0,
-   "skill_vs_tso_pct": -41.9
+   "n_days": 4,
+   "nmae_pct_of_capacity": 8.79,
+   "bias_mw": -169.2,
+   "skill_vs_persistence_pct": 72.7,
+   "skill_vs_tso_pct": -34.7
   },
   {
    "zone": "BE",
    "series": "wind_solar_total",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 3.01,
-   "bias_mw": -215.4,
-   "skill_vs_persistence_pct": 74.0,
-   "skill_vs_tso_pct": -17.6
+   "n_days": 4,
+   "nmae_pct_of_capacity": 2.71,
+   "bias_mw": -173.1,
+   "skill_vs_persistence_pct": 80.7,
+   "skill_vs_tso_pct": -15.9
   },
   {
    "zone": "BE",
    "series": "wind_total",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 6.78,
-   "bias_mw": -151.0,
-   "skill_vs_persistence_pct": 78.9,
-   "skill_vs_tso_pct": -10.6
+   "n_days": 4,
+   "nmae_pct_of_capacity": 6.2,
+   "bias_mw": -130.7,
+   "skill_vs_persistence_pct": 83.7,
+   "skill_vs_tso_pct": -7.6
   },
   {
    "zone": "CH",
    "series": "solar",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 1.51,
-   "bias_mw": 16.2,
-   "skill_vs_persistence_pct": 28.1,
-   "skill_vs_tso_pct": 32.1
+   "nmae_pct_of_capacity": 1.29,
+   "bias_mw": 32.1,
+   "skill_vs_persistence_pct": 17.6,
+   "skill_vs_tso_pct": 35.1
   },
   {
    "zone": "CH",
    "series": "wind_onshore",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 8.86,
-   "bias_mw": 6.5,
-   "skill_vs_persistence_pct": 27.1,
-   "skill_vs_tso_pct": -91.1
+   "nmae_pct_of_capacity": 12.22,
+   "bias_mw": 2.0,
+   "skill_vs_persistence_pct": 3.0,
+   "skill_vs_tso_pct": -181.9
   },
   {
    "zone": "CH",
    "series": "wind_solar_total",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 1.6,
-   "bias_mw": 22.7,
-   "skill_vs_persistence_pct": 24.7,
-   "skill_vs_tso_pct": 28.3
+   "nmae_pct_of_capacity": 1.42,
+   "bias_mw": 34.1,
+   "skill_vs_persistence_pct": 12.0,
+   "skill_vs_tso_pct": 28.7
   },
   {
    "zone": "CH",
    "series": "wind_total",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 8.86,
-   "bias_mw": 6.5,
-   "skill_vs_persistence_pct": 27.1,
-   "skill_vs_tso_pct": -91.1
+   "nmae_pct_of_capacity": 12.22,
+   "bias_mw": 2.0,
+   "skill_vs_persistence_pct": 3.0,
+   "skill_vs_tso_pct": -181.9
   },
   {
    "zone": "CH",
    "series": "solar",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 1.51,
-   "bias_mw": 16.2,
-   "skill_vs_persistence_pct": 28.1,
-   "skill_vs_tso_pct": 32.1
+   "n_days": 4,
+   "nmae_pct_of_capacity": 1.23,
+   "bias_mw": 6.2,
+   "skill_vs_persistence_pct": 32.6,
+   "skill_vs_tso_pct": 41.3
   },
   {
    "zone": "CH",
    "series": "wind_onshore",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 8.86,
-   "bias_mw": 6.5,
-   "skill_vs_persistence_pct": 27.1,
-   "skill_vs_tso_pct": -91.1
+   "n_days": 4,
+   "nmae_pct_of_capacity": 10.17,
+   "bias_mw": 1.7,
+   "skill_vs_persistence_pct": 11.0,
+   "skill_vs_tso_pct": -134.2
   },
   {
    "zone": "CH",
    "series": "wind_solar_total",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 1.6,
-   "bias_mw": 22.7,
-   "skill_vs_persistence_pct": 24.7,
-   "skill_vs_tso_pct": 28.3
+   "n_days": 4,
+   "nmae_pct_of_capacity": 1.34,
+   "bias_mw": 7.9,
+   "skill_vs_persistence_pct": 28.0,
+   "skill_vs_tso_pct": 36.6
   },
   {
    "zone": "CH",
    "series": "wind_total",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 8.86,
-   "bias_mw": 6.5,
-   "skill_vs_persistence_pct": 27.1,
-   "skill_vs_tso_pct": -91.1
+   "n_days": 4,
+   "nmae_pct_of_capacity": 10.17,
+   "bias_mw": 1.7,
+   "skill_vs_persistence_pct": 11.0,
+   "skill_vs_tso_pct": -134.2
   },
   {
    "zone": "CZ",
    "series": "solar",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 0.74,
-   "bias_mw": 10.6,
-   "skill_vs_persistence_pct": 22.7,
-   "skill_vs_tso_pct": -49.0
+   "nmae_pct_of_capacity": 0.84,
+   "bias_mw": 24.2,
+   "skill_vs_persistence_pct": 14.7,
+   "skill_vs_tso_pct": -83.1
   },
   {
    "zone": "CZ",
    "series": "wind_onshore",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 7.25,
-   "bias_mw": -13.7,
-   "skill_vs_persistence_pct": 61.4,
-   "skill_vs_tso_pct": -48.5
+   "nmae_pct_of_capacity": 6.33,
+   "bias_mw": -15.4,
+   "skill_vs_persistence_pct": 66.5,
+   "skill_vs_tso_pct": -76.6
   },
   {
    "zone": "CZ",
    "series": "wind_solar_total",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 0.98,
-   "bias_mw": -3.1,
-   "skill_vs_persistence_pct": 57.3,
+   "nmae_pct_of_capacity": 1.02,
+   "bias_mw": 8.8,
+   "skill_vs_persistence_pct": 57.0,
+   "skill_vs_tso_pct": -75.4
+  },
+  {
+   "zone": "CZ",
+   "series": "wind_total",
+   "window_days": 7,
+   "n_days": 3,
+   "nmae_pct_of_capacity": 6.33,
+   "bias_mw": -15.4,
+   "skill_vs_persistence_pct": 66.5,
+   "skill_vs_tso_pct": -76.6
+  },
+  {
+   "zone": "CZ",
+   "series": "solar",
+   "window_days": 30,
+   "n_days": 4,
+   "nmae_pct_of_capacity": 0.77,
+   "bias_mw": 14.1,
+   "skill_vs_persistence_pct": 10.6,
+   "skill_vs_tso_pct": -49.5
+  },
+  {
+   "zone": "CZ",
+   "series": "wind_onshore",
+   "window_days": 30,
+   "n_days": 4,
+   "nmae_pct_of_capacity": 6.4,
+   "bias_mw": -13.2,
+   "skill_vs_persistence_pct": 72.2,
+   "skill_vs_tso_pct": -52.8
+  },
+  {
+   "zone": "CZ",
+   "series": "wind_solar_total",
+   "window_days": 30,
+   "n_days": 4,
+   "nmae_pct_of_capacity": 0.97,
+   "bias_mw": 0.9,
+   "skill_vs_persistence_pct": 61.7,
    "skill_vs_tso_pct": -56.1
   },
   {
    "zone": "CZ",
    "series": "wind_total",
-   "window_days": 7,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 7.25,
-   "bias_mw": -13.7,
-   "skill_vs_persistence_pct": 61.4,
-   "skill_vs_tso_pct": -48.5
-  },
-  {
-   "zone": "CZ",
-   "series": "solar",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 0.74,
-   "bias_mw": 10.6,
-   "skill_vs_persistence_pct": 22.7,
-   "skill_vs_tso_pct": -49.0
-  },
-  {
-   "zone": "CZ",
-   "series": "wind_onshore",
-   "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 7.25,
-   "bias_mw": -13.7,
-   "skill_vs_persistence_pct": 61.4,
-   "skill_vs_tso_pct": -48.5
-  },
-  {
-   "zone": "CZ",
-   "series": "wind_solar_total",
-   "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 0.98,
-   "bias_mw": -3.1,
-   "skill_vs_persistence_pct": 57.3,
-   "skill_vs_tso_pct": -56.1
-  },
-  {
-   "zone": "CZ",
-   "series": "wind_total",
-   "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 7.25,
-   "bias_mw": -13.7,
-   "skill_vs_persistence_pct": 61.4,
-   "skill_vs_tso_pct": -48.5
+   "n_days": 4,
+   "nmae_pct_of_capacity": 6.4,
+   "bias_mw": -13.2,
+   "skill_vs_persistence_pct": 72.2,
+   "skill_vs_tso_pct": -52.8
   },
   {
    "zone": "DE",
@@ -355,288 +355,288 @@
    "window_days": 7,
    "n_days": 3,
    "nmae_pct_of_capacity": 0.34,
-   "bias_mw": 350.2,
-   "skill_vs_persistence_pct": 31.2,
-   "skill_vs_tso_pct": -95.2
+   "bias_mw": 352.0,
+   "skill_vs_persistence_pct": -38.0,
+   "skill_vs_tso_pct": -82.6
   },
   {
    "zone": "DE",
    "series": "wind_offshore",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 5.83,
-   "bias_mw": -424.0,
-   "skill_vs_persistence_pct": 80.4,
-   "skill_vs_tso_pct": -40.7
+   "nmae_pct_of_capacity": 4.99,
+   "bias_mw": -357.8,
+   "skill_vs_persistence_pct": 86.7,
+   "skill_vs_tso_pct": -25.0
   },
   {
    "zone": "DE",
    "series": "wind_onshore",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 2.91,
-   "bias_mw": -1498.1,
-   "skill_vs_persistence_pct": 75.5,
-   "skill_vs_tso_pct": -12.1
+   "nmae_pct_of_capacity": 2.75,
+   "bias_mw": -1633.9,
+   "skill_vs_persistence_pct": 84.6,
+   "skill_vs_tso_pct": -27.8
   },
   {
    "zone": "DE",
    "series": "wind_solar_total",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 1.14,
-   "bias_mw": -1572.0,
-   "skill_vs_persistence_pct": 79.6,
-   "skill_vs_tso_pct": -34.2
+   "nmae_pct_of_capacity": 1.08,
+   "bias_mw": -1639.7,
+   "skill_vs_persistence_pct": 86.6,
+   "skill_vs_tso_pct": -40.0
   },
   {
    "zone": "DE",
    "series": "wind_total",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 2.6,
-   "bias_mw": -1922.2,
-   "skill_vs_persistence_pct": 80.8,
-   "skill_vs_tso_pct": -21.2
+   "nmae_pct_of_capacity": 2.43,
+   "bias_mw": -1991.7,
+   "skill_vs_persistence_pct": 87.8,
+   "skill_vs_tso_pct": -30.2
   },
   {
    "zone": "DE",
    "series": "solar",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 0.34,
-   "bias_mw": 350.2,
-   "skill_vs_persistence_pct": 31.2,
-   "skill_vs_tso_pct": -95.2
+   "n_days": 4,
+   "nmae_pct_of_capacity": 0.28,
+   "bias_mw": 282.7,
+   "skill_vs_persistence_pct": 25.8,
+   "skill_vs_tso_pct": -76.0
   },
   {
    "zone": "DE",
    "series": "wind_offshore",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 5.83,
-   "bias_mw": -424.0,
-   "skill_vs_persistence_pct": 80.4,
-   "skill_vs_tso_pct": -40.7
+   "n_days": 4,
+   "nmae_pct_of_capacity": 5.4,
+   "bias_mw": -421.5,
+   "skill_vs_persistence_pct": 83.4,
+   "skill_vs_tso_pct": -40.8
   },
   {
    "zone": "DE",
    "series": "wind_onshore",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 2.91,
-   "bias_mw": -1498.1,
-   "skill_vs_persistence_pct": 75.5,
-   "skill_vs_tso_pct": -12.1
+   "n_days": 4,
+   "nmae_pct_of_capacity": 2.67,
+   "bias_mw": -1414.7,
+   "skill_vs_persistence_pct": 82.9,
+   "skill_vs_tso_pct": -26.7
   },
   {
    "zone": "DE",
    "series": "wind_solar_total",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 1.14,
-   "bias_mw": -1572.0,
-   "skill_vs_persistence_pct": 79.6,
-   "skill_vs_tso_pct": -34.2
+   "n_days": 4,
+   "nmae_pct_of_capacity": 1.06,
+   "bias_mw": -1553.6,
+   "skill_vs_persistence_pct": 85.1,
+   "skill_vs_tso_pct": -42.4
   },
   {
    "zone": "DE",
    "series": "wind_total",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 2.6,
-   "bias_mw": -1922.2,
-   "skill_vs_persistence_pct": 80.8,
-   "skill_vs_tso_pct": -21.2
+   "n_days": 4,
+   "nmae_pct_of_capacity": 2.43,
+   "bias_mw": -1836.2,
+   "skill_vs_persistence_pct": 86.0,
+   "skill_vs_tso_pct": -32.4
   },
   {
    "zone": "FR",
    "series": "solar",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 1.46,
-   "bias_mw": -324.6,
-   "skill_vs_persistence_pct": 24.7,
-   "skill_vs_tso_pct": -57.0
+   "nmae_pct_of_capacity": 1.7,
+   "bias_mw": -377.1,
+   "skill_vs_persistence_pct": 10.7,
+   "skill_vs_tso_pct": -135.4
   },
   {
    "zone": "FR",
    "series": "wind_offshore",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 15.03,
-   "bias_mw": -284.9,
-   "skill_vs_persistence_pct": 20.6,
-   "skill_vs_tso_pct": -25.2
+   "nmae_pct_of_capacity": 15.26,
+   "bias_mw": -279.2,
+   "skill_vs_persistence_pct": 33.6,
+   "skill_vs_tso_pct": -25.7
   },
   {
    "zone": "FR",
    "series": "wind_onshore",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 4.04,
-   "bias_mw": -453.1,
-   "skill_vs_persistence_pct": 62.3,
-   "skill_vs_tso_pct": -18.2
+   "nmae_pct_of_capacity": 3.18,
+   "bias_mw": -221.1,
+   "skill_vs_persistence_pct": 87.1,
+   "skill_vs_tso_pct": 14.2
   },
   {
    "zone": "FR",
    "series": "wind_solar_total",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 2.85,
-   "bias_mw": -1062.6,
-   "skill_vs_persistence_pct": 43.6,
-   "skill_vs_tso_pct": -47.7
+   "nmae_pct_of_capacity": 2.42,
+   "bias_mw": -877.5,
+   "skill_vs_persistence_pct": 78.3,
+   "skill_vs_tso_pct": -29.9
   },
   {
    "zone": "FR",
    "series": "wind_total",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 4.89,
-   "bias_mw": -737.9,
-   "skill_vs_persistence_pct": 49.8,
-   "skill_vs_tso_pct": -41.8
+   "nmae_pct_of_capacity": 3.84,
+   "bias_mw": -500.4,
+   "skill_vs_persistence_pct": 82.9,
+   "skill_vs_tso_pct": -7.8
   },
   {
    "zone": "FR",
    "series": "solar",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 1.46,
-   "bias_mw": -324.6,
-   "skill_vs_persistence_pct": 24.7,
-   "skill_vs_tso_pct": -57.0
+   "n_days": 4,
+   "nmae_pct_of_capacity": 1.75,
+   "bias_mw": -387.5,
+   "skill_vs_persistence_pct": -1.0,
+   "skill_vs_tso_pct": -82.4
   },
   {
    "zone": "FR",
    "series": "wind_offshore",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 15.03,
-   "bias_mw": -284.9,
-   "skill_vs_persistence_pct": 20.6,
-   "skill_vs_tso_pct": -25.2
+   "n_days": 4,
+   "nmae_pct_of_capacity": 15.16,
+   "bias_mw": -292.6,
+   "skill_vs_persistence_pct": 27.7,
+   "skill_vs_tso_pct": -19.6
   },
   {
    "zone": "FR",
    "series": "wind_onshore",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 4.04,
-   "bias_mw": -453.1,
-   "skill_vs_persistence_pct": 62.3,
-   "skill_vs_tso_pct": -18.2
+   "n_days": 4,
+   "nmae_pct_of_capacity": 3.57,
+   "bias_mw": -380.9,
+   "skill_vs_persistence_pct": 82.7,
+   "skill_vs_tso_pct": -8.9
   },
   {
    "zone": "FR",
    "series": "wind_solar_total",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 2.85,
-   "bias_mw": -1062.6,
-   "skill_vs_persistence_pct": 43.6,
-   "skill_vs_tso_pct": -47.7
+   "n_days": 4,
+   "nmae_pct_of_capacity": 2.76,
+   "bias_mw": -1061.0,
+   "skill_vs_persistence_pct": 70.3,
+   "skill_vs_tso_pct": -45.7
   },
   {
    "zone": "FR",
    "series": "wind_total",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 4.89,
-   "bias_mw": -737.9,
-   "skill_vs_persistence_pct": 49.8,
-   "skill_vs_tso_pct": -41.8
+   "n_days": 4,
+   "nmae_pct_of_capacity": 4.34,
+   "bias_mw": -673.5,
+   "skill_vs_persistence_pct": 77.3,
+   "skill_vs_tso_pct": -33.2
   },
   {
    "zone": "HU",
    "series": "solar",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 1.16,
-   "bias_mw": 43.6,
+   "nmae_pct_of_capacity": 1.17,
+   "bias_mw": 45.9,
+   "skill_vs_persistence_pct": 49.3,
+   "skill_vs_tso_pct": -27.9
+  },
+  {
+   "zone": "HU",
+   "series": "wind_onshore",
+   "window_days": 7,
+   "n_days": 3,
+   "nmae_pct_of_capacity": 6.84,
+   "bias_mw": 17.3,
+   "skill_vs_persistence_pct": 77.4,
+   "skill_vs_tso_pct": -89.9
+  },
+  {
+   "zone": "HU",
+   "series": "wind_solar_total",
+   "window_days": 7,
+   "n_days": 3,
+   "nmae_pct_of_capacity": 1.47,
+   "bias_mw": 63.2,
+   "skill_vs_persistence_pct": 61.9,
+   "skill_vs_tso_pct": -40.8
+  },
+  {
+   "zone": "HU",
+   "series": "wind_total",
+   "window_days": 7,
+   "n_days": 3,
+   "nmae_pct_of_capacity": 6.84,
+   "bias_mw": 17.3,
+   "skill_vs_persistence_pct": 77.4,
+   "skill_vs_tso_pct": -89.9
+  },
+  {
+   "zone": "HU",
+   "series": "solar",
+   "window_days": 30,
+   "n_days": 4,
+   "nmae_pct_of_capacity": 0.96,
+   "bias_mw": 36.1,
    "skill_vs_persistence_pct": 74.0,
-   "skill_vs_tso_pct": -13.0
+   "skill_vs_tso_pct": -19.2
   },
   {
    "zone": "HU",
    "series": "wind_onshore",
-   "window_days": 7,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 7.74,
-   "bias_mw": 18.7,
-   "skill_vs_persistence_pct": 44.5,
-   "skill_vs_tso_pct": -41.0
-  },
-  {
-   "zone": "HU",
-   "series": "wind_solar_total",
-   "window_days": 7,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 1.46,
-   "bias_mw": 62.3,
-   "skill_vs_persistence_pct": 69.7,
-   "skill_vs_tso_pct": -24.0
-  },
-  {
-   "zone": "HU",
-   "series": "wind_total",
-   "window_days": 7,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 7.74,
-   "bias_mw": 18.7,
-   "skill_vs_persistence_pct": 44.5,
-   "skill_vs_tso_pct": -41.0
-  },
-  {
-   "zone": "HU",
-   "series": "solar",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 1.16,
-   "bias_mw": 43.6,
+   "n_days": 4,
+   "nmae_pct_of_capacity": 6.83,
+   "bias_mw": 16.1,
    "skill_vs_persistence_pct": 74.0,
-   "skill_vs_tso_pct": -13.0
-  },
-  {
-   "zone": "HU",
-   "series": "wind_onshore",
-   "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 7.74,
-   "bias_mw": 18.7,
-   "skill_vs_persistence_pct": 44.5,
-   "skill_vs_tso_pct": -41.0
+   "skill_vs_tso_pct": -39.1
   },
   {
    "zone": "HU",
    "series": "wind_solar_total",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 1.46,
-   "bias_mw": 62.3,
-   "skill_vs_persistence_pct": 69.7,
-   "skill_vs_tso_pct": -24.0
+   "n_days": 4,
+   "nmae_pct_of_capacity": 1.23,
+   "bias_mw": 52.2,
+   "skill_vs_persistence_pct": 74.8,
+   "skill_vs_tso_pct": -28.7
   },
   {
    "zone": "HU",
    "series": "wind_total",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 7.74,
-   "bias_mw": 18.7,
-   "skill_vs_persistence_pct": 44.5,
-   "skill_vs_tso_pct": -41.0
+   "n_days": 4,
+   "nmae_pct_of_capacity": 6.83,
+   "bias_mw": 16.1,
+   "skill_vs_persistence_pct": 74.0,
+   "skill_vs_tso_pct": -39.1
   },
   {
    "zone": "NL",
    "series": "solar",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 0.9,
-   "bias_mw": 155.1,
-   "skill_vs_persistence_pct": -44.7,
+   "nmae_pct_of_capacity": 1.12,
+   "bias_mw": 192.9,
+   "skill_vs_persistence_pct": -148.9,
    "skill_vs_tso_pct": -Infinity
   },
   {
@@ -644,19 +644,19 @@
    "series": "wind_offshore",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 8.06,
-   "bias_mw": -213.4,
-   "skill_vs_persistence_pct": 80.9,
-   "skill_vs_tso_pct": 32.4
+   "nmae_pct_of_capacity": 6.72,
+   "bias_mw": -147.5,
+   "skill_vs_persistence_pct": 87.5,
+   "skill_vs_tso_pct": 49.9
   },
   {
    "zone": "NL",
    "series": "wind_onshore",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 4.92,
-   "bias_mw": -86.2,
-   "skill_vs_persistence_pct": 78.1,
+   "nmae_pct_of_capacity": 4.62,
+   "bias_mw": -62.9,
+   "skill_vs_persistence_pct": 85.7,
    "skill_vs_tso_pct": -Infinity
   },
   {
@@ -664,170 +664,170 @@
    "series": "wind_solar_total",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 1.51,
-   "bias_mw": -144.5,
-   "skill_vs_persistence_pct": 86.1,
-   "skill_vs_tso_pct": 18.6
-  },
-  {
-   "zone": "NL",
-   "series": "wind_total",
-   "window_days": 7,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 3.78,
-   "bias_mw": -299.6,
-   "skill_vs_persistence_pct": 87.4,
+   "nmae_pct_of_capacity": 1.58,
+   "bias_mw": -17.5,
+   "skill_vs_persistence_pct": 89.3,
    "skill_vs_tso_pct": 24.1
   },
   {
    "zone": "NL",
+   "series": "wind_total",
+   "window_days": 7,
+   "n_days": 3,
+   "nmae_pct_of_capacity": 3.64,
+   "bias_mw": -210.4,
+   "skill_vs_persistence_pct": 91.0,
+   "skill_vs_tso_pct": 35.1
+  },
+  {
+   "zone": "NL",
    "series": "solar",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 0.9,
-   "bias_mw": 155.1,
-   "skill_vs_persistence_pct": -44.7,
+   "n_days": 4,
+   "nmae_pct_of_capacity": 0.96,
+   "bias_mw": 167.8,
+   "skill_vs_persistence_pct": -62.7,
    "skill_vs_tso_pct": -Infinity
   },
   {
    "zone": "NL",
    "series": "wind_offshore",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 8.06,
-   "bias_mw": -213.4,
-   "skill_vs_persistence_pct": 80.9,
-   "skill_vs_tso_pct": 32.4
+   "n_days": 4,
+   "nmae_pct_of_capacity": 6.88,
+   "bias_mw": -176.3,
+   "skill_vs_persistence_pct": 85.0,
+   "skill_vs_tso_pct": 42.0
   },
   {
    "zone": "NL",
    "series": "wind_onshore",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 4.92,
-   "bias_mw": -86.2,
-   "skill_vs_persistence_pct": 78.1,
+   "n_days": 4,
+   "nmae_pct_of_capacity": 4.54,
+   "bias_mw": -33.8,
+   "skill_vs_persistence_pct": 83.6,
    "skill_vs_tso_pct": -Infinity
   },
   {
    "zone": "NL",
    "series": "wind_solar_total",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 1.51,
-   "bias_mw": -144.5,
-   "skill_vs_persistence_pct": 86.1,
-   "skill_vs_tso_pct": 18.6
+   "n_days": 4,
+   "nmae_pct_of_capacity": 1.45,
+   "bias_mw": -42.3,
+   "skill_vs_persistence_pct": 88.3,
+   "skill_vs_tso_pct": 21.1
   },
   {
    "zone": "NL",
    "series": "wind_total",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 3.78,
-   "bias_mw": -299.6,
-   "skill_vs_persistence_pct": 87.4,
-   "skill_vs_tso_pct": 24.1
+   "n_days": 4,
+   "nmae_pct_of_capacity": 3.33,
+   "bias_mw": -210.1,
+   "skill_vs_persistence_pct": 90.4,
+   "skill_vs_tso_pct": 33.0
   },
   {
    "zone": "PL",
    "series": "solar",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 1.92,
-   "bias_mw": -246.1,
-   "skill_vs_persistence_pct": -0.5,
-   "skill_vs_tso_pct": -78.9
+   "nmae_pct_of_capacity": 1.96,
+   "bias_mw": -276.4,
+   "skill_vs_persistence_pct": 32.0,
+   "skill_vs_tso_pct": -117.7
   },
   {
    "zone": "PL",
    "series": "wind_offshore",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 28.42,
-   "bias_mw": -131.4,
-   "skill_vs_persistence_pct": 23.0,
-   "skill_vs_tso_pct": -119.9
+   "nmae_pct_of_capacity": 32.44,
+   "bias_mw": -156.3,
+   "skill_vs_persistence_pct": 16.3,
+   "skill_vs_tso_pct": -127.4
   },
   {
    "zone": "PL",
    "series": "wind_onshore",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 8.05,
-   "bias_mw": -716.2,
-   "skill_vs_persistence_pct": 68.8,
-   "skill_vs_tso_pct": -59.5
+   "nmae_pct_of_capacity": 7.99,
+   "bias_mw": -694.8,
+   "skill_vs_persistence_pct": 54.3,
+   "skill_vs_tso_pct": -101.5
   },
   {
    "zone": "PL",
    "series": "wind_solar_total",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 4.56,
-   "bias_mw": -1093.8,
-   "skill_vs_persistence_pct": 59.7,
-   "skill_vs_tso_pct": -135.4
+   "nmae_pct_of_capacity": 4.7,
+   "bias_mw": -1127.6,
+   "skill_vs_persistence_pct": 40.3,
+   "skill_vs_tso_pct": -167.1
   },
   {
    "zone": "PL",
    "series": "wind_total",
    "window_days": 7,
    "n_days": 3,
-   "nmae_pct_of_capacity": 8.83,
-   "bias_mw": -847.6,
-   "skill_vs_persistence_pct": 65.5,
-   "skill_vs_tso_pct": -116.5
+   "nmae_pct_of_capacity": 8.87,
+   "bias_mw": -851.1,
+   "skill_vs_persistence_pct": 47.7,
+   "skill_vs_tso_pct": -148.9
   },
   {
    "zone": "PL",
    "series": "solar",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 1.92,
-   "bias_mw": -246.1,
-   "skill_vs_persistence_pct": -0.5,
-   "skill_vs_tso_pct": -78.9
+   "n_days": 4,
+   "nmae_pct_of_capacity": 1.55,
+   "bias_mw": -197.3,
+   "skill_vs_persistence_pct": 30.9,
+   "skill_vs_tso_pct": -71.7
   },
   {
    "zone": "PL",
    "series": "wind_offshore",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 28.42,
-   "bias_mw": -131.4,
-   "skill_vs_persistence_pct": 23.0,
-   "skill_vs_tso_pct": -119.9
+   "n_days": 4,
+   "nmae_pct_of_capacity": 31.32,
+   "bias_mw": -166.7,
+   "skill_vs_persistence_pct": 22.8,
+   "skill_vs_tso_pct": -118.5
   },
   {
    "zone": "PL",
    "series": "wind_onshore",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 8.05,
-   "bias_mw": -716.2,
-   "skill_vs_persistence_pct": 68.8,
-   "skill_vs_tso_pct": -59.5
+   "n_days": 4,
+   "nmae_pct_of_capacity": 7.13,
+   "bias_mw": -622.0,
+   "skill_vs_persistence_pct": 69.1,
+   "skill_vs_tso_pct": -71.2
   },
   {
    "zone": "PL",
    "series": "wind_solar_total",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 4.56,
-   "bias_mw": -1093.8,
-   "skill_vs_persistence_pct": 59.7,
-   "skill_vs_tso_pct": -135.4
+   "n_days": 4,
+   "nmae_pct_of_capacity": 4.11,
+   "bias_mw": -986.1,
+   "skill_vs_persistence_pct": 58.6,
+   "skill_vs_tso_pct": -152.4
   },
   {
    "zone": "PL",
    "series": "wind_total",
    "window_days": 30,
-   "n_days": 3,
-   "nmae_pct_of_capacity": 8.83,
-   "bias_mw": -847.6,
-   "skill_vs_persistence_pct": 65.5,
-   "skill_vs_tso_pct": -116.5
+   "n_days": 4,
+   "nmae_pct_of_capacity": 8.22,
+   "bias_mw": -788.7,
+   "skill_vs_persistence_pct": 64.0,
+   "skill_vs_tso_pct": -134.4
   }
  ]
 }
