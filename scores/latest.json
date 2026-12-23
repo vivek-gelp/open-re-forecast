@@ -1,17 +1,17 @@
 {
  "contract": "scores/v1",
- "generated_at": "2026-12-22T19:32:13+00:00",
+ "generated_at": "2026-12-23T14:12:08+00:00",
  "published": true,
  "basis": "geographic",
  "truth": {
   "source_id": "cea_daily_re",
   "name": "CEA Daily Renewable Generation Report",
   "attribution": "Actuals: Central Electricity Authority (CEA), derived figures",
-  "last_day": "2026-12-21",
+  "last_day": "2026-12-22",
   "missing_recent_days": [],
   "unverified_days": []
  },
- "forecasts_scored": 33,
+ "forecasts_scored": 34,
  "forecasts_excluded": [
   "20261210T1456Z.json",
   "20261210T1520Z.json",
@@ -176,6 +176,21 @@
     "truth_basis": "geographic"
    },
    {
+    "state_code": "IN-GJ",
+    "date": "2026-12-22",
+    "horizon": "day_ahead",
+    "issue_time": "2026-12-21T22:43:16+05:30",
+    "model_version": "state-blend-0.2",
+    "solar_fc": 109.0,
+    "solar_actual": 138.8,
+    "wind_fc": 20.0,
+    "wind_actual": 70.78,
+    "solar_persist": 135.45,
+    "wind_persist": 34.54,
+    "truth_source": "cea_daily_re",
+    "truth_basis": "geographic"
+   },
+   {
     "state_code": "IN-RJ",
     "date": "2026-12-11",
     "horizon": "day_ahead",
@@ -322,6 +337,21 @@
     "wind_actual": 18.55,
     "solar_persist": 205.24,
     "wind_persist": 7.86,
+    "truth_source": "cea_daily_re",
+    "truth_basis": "geographic"
+   },
+   {
+    "state_code": "IN-RJ",
+    "date": "2026-12-22",
+    "horizon": "day_ahead",
+    "issue_time": "2026-12-21T22:43:16+05:30",
+    "model_version": "state-blend-0.2",
+    "solar_fc": 164.8,
+    "solar_actual": 196.67,
+    "wind_fc": 24.2,
+    "wind_actual": 27.62,
+    "solar_persist": 200.96,
+    "wind_persist": 9.1,
     "truth_source": "cea_daily_re",
     "truth_basis": "geographic"
    },
@@ -476,6 +506,21 @@
     "truth_basis": "geographic"
    },
    {
+    "state_code": "IN-TN",
+    "date": "2026-12-22",
+    "horizon": "day_ahead",
+    "issue_time": "2026-12-21T22:43:16+05:30",
+    "model_version": "state-blend-0.2",
+    "solar_fc": 57.1,
+    "solar_actual": 51.36,
+    "wind_fc": 1.9,
+    "wind_actual": 34.07,
+    "solar_persist": 46.23,
+    "wind_persist": 42.67,
+    "truth_source": "cea_daily_re",
+    "truth_basis": "geographic"
+   },
+   {
     "state_code": "IN-GJ",
     "date": "2026-12-12",
     "horizon": "d_plus_2",
@@ -607,6 +652,21 @@
     "wind_actual": 32.5,
     "solar_persist": 158.28,
     "wind_persist": 70.24,
+    "truth_source": "cea_daily_re",
+    "truth_basis": "geographic"
+   },
+   {
+    "state_code": "IN-GJ",
+    "date": "2026-12-22",
+    "horizon": "d_plus_2",
+    "issue_time": "2026-12-20T19:16:56+05:30",
+    "model_version": "state-blend-0.2",
+    "solar_fc": 110.4,
+    "solar_actual": 138.8,
+    "wind_fc": 17.7,
+    "wind_actual": 70.78,
+    "solar_persist": 135.45,
+    "wind_persist": 34.54,
     "truth_source": "cea_daily_re",
     "truth_basis": "geographic"
    },
@@ -746,6 +806,21 @@
     "truth_basis": "geographic"
    },
    {
+    "state_code": "IN-RJ",
+    "date": "2026-12-22",
+    "horizon": "d_plus_2",
+    "issue_time": "2026-12-20T19:16:56+05:30",
+    "model_version": "state-blend-0.2",
+    "solar_fc": 164.9,
+    "solar_actual": 196.67,
+    "wind_fc": 25.0,
+    "wind_actual": 27.62,
+    "solar_persist": 200.96,
+    "wind_persist": 9.1,
+    "truth_source": "cea_daily_re",
+    "truth_basis": "geographic"
+   },
+   {
     "state_code": "IN-TN",
     "date": "2026-12-12",
     "horizon": "d_plus_2",
@@ -879,6 +954,21 @@
     "wind_persist": 47.05,
     "truth_source": "cea_daily_re",
     "truth_basis": "geographic"
+   },
+   {
+    "state_code": "IN-TN",
+    "date": "2026-12-22",
+    "horizon": "d_plus_2",
+    "issue_time": "2026-12-20T19:16:56+05:30",
+    "model_version": "state-blend-0.2",
+    "solar_fc": 56.5,
+    "solar_actual": 51.36,
+    "wind_fc": 2.3,
+    "wind_actual": 34.07,
+    "solar_persist": 46.23,
+    "wind_persist": 42.67,
+    "truth_source": "cea_daily_re",
+    "truth_basis": "geographic"
    }
   ],
   "summary": [
@@ -886,199 +976,199 @@
     "state_code": "IN-GJ",
     "horizon": "d_plus_2",
     "tech": "solar",
-    "n_days": 9,
-    "nmae": 0.2419,
-    "nmae_persistence": 0.0836,
-    "skill_vs_persistence": -1.895,
+    "n_days": 10,
+    "nmae": 0.2385,
+    "nmae_persistence": 0.0781,
+    "skill_vs_persistence": -2.054,
     "first_day": "2026-12-12",
-    "last_day": "2026-12-21"
+    "last_day": "2026-12-22"
    },
    {
     "state_code": "IN-GJ",
     "horizon": "d_plus_2",
     "tech": "wind",
-    "n_days": 9,
-    "nmae": 0.642,
-    "nmae_persistence": 0.575,
-    "skill_vs_persistence": -0.117,
+    "n_days": 10,
+    "nmae": 0.6542,
+    "nmae_persistence": 0.5679,
+    "skill_vs_persistence": -0.152,
     "first_day": "2026-12-12",
-    "last_day": "2026-12-21"
+    "last_day": "2026-12-22"
    },
    {
     "state_code": "IN-GJ",
     "horizon": "d_plus_2",
     "tech": "re",
-    "n_days": 9,
-    "nmae": 0.3573,
-    "nmae_persistence": 0.2159,
-    "skill_vs_persistence": -0.655,
+    "n_days": 10,
+    "nmae": 0.3604,
+    "nmae_persistence": 0.2132,
+    "skill_vs_persistence": -0.69,
     "first_day": "2026-12-12",
-    "last_day": "2026-12-21"
+    "last_day": "2026-12-22"
    },
    {
     "state_code": "IN-GJ",
     "horizon": "day_ahead",
     "tech": "solar",
-    "n_days": 10,
-    "nmae": 0.243,
-    "nmae_persistence": 0.0826,
-    "skill_vs_persistence": -1.94,
+    "n_days": 11,
+    "nmae": 0.2406,
+    "nmae_persistence": 0.0777,
+    "skill_vs_persistence": -2.095,
     "first_day": "2026-12-11",
-    "last_day": "2026-12-21"
+    "last_day": "2026-12-22"
    },
    {
     "state_code": "IN-GJ",
     "horizon": "day_ahead",
     "tech": "wind",
-    "n_days": 10,
-    "nmae": 0.6238,
-    "nmae_persistence": 0.6934,
-    "skill_vs_persistence": 0.1,
+    "n_days": 11,
+    "nmae": 0.6344,
+    "nmae_persistence": 0.6728,
+    "skill_vs_persistence": 0.057,
     "first_day": "2026-12-11",
-    "last_day": "2026-12-21"
+    "last_day": "2026-12-22"
    },
    {
     "state_code": "IN-GJ",
     "horizon": "day_ahead",
     "tech": "re",
-    "n_days": 10,
-    "nmae": 0.3445,
-    "nmae_persistence": 0.2348,
-    "skill_vs_persistence": -0.467,
+    "n_days": 11,
+    "nmae": 0.3482,
+    "nmae_persistence": 0.2306,
+    "skill_vs_persistence": -0.51,
     "first_day": "2026-12-11",
-    "last_day": "2026-12-21"
+    "last_day": "2026-12-22"
    },
    {
     "state_code": "IN-RJ",
     "horizon": "d_plus_2",
     "tech": "solar",
-    "n_days": 9,
-    "nmae": 0.1951,
-    "nmae_persistence": 0.1379,
-    "skill_vs_persistence": -0.415,
+    "n_days": 10,
+    "nmae": 0.1918,
+    "nmae_persistence": 0.1264,
+    "skill_vs_persistence": -0.517,
     "first_day": "2026-12-12",
-    "last_day": "2026-12-21"
+    "last_day": "2026-12-22"
    },
    {
     "state_code": "IN-RJ",
     "horizon": "d_plus_2",
     "tech": "wind",
-    "n_days": 9,
-    "nmae": 0.6367,
-    "nmae_persistence": 0.4639,
-    "skill_vs_persistence": -0.373,
+    "n_days": 10,
+    "nmae": 0.5211,
+    "nmae_persistence": 0.508,
+    "skill_vs_persistence": -0.026,
     "first_day": "2026-12-12",
-    "last_day": "2026-12-21"
+    "last_day": "2026-12-22"
    },
    {
     "state_code": "IN-RJ",
     "horizon": "d_plus_2",
     "tech": "re",
-    "n_days": 9,
-    "nmae": 0.2152,
-    "nmae_persistence": 0.1247,
-    "skill_vs_persistence": -0.726,
+    "n_days": 10,
+    "nmae": 0.2087,
+    "nmae_persistence": 0.1182,
+    "skill_vs_persistence": -0.765,
     "first_day": "2026-12-12",
-    "last_day": "2026-12-21"
+    "last_day": "2026-12-22"
    },
    {
     "state_code": "IN-RJ",
     "horizon": "day_ahead",
     "tech": "solar",
-    "n_days": 10,
-    "nmae": 0.1825,
-    "nmae_persistence": 0.1326,
-    "skill_vs_persistence": -0.376,
+    "n_days": 11,
+    "nmae": 0.1806,
+    "nmae_persistence": 0.1222,
+    "skill_vs_persistence": -0.478,
     "first_day": "2026-12-11",
-    "last_day": "2026-12-21"
+    "last_day": "2026-12-22"
    },
    {
     "state_code": "IN-RJ",
     "horizon": "day_ahead",
     "tech": "wind",
+    "n_days": 11,
+    "nmae": 0.4872,
+    "nmae_persistence": 0.5175,
+    "skill_vs_persistence": 0.059,
+    "first_day": "2026-12-11",
+    "last_day": "2026-12-22"
+   },
+   {
+    "state_code": "IN-RJ",
+    "horizon": "day_ahead",
+    "tech": "re",
+    "n_days": 11,
+    "nmae": 0.1911,
+    "nmae_persistence": 0.1118,
+    "skill_vs_persistence": -0.71,
+    "first_day": "2026-12-11",
+    "last_day": "2026-12-22"
+   },
+   {
+    "state_code": "IN-TN",
+    "horizon": "d_plus_2",
+    "tech": "solar",
     "n_days": 10,
-    "nmae": 0.5784,
-    "nmae_persistence": 0.4791,
+    "nmae": 0.1157,
+    "nmae_persistence": 0.1613,
+    "skill_vs_persistence": 0.283,
+    "first_day": "2026-12-12",
+    "last_day": "2026-12-22"
+   },
+   {
+    "state_code": "IN-TN",
+    "horizon": "d_plus_2",
+    "tech": "wind",
+    "n_days": 10,
+    "nmae": 0.9097,
+    "nmae_persistence": 0.5878,
+    "skill_vs_persistence": -0.548,
+    "first_day": "2026-12-12",
+    "last_day": "2026-12-22"
+   },
+   {
+    "state_code": "IN-TN",
+    "horizon": "d_plus_2",
+    "tech": "re",
+    "n_days": 10,
+    "nmae": 0.3218,
+    "nmae_persistence": 0.3127,
+    "skill_vs_persistence": -0.029,
+    "first_day": "2026-12-12",
+    "last_day": "2026-12-22"
+   },
+   {
+    "state_code": "IN-TN",
+    "horizon": "day_ahead",
+    "tech": "solar",
+    "n_days": 11,
+    "nmae": 0.088,
+    "nmae_persistence": 0.1428,
+    "skill_vs_persistence": 0.384,
+    "first_day": "2026-12-11",
+    "last_day": "2026-12-22"
+   },
+   {
+    "state_code": "IN-TN",
+    "horizon": "day_ahead",
+    "tech": "wind",
+    "n_days": 11,
+    "nmae": 0.8734,
+    "nmae_persistence": 0.5249,
+    "skill_vs_persistence": -0.664,
+    "first_day": "2026-12-11",
+    "last_day": "2026-12-22"
+   },
+   {
+    "state_code": "IN-TN",
+    "horizon": "day_ahead",
+    "tech": "re",
+    "n_days": 11,
+    "nmae": 0.346,
+    "nmae_persistence": 0.2866,
     "skill_vs_persistence": -0.207,
     "first_day": "2026-12-11",
-    "last_day": "2026-12-21"
-   },
-   {
-    "state_code": "IN-RJ",
-    "horizon": "day_ahead",
-    "tech": "re",
-    "n_days": 10,
-    "nmae": 0.1949,
-    "nmae_persistence": 0.1172,
-    "skill_vs_persistence": -0.663,
-    "first_day": "2026-12-11",
-    "last_day": "2026-12-21"
-   },
-   {
-    "state_code": "IN-TN",
-    "horizon": "d_plus_2",
-    "tech": "solar",
-    "n_days": 9,
-    "nmae": 0.1175,
-    "nmae_persistence": 0.1686,
-    "skill_vs_persistence": 0.303,
-    "first_day": "2026-12-12",
-    "last_day": "2026-12-21"
-   },
-   {
-    "state_code": "IN-TN",
-    "horizon": "d_plus_2",
-    "tech": "wind",
-    "n_days": 9,
-    "nmae": 0.9071,
-    "nmae_persistence": 0.6273,
-    "skill_vs_persistence": -0.446,
-    "first_day": "2026-12-12",
-    "last_day": "2026-12-21"
-   },
-   {
-    "state_code": "IN-TN",
-    "horizon": "d_plus_2",
-    "tech": "re",
-    "n_days": 9,
-    "nmae": 0.323,
-    "nmae_persistence": 0.345,
-    "skill_vs_persistence": 0.064,
-    "first_day": "2026-12-12",
-    "last_day": "2026-12-21"
-   },
-   {
-    "state_code": "IN-TN",
-    "horizon": "day_ahead",
-    "tech": "solar",
-    "n_days": 10,
-    "nmae": 0.0856,
-    "nmae_persistence": 0.1472,
-    "skill_vs_persistence": 0.419,
-    "first_day": "2026-12-11",
-    "last_day": "2026-12-21"
-   },
-   {
-    "state_code": "IN-TN",
-    "horizon": "day_ahead",
-    "tech": "wind",
-    "n_days": 10,
-    "nmae": 0.8668,
-    "nmae_persistence": 0.55,
-    "skill_vs_persistence": -0.576,
-    "first_day": "2026-12-11",
-    "last_day": "2026-12-21"
-   },
-   {
-    "state_code": "IN-TN",
-    "horizon": "day_ahead",
-    "tech": "re",
-    "n_days": 10,
-    "nmae": 0.3496,
-    "nmae_persistence": 0.3108,
-    "skill_vs_persistence": -0.125,
-    "first_day": "2026-12-11",
-    "last_day": "2026-12-21"
+    "last_day": "2026-12-22"
    }
   ]
  },
