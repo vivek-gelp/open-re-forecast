@@ -11,9 +11,11 @@ from datetime import UTC, datetime
 
 import requests
 
-MAX_AGE_H = 14  # live job runs every 12 h
+MAX_AGE_H = 18  # live job runs twice a day, but GitHub often starts its crons hours late
 MAX_SCORES_AGE_H = 30  # truth job runs daily; a missed cron run is caught the next day
-MAX_ZONE_RUN_AGE_H = 33  # zone forecast comes from the 00Z run, published about 08:00 UTC each day
+# Zone forecast comes from the 00Z run. GitHub often starts the morning live job around 15:00-16:00 UTC,
+# so until it lands the newest zone forecast is yesterday's 00Z run, up to about 40 h old.
+MAX_ZONE_RUN_AGE_H = 42
 
 
 def evaluate(latest: dict, now: datetime) -> list[str]:
