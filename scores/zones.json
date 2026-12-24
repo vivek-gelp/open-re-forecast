@@ -1,6 +1,6 @@
 {
  "contract": "zone-scores/v1",
- "generated_at": "2026-12-23T19:12:38.198828+00:00",
+ "generated_at": "2026-12-24T14:14:25.778442+00:00",
  "truth": {
   "source_id": "energy_charts",
   "name": "Energy-Charts (Fraunhofer ISE)",
