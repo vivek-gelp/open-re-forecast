@@ -1,6 +1,6 @@
 {
  "contract": "scores/v1",
- "generated_at": "2026-12-24T19:02:33+00:00",
+ "generated_at": "2026-12-25T14:11:08+00:00",
  "published": true,
  "basis": "geographic",
  "truth": {
@@ -8,7 +8,9 @@
   "name": "CEA Daily Renewable Generation Report",
   "attribution": "Actuals: Central Electricity Authority (CEA), derived figures",
   "last_day": "2026-12-23",
-  "missing_recent_days": [],
+  "missing_recent_days": [
+   "2026-12-24"
+  ],
   "unverified_days": []
  },
  "note": "Backup truth (decision 0011). Grid-India PSP scoring replaces it when that feed runs. Persistence uses actuals from two days before, which a D+2 forecast could not have seen, so the D+2 comparison is harder on our forecast than it should be.",
