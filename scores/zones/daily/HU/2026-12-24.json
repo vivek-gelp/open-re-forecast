@@ -46,9 +46,9 @@
   "forecast_gwh": 6.02,
   "mae_mw": 98.0,
   "bias_mw": -71.6,
-  "persistence_mae_mw": 176.0,
+  "persistence_mae_mw": 176.1,
   "ours_mae_on_persistence_hours_mw": 98.0,
-  "tso_mae_mw": 102.8,
+  "tso_mae_mw": 102.9,
   "ours_mae_on_tso_hours_mw": 98.0
  }
 ]
