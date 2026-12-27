@@ -7,7 +7,7 @@
   "forecast_gwh": 19.04,
   "mae_mw": 215.7,
   "bias_mw": 123.3,
-  "persistence_mae_mw": 2744.9,
+  "persistence_mae_mw": 3125.5,
   "ours_mae_on_persistence_hours_mw": 215.7,
   "tso_mae_mw": 0.0,
   "ours_mae_on_tso_hours_mw": 215.7
@@ -22,7 +22,7 @@
   "bias_mw": -64.9,
   "persistence_mae_mw": 2581.4,
   "ours_mae_on_persistence_hours_mw": 153.7,
-  "tso_mae_mw": 535.2,
+  "tso_mae_mw": 533.0,
   "ours_mae_on_tso_hours_mw": 153.7
  },
  {
@@ -33,7 +33,7 @@
   "forecast_gwh": 7.38,
   "mae_mw": 213.0,
   "bias_mw": 206.1,
-  "persistence_mae_mw": 92.8,
+  "persistence_mae_mw": 90.5,
   "ours_mae_on_persistence_hours_mw": 213.0,
   "tso_mae_mw": 0.0,
   "ours_mae_on_tso_hours_mw": 213.0
@@ -46,9 +46,9 @@
   "forecast_gwh": 46.59,
   "mae_mw": 213.5,
   "bias_mw": 58.4,
-  "persistence_mae_mw": 5213.3,
+  "persistence_mae_mw": 5593.9,
   "ours_mae_on_persistence_hours_mw": 213.5,
-  "tso_mae_mw": 535.2,
+  "tso_mae_mw": 533.0,
   "ours_mae_on_tso_hours_mw": 213.5
  },
  {
@@ -59,9 +59,9 @@
   "forecast_gwh": 53.97,
   "mae_mw": 381.4,
   "bias_mw": 264.5,
-  "persistence_mae_mw": 5120.4,
+  "persistence_mae_mw": 5503.4,
   "ours_mae_on_persistence_hours_mw": 381.4,
-  "tso_mae_mw": 535.2,
+  "tso_mae_mw": 533.0,
   "ours_mae_on_tso_hours_mw": 381.4
  }
 ]

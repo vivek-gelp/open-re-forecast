@@ -22,7 +22,7 @@
   "bias_mw": 44.9,
   "persistence_mae_mw": 686.3,
   "ours_mae_on_persistence_hours_mw": 381.9,
-  "tso_mae_mw": 427.2,
+  "tso_mae_mw": 422.1,
   "ours_mae_on_tso_hours_mw": 381.9
  },
  {
@@ -48,7 +48,7 @@
   "bias_mw": 220.4,
   "persistence_mae_mw": 819.1,
   "ours_mae_on_persistence_hours_mw": 596.4,
-  "tso_mae_mw": 427.2,
+  "tso_mae_mw": 422.1,
   "ours_mae_on_tso_hours_mw": 596.4
  },
  {
@@ -61,7 +61,7 @@
   "bias_mw": 424.9,
   "persistence_mae_mw": 719.4,
   "ours_mae_on_persistence_hours_mw": 740.5,
-  "tso_mae_mw": 427.2,
+  "tso_mae_mw": 422.1,
   "ours_mae_on_tso_hours_mw": 740.5
  }
 ]

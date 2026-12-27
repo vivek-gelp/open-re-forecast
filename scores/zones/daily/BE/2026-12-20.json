@@ -16,40 +16,40 @@
   "series": "wind_offshore",
   "hours": 24,
   "installed_mw": 2203.4,
-  "energy_gwh": 12.89,
+  "energy_gwh": 12.88,
   "forecast_gwh": 14.54,
-  "mae_mw": 240.3,
-  "bias_mw": 68.6,
-  "persistence_mae_mw": 1286.8,
-  "ours_mae_on_persistence_hours_mw": 240.3,
-  "tso_mae_mw": 172.6,
-  "ours_mae_on_tso_hours_mw": 240.3
+  "mae_mw": 241.5,
+  "bias_mw": 69.3,
+  "persistence_mae_mw": 1288.1,
+  "ours_mae_on_persistence_hours_mw": 241.5,
+  "tso_mae_mw": 173.9,
+  "ours_mae_on_tso_hours_mw": 241.5
  },
  {
   "series": "solar",
   "hours": 24,
   "installed_mw": 8537.2,
-  "energy_gwh": 4.87,
+  "energy_gwh": 4.88,
   "forecast_gwh": 4.57,
-  "mae_mw": 57.5,
-  "bias_mw": -12.4,
-  "persistence_mae_mw": 61.6,
-  "ours_mae_on_persistence_hours_mw": 57.5,
+  "mae_mw": 56.8,
+  "bias_mw": -12.8,
+  "persistence_mae_mw": 61.3,
+  "ours_mae_on_persistence_hours_mw": 56.8,
   "tso_mae_mw": 49.7,
-  "ours_mae_on_tso_hours_mw": 57.5
+  "ours_mae_on_tso_hours_mw": 56.8
  },
  {
   "series": "wind_total",
   "hours": 24,
   "installed_mw": 5093.200000000001,
-  "energy_gwh": 33.98,
+  "energy_gwh": 33.96,
   "forecast_gwh": 30.36,
-  "mae_mw": 465.6,
-  "bias_mw": -150.6,
-  "persistence_mae_mw": 2081.9,
-  "ours_mae_on_persistence_hours_mw": 465.6,
-  "tso_mae_mw": 373.1,
-  "ours_mae_on_tso_hours_mw": 465.6
+  "mae_mw": 466.2,
+  "bias_mw": -149.9,
+  "persistence_mae_mw": 2082.9,
+  "ours_mae_on_persistence_hours_mw": 466.2,
+  "tso_mae_mw": 373.8,
+  "ours_mae_on_tso_hours_mw": 466.2
  },
  {
   "series": "wind_solar_total",
@@ -57,11 +57,11 @@
   "installed_mw": 13630.400000000001,
   "energy_gwh": 38.84,
   "forecast_gwh": 34.93,
-  "mae_mw": 499.5,
-  "bias_mw": -163.0,
-  "persistence_mae_mw": 2119.8,
-  "ours_mae_on_persistence_hours_mw": 499.5,
-  "tso_mae_mw": 422.8,
-  "ours_mae_on_tso_hours_mw": 499.5
+  "mae_mw": 500.1,
+  "bias_mw": -162.7,
+  "persistence_mae_mw": 2120.4,
+  "ours_mae_on_persistence_hours_mw": 500.1,
+  "tso_mae_mw": 423.5,
+  "ours_mae_on_tso_hours_mw": 500.1
  }
 ]
