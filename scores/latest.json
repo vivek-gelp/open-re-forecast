@@ -1,6 +1,6 @@
 {
  "contract": "scores/v1",
- "generated_at": "2027-01-01T20:12:52+00:00",
+ "generated_at": "2027-01-02T13:58:24+00:00",
  "published": true,
  "basis": "geographic",
  "truth": {
@@ -8,10 +8,12 @@
   "name": "CEA Daily Renewable Generation Report",
   "attribution": "Actuals: Central Electricity Authority (CEA), derived figures",
   "last_day": "2026-12-31",
-  "missing_recent_days": [],
+  "missing_recent_days": [
+   "2027-01-01"
+  ],
   "unverified_days": []
  },
- "forecasts_scored": 53,
+ "forecasts_scored": 54,
  "forecasts_excluded": [
   "20261210T1456Z.json",
   "20261210T1520Z.json",
